@@ -69,7 +69,7 @@ var renameInfoLayout fileRenameInfo
 // goes on referring to the file it opened rather than seeing bytes change
 // underneath it.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func openShared(path string) (*os.File, error) {
 	name, err := syscall.UTF16PtrFromString(path)
 	if err != nil {
@@ -123,7 +123,7 @@ func openShared(path string) (*os.File, error) {
 // ERROR_INVALID_PARAMETER — the original MoveFileEx error is what the
 // caller sees, because that is the failure that describes their machine.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func replaceFile(source, dest string) error {
 	err := os.Rename(source, dest)
 	if err == nil || !os.IsPermission(err) {

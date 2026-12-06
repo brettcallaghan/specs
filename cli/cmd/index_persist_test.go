@@ -1,5 +1,5 @@
 // A query or check persists the index best-effort, and a write that fails
-// changes nothing the caller observes (AC-SPEC-010.7).
+// changes nothing the caller observes (AC-SPEC-010-7).
 package cmd_test
 
 import (
@@ -41,7 +41,7 @@ func runObserved(t *testing.T, work string, args ...string) observed {
 // corpus with and without it must answer identically: same status,
 // byte-identical standard output, identical standard error.
 //
-// AC: AC-SPEC-010.7
+// AC: AC-SPEC-010-7
 func TestAQueryThatCannotPersistTheIndexAnswersUnchanged(t *testing.T) {
 	for _, args := range [][]string{{"check"}, {"list"}} {
 		t.Run(args[0], func(t *testing.T) {

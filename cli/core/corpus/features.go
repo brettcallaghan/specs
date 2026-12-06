@@ -22,7 +22,7 @@ import (
 //
 // A file matching it is *not* a corpus candidate. It carries no
 // frontmatter and is no document, so it produces neither an
-// [specmodel.IndexEntry] nor an [specmodel.IndexExclusion]: AC-SPEC-001.6's
+// [specmodel.IndexEntry] nor an [specmodel.IndexExclusion]: AC-SPEC-001-6's
 // silent pass-over of a non-`.md` file stands, and what this feature adds
 // is a second kind of source the same walk offers, never an exception to
 // corpus membership.
@@ -32,7 +32,7 @@ const featureExtension = ".feature"
 // file it was read from.
 //
 // A failure is carried rather than raised here because indexing never
-// fails as a whole (AC-SPEC-002.4): the source is recorded against its own
+// fails as a whole (AC-SPEC-002-4): the source is recorded against its own
 // file, the walk continues, and the checks that turn a failure into a
 // reported finding read it from the built corpus.
 type SourceFailure struct {
@@ -151,7 +151,7 @@ func featureCodeOf(id specmodel.FeatureId) specmodel.FeatureCode {
 // The tag *is* the slug; the registered prefix is only how that tag is
 // told apart from every other tag on the feature. A feature carrying none
 // is attributed to nothing here and reported by the check that requires
-// one (AC-GHK-002.10).
+// one (AC-GHK-002-10).
 func (v vocabulary) owningSlug(tags []string) specmodel.Slug {
 	if v.owner == "" {
 		return ""
@@ -166,7 +166,7 @@ func (v vocabulary) owningSlug(tags []string) specmodel.Slug {
 
 // qualify populates the criterion properties a profile's qualifier tags
 // carry. A tag the profile registers nothing for reaches no property; the
-// check reports it as gherkin/tag-unregistered (AC-GHK-002.8), so a
+// check reports it as gherkin/tag-unregistered (AC-GHK-002-8), so a
 // misspelt qualifier is not lost in silence.
 func (v vocabulary) qualify(record *specmodel.Criterion, tags []string) {
 	for _, tag := range tags {
@@ -210,7 +210,7 @@ func failureOf(reported string, err error) SourceFailure {
 }
 
 // blockFeatures parses every fenced Gherkin block in one document's
-// bytes, attributing each to the document's own slug (AC-GHK-001.7). It
+// bytes, attributing each to the document's own slug (AC-GHK-001-7). It
 // is read from the parsed frontmatter rather than from the typed
 // envelope, because the envelope's slug is a validated value and a
 // document whose slug is absent or malformed still holds features that
@@ -250,7 +250,7 @@ func blockFeatures(vocab vocabulary, reported string, src []byte, doc *frontmatt
 // Gherkin half of what [builder.visitFeatureSource] does at build time,
 // factored out for the same reason [blockFeatures] is. Ownership is read
 // from the parsed tags — having no document around it to inherit from, a
-// feature source names its owner in a tag (AC-GHK-001.2).
+// feature source names its owner in a tag (AC-GHK-001-2).
 func featureFileFeature(vocab vocabulary, reported string, src []byte) (*gherkin.Feature, []SourceFailure) {
 	parsed, err := gherkin.Parse(src, vocab.options())
 	if err != nil {
@@ -311,7 +311,7 @@ func (b *builder) visitFeatureSource(reported string, src []byte, readErr error)
 //
 // Each criterion also carries where it lives — its feature's path and
 // identifier — and every tag written on it, so one criterion's record
-// locates it without a second query (AC-GHK-005.2).
+// locates it without a second query (AC-GHK-005-2).
 func (b *builder) addFeature(parsed *gherkin.Feature) {
 	record := parsed.Record
 	record.Criteria = make([]specmodel.Criterion, 0, len(parsed.Criteria))

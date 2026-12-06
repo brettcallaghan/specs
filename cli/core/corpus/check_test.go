@@ -67,7 +67,7 @@ const envelopeCheckSchema = `{
 
 // formatCheckSchema constrains "released_at" with a format keyword and
 // nothing else, isolating the raw-text-vs-coerced-value behavior
-// AC-SPEC-003.2 governs from the required-property behavior AC-SPEC-003.1
+// AC-SPEC-003-2 governs from the required-property behavior AC-SPEC-003-1
 // covers.
 const formatCheckSchema = `{
   "$schema": "http://json-schema.org/draft-07/schema#",
@@ -172,7 +172,7 @@ func findingsWithRule(findings []specmodel.Finding, rule specmodel.RuleId, path 
 	return out
 }
 
-// AC: AC-SPEC-003.1
+// AC: AC-SPEC-003-1
 func TestCheckReportsASchemaInvalidMember(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -213,7 +213,7 @@ status: approved
 `, title, slug, docType, title)
 }
 
-// AC: AC-SPEC-003.1
+// AC: AC-SPEC-003-1
 //
 // A member missing a required ENVELOPE property reports
 // frontmatter/missing-property, naming the property — never
@@ -258,7 +258,7 @@ func TestAMissingEnvelopePropertyIsAMissingPropertyNotAParseFailure(t *testing.T
 	}
 }
 
-// AC: AC-SPEC-003.2
+// AC: AC-SPEC-003-2
 //
 // Mirrors schemaregistry_test.go's TestValidateChecksRawTextAgainstAFormatConstraint
 // end to end through the corpus: an unquoted value the YAML parser
@@ -307,7 +307,7 @@ func TestCheckValidatesAFormatConstrainedPropertyAgainstItsRawSourceText(t *test
 	}
 }
 
-// AC: AC-SPEC-003.5
+// AC: AC-SPEC-003-5
 func TestCheckReportsASlugPatternViolation(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-abc.md", document("adr", "adr-abc", "Bad slug"))
@@ -396,7 +396,7 @@ func TestCheckFoldsSchemaAndDuplicateSlugFindingsIntoOneOrderedReport(t *testing
 	}
 }
 
-// AC: AC-SPEC-001.2
+// AC: AC-SPEC-001-2
 //
 // CheckFor narrows output to one file while still resolving against the
 // full corpus, the same behavior FindingsFor already proves for
@@ -497,7 +497,7 @@ func TestCheckOutputIsDeterministic(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-003.6
+// AC: AC-SPEC-003-6
 //
 // The regression test for parse-error members. Before the fix, Check
 // skipped every entry with no parsed frontmatter, so this corpus
@@ -628,7 +628,7 @@ func referenceCheckProfile(property string) corpus.Profile {
 	return stubProfile{schema: []byte(permissiveCheckSchema), types: types}
 }
 
-// AC: AC-SPECREF-002.1
+// AC: AC-SPECREF-002-1
 func TestCheckReportsAnUnresolvedBodyReference(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-404]]."))
@@ -668,7 +668,7 @@ func TestCheckReportsAnUnresolvedBodyReference(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECREF-002.3
+// AC: AC-SPECREF-002-3
 func TestCheckReportsAnUnresolvedFrontmatterReference(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", strings.Replace(
@@ -710,7 +710,7 @@ func TestCheckReportsAnUnresolvedFrontmatterReference(t *testing.T) {
 // A slug matching a file the index recorded as a non-member reports with
 // that reason rather than as matching nothing.
 //
-// AC: AC-SPECREF-002.7
+// AC: AC-SPECREF-002-7
 func TestCheckReportsANonMemberReferenceWithItsReason(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "See [[loose]]."))
@@ -744,10 +744,10 @@ func TestCheckReportsANonMemberReferenceWithItsReason(t *testing.T) {
 
 // CheckFor reports the named document's own findings and nothing located
 // in another document — not another file's unresolved reference, and not
-// another file's slug-pattern violation (AC-SPECREF-002.9). A file's own
+// another file's slug-pattern violation (AC-SPECREF-002-9). A file's own
 // unresolved reference is still reported when it is the file named.
 //
-// AC: AC-SPECREF-002.9
+// AC: AC-SPECREF-002-9
 func TestCheckForReportsNoFindingLocatedInAnotherDocument(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-404]]."))
@@ -775,13 +775,13 @@ func TestCheckForReportsNoFindingLocatedInAnotherDocument(t *testing.T) {
 	}
 }
 
-// AC-SPECREF-002.11's own scenario, end to end and through the real cache:
+// AC-SPECREF-002-11's own scenario, end to end and through the real cache:
 // an agent renames a document's slug, and the write-time check on that one
 // file — given the slug it declared at the base revision — reports the
 // reference the rename broke elsewhere, located in the referrer at its own
 // span, exactly as a check of the referrer reports it. Without a former
 // slug (a new document, or no base to read) it reports nothing elsewhere
-// (AC-SPECREF-002.9).
+// (AC-SPECREF-002-9).
 //
 // The break is produced by editing a real file on disk, because that is
 // what the criterion describes and it is the only state production can
@@ -789,7 +789,7 @@ func TestCheckForReportsNoFindingLocatedInAnotherDocument(t *testing.T) {
 // follows reads a freshly rebuilt graph in which the stale referrers are
 // recorded unresolved.
 //
-// AC: AC-SPECREF-002.9, AC-SPECREF-002.11
+// AC: AC-SPECREF-002-9, AC-SPECREF-002-11
 func TestCheckForReportsWhatARenamedSlugBrokeElsewhere(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-002]]."))
@@ -897,7 +897,7 @@ func TestCheckForReportsWhatARenamedSlugBrokeElsewhere(t *testing.T) {
 // would call the same reference broken in the run that reports its
 // anchor resolved, so the unresolved-reference rule skips it.
 //
-// AC: AC-SPECREF-002.12
+// AC: AC-SPECREF-002-12
 func TestAnAnchorOnlyReferenceReachingItsOwnHeadingIsNotUnresolved(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md",
@@ -917,7 +917,7 @@ func TestAnAnchorOnlyReferenceReachingItsOwnHeadingIsNotUnresolved(t *testing.T)
 // An anchor-only reference naming no heading of the document holding it
 // reaches nothing, so it stays an unresolved reference.
 //
-// AC: AC-SPECREF-002.12
+// AC: AC-SPECREF-002-12
 func TestAnAnchorOnlyReferenceReachingNoHeadingOfItsOwnDocumentIsStillUnresolved(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md",
@@ -945,7 +945,7 @@ func TestAnAnchorOnlyReferenceReachingNoHeadingOfItsOwnDocumentIsStillUnresolved
 // form, whatever its anchor did: the exemption turns on the reference
 // naming no document, not on it carrying an anchor.
 //
-// AC: AC-SPECREF-002.12
+// AC: AC-SPECREF-002-12
 func TestASlugBearingAnchoredReferenceIsUnaffectedByTheSelfAnchorExemption(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md",
@@ -1036,7 +1036,7 @@ func lifecycleCheckProfile() corpus.Profile {
 	}
 }
 
-// AC: AC-SPECREF-002.6
+// AC: AC-SPECREF-002-6
 func TestCheckReportsALiveDocumentReferencingARetiredOneWithASuccessor(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-900.md",
@@ -1073,7 +1073,7 @@ func TestCheckReportsALiveDocumentReferencingARetiredOneWithASuccessor(t *testin
 	}
 }
 
-// AC: AC-SPECREF-002.6
+// AC: AC-SPECREF-002-6
 //
 // Not every retirement has a successor (reference-integrity-blueprint.md,
 // LIFE): a retired target that declares none still raises the warning,
@@ -1162,7 +1162,7 @@ func pairingCheckProfile() corpus.Profile {
 	}
 }
 
-// AC: AC-SPECREF-002.5
+// AC: AC-SPECREF-002-5
 func TestCheckReportsAnIncompletePairingAgainstBothDocuments(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-100.md",
@@ -1221,7 +1221,7 @@ func TestCheckReportsAnIncompletePairingAgainstBothDocuments(t *testing.T) {
 // A pairing whose target declares the counterpart back raises no
 // finding — the check the test above would pass vacuously without.
 //
-// AC: AC-SPECREF-002.5
+// AC: AC-SPECREF-002-5
 func TestCheckRaisesNoIncompletePairingFindingWhenTheCounterpartIsDeclared(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-100.md",
@@ -1266,7 +1266,7 @@ func typeMismatchCheckProfile() corpus.Profile {
 	}
 }
 
-// AC: AC-SPECREF-002.10
+// AC: AC-SPECREF-002-10
 func TestCheckReportsATypeMismatch(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/feature-checkout.md",
@@ -1304,7 +1304,7 @@ func TestCheckReportsATypeMismatch(t *testing.T) {
 // A typed reference whose target declares the required type raises no
 // finding — the check the test above would pass vacuously without.
 //
-// AC: AC-SPECREF-002.10
+// AC: AC-SPECREF-002-10
 func TestCheckRaisesNoTypeMismatchFindingWhenTheTargetDeclaresTheExpectedType(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/feature-checkout.md",
@@ -1323,9 +1323,9 @@ func TestCheckRaisesNoTypeMismatchFindingWhenTheTargetDeclaresTheExpectedType(t 
 
 // A check of the document just retired reports no retired-target finding
 // located in a document citing it; a check of the citing document reports
-// it (AC-SPECREF-002.9, AC-SPECREF-002.11).
+// it (AC-SPECREF-002-9, AC-SPECREF-002-11).
 //
-// AC: AC-SPECREF-002.11
+// AC: AC-SPECREF-002-11
 func TestCheckForReportsLifecycleFindingsOnlyInTheReferringDocument(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-900.md", statusDocument("adr", "adr-900", "Old decision", "retired"))
@@ -1354,9 +1354,9 @@ func TestCheckForReportsLifecycleFindingsOnlyInTheReferringDocument(t *testing.T
 // A single-document check reports every reference finding located in the
 // named document exactly as a corpus check reports it for that document:
 // an unresolved reference, a reference to a retired target and a
-// type-mismatched reference (AC-SPECREF-002.11).
+// type-mismatched reference (AC-SPECREF-002-11).
 //
-// AC: AC-SPECREF-002.11
+// AC: AC-SPECREF-002-11
 func TestCheckForReportsTheNamedDocumentsReferenceFindingsAsACorpusCheckDoes(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -1429,7 +1429,7 @@ func TestCheckForReportsTheNamedDocumentsReferenceFindingsAsACorpusCheckDoes(t *
 // already distinguishes a candidate it excluded, with the reason, from a
 // path discovery never saw, and both are reported as such.
 //
-// AC: AC-SPEC-001.2
+// AC: AC-SPEC-001-2
 func TestCheckForRejectsAPathThatIsNotACorpusMember(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))

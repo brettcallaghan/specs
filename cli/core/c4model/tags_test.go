@@ -28,7 +28,7 @@ func tagged(statements ...string) map[string]string {
 	}
 }
 
-// AC: AC-C4-003.1
+// AC: AC-C4-003-1
 func TestTheInteractionTagSetsTheInteraction(t *testing.T) {
 	for _, example := range []struct {
 		tags, interaction string
@@ -52,7 +52,7 @@ func TestTheInteractionTagSetsTheInteraction(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-003.2
+// AC: AC-C4-003-2
 func TestAContractTagNamesTheGoverningContract(t *testing.T) {
 	model := build(t, tagged(
 		`Rel(a, b, "Uses", $tags="contract:contract-orders+contract:contract-one")`,
@@ -73,7 +73,7 @@ func TestAContractTagThatIsNotACitationIsReadAsAbsent(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-003.3
+// AC: AC-C4-003-3
 func TestAnUntaggedRelationshipDerivesItsContractWhenExactlyOneFits(t *testing.T) {
 	model := build(t, tagged(`Rel(a, c, "Uses")`))
 
@@ -83,7 +83,7 @@ func TestAnUntaggedRelationshipDerivesItsContractWhenExactlyOneFits(t *testing.T
 	}
 }
 
-// AC: AC-C4-003.4
+// AC: AC-C4-003-4
 func TestNoContractIsDerivedWhenMoreThanOneFits(t *testing.T) {
 	model := build(t, tagged(`Rel(a, b, "Uses")`, `Rel(c, b, "Uses")`))
 
@@ -96,7 +96,7 @@ func TestNoContractIsDerivedWhenMoreThanOneFits(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-003.5
+// AC: AC-C4-003-5
 func TestUnreservedTagsPassThrough(t *testing.T) {
 	model := build(t, tagged(`Rel(a, b, "Uses", $tags="async+audited")`, `Rel(a, c, "Uses", $tags="sync")`))
 
@@ -109,7 +109,7 @@ func TestUnreservedTagsPassThrough(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-003.3
+// AC: AC-C4-003-3
 func TestADerivedContractIgnoresTheAnchorOfTheConsumedCitation(t *testing.T) {
 	files := tagged(`Rel(a, c, "Uses")`)
 	files["a.md"] = head("container-a", "container-blueprint", "A",
@@ -128,7 +128,7 @@ func TestADerivedContractIgnoresTheAnchorOfTheConsumedCitation(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-003.3
+// AC: AC-C4-003-3
 func TestADerivedContractReadsTheConsumedCitationOfARecordBlockSource(t *testing.T) {
 	files := map[string]string{
 		"a.md": head("container-a", "container-blueprint", "A") +

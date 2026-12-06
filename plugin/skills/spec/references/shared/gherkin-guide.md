@@ -77,7 +77,7 @@ Feature: Payment Confirmation
   I want confirmation after my payment is processed
   So that I know my order was placed
 
-  @AC-CHK-003.1
+  @AC-CHK-003-1
   Scenario: A successful payment shows the order number
     When payment processing succeeds
     Then the confirmation page shows the order number and delivery date
@@ -112,7 +112,7 @@ Tags address every requirement and criterion. Give each `Feature` and each
 criterion exactly one identifier tag, and add Gherkin qualifier tags
 (prohibition, manual verification, test level) as your conventions define them.
 
-**Derive a criterion's identifier from its feature's.** `AC-CHK-003.1`
+**Derive a criterion's identifier from its feature's.** `AC-CHK-003-1`
 belongs to `REQ-CHK-003` without any lookup. Tags permit `/`, `.`, and `:`,
 but an identifier whose segments each begin with a letter, with a trailing
 number, splits unambiguously.
@@ -139,12 +139,12 @@ When the blocks are separate criteria, tag each one:
     When the tool performs "<operation>"
     Then the tool completes within "<budget>" at the 95th percentile
 
-    @AC-PERF-009.1
+    @AC-PERF-009-1
     Examples: an agent asking one question
       | operation      | budget          |
       | a corpus query | 50 milliseconds |
 
-    @AC-PERF-009.2
+    @AC-PERF-009-2
     Examples: a write-time hook checking one file
       | operation               | budget           |
       | a single-document check | 100 milliseconds |
@@ -194,7 +194,7 @@ changes nothing.
 ```text
   Rule: A build failure is the checker's job, not the indexer's
 
-    @AC-IDX-002.4
+    @AC-IDX-002-4
     Scenario: An unparseable document does not abort the index
 ```
 

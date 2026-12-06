@@ -281,14 +281,14 @@ and attachment).
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPECSTR-001.1 | **HEAD (proves)**, MODEL, IDX | unit |
-| AC-SPECSTR-001.2 | **REC (proves)**, XPT, MODEL, IDX | unit |
-| AC-SPECSTR-003.1 | **CMD (proves)**, HEAD, IDX | integration |
-| AC-SPECSTR-003.2 | **CMD (proves)**, HEAD | integration |
-| AC-SPECSTR-003.3 | **CMD (proves)**, IDX | integration |
-| AC-SPECSTR-003.4 | **CMD (proves)**, HEAD | integration |
-| AC-SPECSTR-003.5 | **CMD (proves)**, HEAD | integration |
-| AC-SPECSTR-003.6 | **CMD (proves)** | integration |
+| AC-SPECSTR-001-1 | **HEAD (proves)**, MODEL, IDX | unit |
+| AC-SPECSTR-001-2 | **REC (proves)**, XPT, MODEL, IDX | unit |
+| AC-SPECSTR-003-1 | **CMD (proves)**, HEAD, IDX | integration |
+| AC-SPECSTR-003-2 | **CMD (proves)**, HEAD | integration |
+| AC-SPECSTR-003-3 | **CMD (proves)**, IDX | integration |
+| AC-SPECSTR-003-4 | **CMD (proves)**, HEAD | integration |
+| AC-SPECSTR-003-5 | **CMD (proves)**, HEAD | integration |
+| AC-SPECSTR-003-6 | **CMD (proves)** | integration |
 
 ## Key decisions
 

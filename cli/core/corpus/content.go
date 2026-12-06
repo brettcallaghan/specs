@@ -26,7 +26,7 @@ func gherkinContentFindings(rules FeatureTagRules, features []*gherkin.Feature, 
 // gherkinParseFindings reports gherkin/parse: a Gherkin source that
 // could not be parsed, at the line and column of the offending text in
 // the containing document, with the parser's own expectation in the
-// message (AC-GHK-006.1).
+// message (AC-GHK-006-1).
 //
 // This is the one VCON rule that cannot be found from features alone —
 // a source that fails to parse produces no feature at all, so it is
@@ -43,7 +43,7 @@ func gherkinParseFindings(failures []SourceFailure) []specmodel.Finding {
 }
 
 // criterionEmptyFindings reports gherkin/criterion-empty: a criterion
-// with no steps (AC-GHK-006.2).
+// with no steps (AC-GHK-006-2).
 func criterionEmptyFindings(features []*gherkin.Feature) []specmodel.Finding {
 	var findings []specmodel.Finding
 	for _, feature := range features {
@@ -62,7 +62,7 @@ func criterionEmptyFindings(features []*gherkin.Feature) []specmodel.Finding {
 //
 // Only [gherkin.Criterion.Record].Description is read here — a
 // Feature's own description is never visited by this function, which is
-// what makes AC-GHK-006.4's exemption a property of this check's shape
+// what makes AC-GHK-006-4's exemption a property of this check's shape
 // rather than a condition it tests and could get wrong: a Feature
 // description carries the user story, and nothing about a Feature
 // record resembles a criterion's steps for a normative statement to be
@@ -86,7 +86,7 @@ func scenarioProseFindings(rules FeatureTagRules, features []*gherkin.Feature) [
 
 // partiallyTaggedOutlineFindings reports gherkin/examples-partially-tagged:
 // a Scenario Outline whose Examples blocks carry an identifier on some
-// and not others, naming the untagged blocks (AC-GHK-002.7, AC-GHK-006.2).
+// and not others, naming the untagged blocks (AC-GHK-002-7, AC-GHK-006-2).
 //
 // One finding per outline, from [gherkin.Feature.PartialOutlines] — the
 // Gherkin component's own record of the mixture, populated by `criteria`

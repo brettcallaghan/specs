@@ -98,11 +98,11 @@ a prose example is an unparseable sentence.
 example, with tags already inherited from Feature and Rule:
 
 ```
-pickle "Slug pattern mismatch…"  tags=[@frd-spec-index @AC-SPEC-003.5
+pickle "Slug pattern mismatch…"  tags=[@frd-spec-index @AC-SPEC-003-5
                                        @level-unit]  steps=5
 pickle "Slug pattern mismatch…"  tags=[…]  steps=5   <- 2nd Examples row
 pickle "Files outside the spec root are never read"
-                                 tags=[@frd-spec-index @AC-SPEC-001.5
+                                 tags=[@frd-spec-index @AC-SPEC-001-5
                                        @negative @level-unit]  steps=1
 ```
 
@@ -154,7 +154,7 @@ Semantic validation stays in the spec CLI by design. The parser enforces
 Gherkin's grammar, and the CLI enforces three rules:
 
 - Every scenario carries exactly one tag matching
-  `^@AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`.
+  `^@AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`.
 - Identifiers are unique and in sequence.
 - A `Scenario` `Description` doesn't contain what should have been a
   criterion.
@@ -261,7 +261,7 @@ Binding constraints:
    scope fence; it SHALL NOT use `#`, which Gherkin reads as a comment,
    and no line in it may begin with a Gherkin keyword.
 2. Every `Scenario` SHALL carry exactly one tag matching
-   `^@AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`; the CLI SHALL report a finding
+   `^@AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`; the CLI SHALL report a finding
    otherwise.
 3. WHERE a `Scenario Outline` carries more than one acceptance
    criterion, each identifier SHALL be tagged on its own `Examples`
@@ -276,7 +276,7 @@ Binding constraints:
 6. WHERE a criterion has concrete example data, it SHOULD be expressed
    as a `Scenario Outline` with an `Examples` table rather than as prose.
 7. A step SHALL NOT be shortened to fit a line-width limit. No such
-   limit applies inside a fenced block (AC-SPECSTR-002.5); the line is
+   limit applies inside a fenced block (AC-SPECSTR-002-5); the line is
    written at whatever width the criterion needs, and decomposed into
    further steps only where that genuinely reads better.
 8. The CLI SHALL be able to emit conforming `.feature` files from the
@@ -305,7 +305,7 @@ Binding constraints:
 11. A standalone `.feature` file SHALL be a feature source rather than a
     document: it carries no frontmatter, and its owning document is the
     one its `@frd-<slug>` tag names. Corpus membership admits only `.md`
-    files (AC-SPEC-001.6) and continues to; feature sources are
+    files (AC-SPEC-001-6) and continues to; feature sources are
     discovered separately rather than admitted as members. A feature
     written as a fenced block SHALL NOT carry that tag: the block is
     written inside the document that owns it, whose frontmatter already
@@ -345,14 +345,14 @@ scenario level makes criteria disappear from a document that parses cleanly,
 with every scenario tagged and no check firing (the trial lost two criteria
 this way). Constraint 7 guards against an invented width limit. In the trial,
 compressing steps to fit a limit that doesn't apply changed the meaning of
-AC-SPEC-009.4. The hazard is the invented constraint, not the notation.
+AC-SPEC-009-4. The hazard is the invented constraint, not the notation.
 
 Constraint 8 is why the fenced form is the default rather than the only form.
 Emitting `.feature` from fenced blocks is mechanical, so the FRD stays one
 reviewable document *and* the external artifact is available on demand. A
 standalone `.feature` file (level 3) pays the corpus-model cost to obtain
 something the fenced form (level 2) can generate, so it isn't the default:
-`.feature` files are inadmissible under AC-SPEC-001.6 and AC-SPEC-001.3, and
+`.feature` files are inadmissible under AC-SPEC-001-6 and AC-SPEC-001-3, and
 they carry no frontmatter, no slug, and no `status`.
 
 ## Alternatives considered
@@ -401,7 +401,7 @@ they carry no frontmatter, no slug, and no `status`.
 - **A step cannot wrap**, so a criterion that takes 150 columns to state
   occupies one 150-column line. Gherkin imposes no length limit, and this
   framework already exempts fenced blocks from `line_width`
-  (AC-SPECSTR-002.5), so nothing forces shortening. But a long line reads
+  (AC-SPECSTR-002-5), so nothing forces shortening. But a long line reads
   worse in a narrow diff than a wrapped prose bullet does.
 - **A mis-tagged `Scenario Outline` loses criteria silently.** Tagging
   the scenario rather than each `Examples` block collapses several

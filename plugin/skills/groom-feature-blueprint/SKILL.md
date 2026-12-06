@@ -277,7 +277,7 @@ delta: <KEY>            # delta key from the blueprint's AC coverage
                         # legend — what re-grooming diffs by
 status: todo            # todo | in-progress | done | blocked
 depends_on: []          # ids of prerequisite items
-acs: [AC-<PREFIX>-001.1]  # ACs this item covers
+acs: [AC-<PREFIX>-001-1]  # ACs this item covers
 verify: [unit]          # levels from the AC coverage table
 ---
 ```

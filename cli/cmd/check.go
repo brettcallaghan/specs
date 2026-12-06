@@ -23,7 +23,7 @@ import (
 // siblings). Naming them here is what lets [runCheck] declare every
 // known check up front — including the ones a run's findings happen not
 // to mention — which is what makes "not requested" distinguishable from
-// "requested and passed" (AC-SPEC-006.8's report distinction, carried by
+// "requested and passed" (AC-SPEC-006-8's report distinction, carried by
 // [finding.Report] itself; see buildCheckReport below).
 //
 // RuleUnresolvedAnchor, RuleAmbiguousAnchor, RuleRetiredTarget,
@@ -82,7 +82,7 @@ var checkRules = []specmodel.RuleId{
 }
 
 // newCheckCmd builds the `check` subcommand: run conformance checks over
-// the corpus, or over one document, per FEAT-SPEC-006 (AC-SPEC-011.2).
+// the corpus, or over one document, per FEAT-SPEC-006 (AC-SPEC-011-2).
 func newCheckCmd(streams *ioStreams, configPath *string) *cobra.Command {
 	var jsonOut, strict, verbose bool
 	var only []string
@@ -119,7 +119,7 @@ func newCheckCmd(streams *ioStreams, configPath *string) *cobra.Command {
 //
 // path empty means the whole corpus (corpus.Corpus.Check); path set
 // narrows to that one document (corpus.Corpus.CheckFor) — both proving
-// AC-SPEC-011.2. It opens the corpus warm (corpus.Open) rather than
+// AC-SPEC-011-2. It opens the corpus warm (corpus.Open) rather than
 // building fresh, because a check is exactly the query FEAT-SPEC-009's
 // latency budgets are measured against, and a persisted index at the
 // default location answers it without re-walking the corpus.
@@ -127,7 +127,7 @@ func runCheck(streams *ioStreams, configPath, path string, jsonOut, strict, verb
 	// An --only value naming no known check is a malformed question, not
 	// a request the corpus happens to satisfy: answered with a report, a
 	// misspelt rule would read as "every requested check passed" and exit
-	// zero, silently disabling whatever gate passed it (AC-SPEC-006.10).
+	// zero, silently disabling whatever gate passed it (AC-SPEC-006-10).
 	// It is refused before the corpus is opened, so no report is written.
 	if err := validateOnly(only); err != nil {
 		return invocationError("%w", err)
@@ -177,7 +177,7 @@ func runCheck(streams *ioStreams, configPath, path string, jsonOut, strict, verb
 		//
 		// It is an invocation error (status 2) and never a pass: a gate
 		// that cannot inspect its subject has decided nothing
-		// (AC-SPEC-011.6).
+		// (AC-SPEC-011-6).
 		if errors.Is(err, corpus.ErrNotAMember) {
 			return invocationError("%w", withoutPrefix(err, "corpus: "))
 		}
@@ -189,7 +189,7 @@ func runCheck(streams *ioStreams, configPath, path string, jsonOut, strict, verb
 		return err
 	}
 	// The exit status is the report's, whatever view of it was rendered
-	// (AC-SPEC-006.13).
+	// (AC-SPEC-006-13).
 	streams.exitCode = exitCodeFor(report, strict)
 	return nil
 }
@@ -197,8 +197,8 @@ func runCheck(streams *ioStreams, configPath, path string, jsonOut, strict, verb
 // checkAnswer is what check writes: a command-level view over the
 // generated [specmodel.FindingReport], as refs' compact view is over its
 // full result. It leads with the summary, then the findings, and carries
-// the per-check outcomes only under --verbose (AC-SPEC-006.11,
-// AC-SPEC-006.12; [[cli-output-standards]]'s summary carve-out).
+// the per-check outcomes only under --verbose (AC-SPEC-006-11,
+// AC-SPEC-006-12; [[cli-output-standards]]'s summary carve-out).
 //
 // The field order is the rendering order in both syntaxes.
 type checkAnswer struct {
@@ -265,7 +265,7 @@ func renderCheck(streams *ioStreams, answer checkAnswer, asJSON bool) error {
 // This is the "report must distinguish a check that PASSED from one that
 // was NOT REQUESTED" requirement from this bead's Design section, and it
 // is answered entirely by [finding.Report]'s own accounting rather than
-// by anything invented here (AC-SPEC-006.8): a rule named by only (or
+// by anything invented here (AC-SPEC-006-8): a rule named by only (or
 // every rule, when only is empty) is marked requested via Report.Request
 // and then Report.Ran once its matching findings — if any — have been
 // added; a rule left out of only is simply never requested, so it stays
@@ -299,10 +299,10 @@ func buildCheckReport(findings []specmodel.Finding, only []string) *finding.Repo
 
 // formerSlug reads the slug the corpus member at member — a path relative
 // to repoRoot, the corpus's own spelling — declared at git HEAD, the
-// version every citation of it was written against (AC-SPECREF-002.11).
+// version every citation of it was written against (AC-SPECREF-002-11).
 // It returns "" with no note for a document HEAD does not hold, which has
 // no former slug, and "" with a note saying why where HEAD cannot be read
-// at all: no git, no work tree, no commit yet (AC-SPECREF-002.13). A
+// at all: no git, no work tree, no commit yet (AC-SPECREF-002-13). A
 // missing base never fails the check, whose own findings are still sound.
 func formerSlug(repoRoot, member string) (string, string) {
 	file := filepath.Join(repoRoot, filepath.FromSlash(member))
@@ -355,7 +355,7 @@ var ErrUnknownCheck = errors.New("is not a known check")
 // validateOnly refuses any --only value that names no rule in checkRules,
 // naming every unknown value and every known rule so the caller can
 // correct a typo without a second lookup — the shape list's
-// unregistered --type error already takes (AC-SPECLIST-002.4).
+// unregistered --type error already takes (AC-SPECLIST-002-4).
 func validateOnly(only []string) error {
 	known := make(map[specmodel.RuleId]bool, len(checkRules))
 	for _, rule := range checkRules {
@@ -380,7 +380,7 @@ func validateOnly(only []string) error {
 }
 
 // exitCodeFor derives the process exit status from a rendered report, per
-// AC-SPEC-006.6 and AC-SPEC-006.7: at least one error exits non-zero
+// AC-SPEC-006-6 and AC-SPEC-006-7: at least one error exits non-zero
 // unconditionally; a run with only warning or unverified findings exits
 // zero unless strict is set.
 func exitCodeFor(report *finding.Report, strict bool) int {

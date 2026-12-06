@@ -59,7 +59,7 @@ type Input struct {
 // when the root names an element, and false when none has that slug, in
 // which case the model holds no element and no relationship. A root the
 // corpus does not declare is an answer about the corpus, not an error
-// (AC-C4-004.6). A whole-corpus model carries no root_declared.
+// (AC-C4-004-6). A whole-corpus model carries no root_declared.
 func Build(in Input) (*specmodel.C4Model, error) {
 	set, err := c4elements.Build(in.Elements)
 	if err != nil {

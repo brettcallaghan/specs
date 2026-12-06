@@ -1,5 +1,5 @@
 description = "criterion <id> answers with a YAML mapping whose one key, criteria, holds a one-element list: that criterion's record"
-cites = ["AC-GHK-007.2"]
+cites = ["AC-GHK-007-2"]
 artifacts = ["checks.log"]
-args = ["criterion", "AC-CHK-001.1"]
+args = ["criterion", "AC-CHK-001-1"]
 exit_code = 0

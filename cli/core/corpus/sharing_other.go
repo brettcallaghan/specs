@@ -12,10 +12,10 @@ import "os"
 
 // openShared opens path for reading.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func openShared(path string) (*os.File, error) { return os.Open(path) }
 
 // replaceFile renames source onto dest, replacing whatever is there.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func replaceFile(source, dest string) error { return os.Rename(source, dest) }

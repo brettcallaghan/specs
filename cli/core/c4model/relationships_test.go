@@ -102,7 +102,7 @@ func text(value *string) string {
 	return *value
 }
 
-// AC: AC-C4-002.1
+// AC: AC-C4-002-1
 func TestRelArgumentsBecomeRelationshipProperties(t *testing.T) {
 	for _, example := range []struct {
 		statement, technology, detail string
@@ -129,7 +129,7 @@ func TestRelArgumentsBecomeRelationshipProperties(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.2
+// AC: AC-C4-002-2
 func TestDirectionalLayoutVariantsAreTheSameRelationship(t *testing.T) {
 	model := build(t, statements())
 
@@ -139,7 +139,7 @@ func TestDirectionalLayoutVariantsAreTheSameRelationship(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.3
+// AC: AC-C4-002-3
 func TestRelBackReversesTheDependency(t *testing.T) {
 	model := build(t, statements())
 
@@ -149,7 +149,7 @@ func TestRelBackReversesTheDependency(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.4
+// AC: AC-C4-002-4
 func TestARelationshipDrawnInBothOfItsHomesIsOneRelationship(t *testing.T) {
 	files := statements()
 	model := build(t, files)
@@ -190,7 +190,7 @@ func TestARelationshipDrawnInBothOfItsHomesIsOneRelationship(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.5
+// AC: AC-C4-002-5
 func TestARelationshipDrawnOnlyInAContextViewIsAdmitted(t *testing.T) {
 	model := build(t, statements())
 
@@ -200,7 +200,7 @@ func TestARelationshipDrawnOnlyInAContextViewIsAdmitted(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.6
+// AC: AC-C4-002-6
 func TestARelationshipRecordsItsLevelFromItsEndpoints(t *testing.T) {
 	model := build(t, statements())
 
@@ -222,7 +222,7 @@ func TestARelationshipRecordsItsLevelFromItsEndpoints(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.9
+// AC: AC-C4-002-9
 func TestStatementsOfOneRelationshipThatDisagreeKeepTheFirst(t *testing.T) {
 	model := build(t, statements())
 
@@ -238,7 +238,7 @@ func TestStatementsOfOneRelationshipThatDisagreeKeepTheFirst(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.10
+// AC: AC-C4-002-10
 func TestEdgesTheModelDoesNotAdmitAreExcluded(t *testing.T) {
 	files := statements()
 	model := build(t, files)
@@ -284,7 +284,7 @@ func TestEdgesTheModelDoesNotAdmitAreExcluded(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.11
+// AC: AC-C4-002-11
 func TestDynamicAndDeploymentDiagramsContributeNoRelationships(t *testing.T) {
 	model := build(t, statements())
 
@@ -300,7 +300,7 @@ func TestDynamicAndDeploymentDiagramsContributeNoRelationships(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-002.12
+// AC: AC-C4-002-12
 func TestDiagramsOutsideArchitectureBlueprintsContributeNoRelationships(t *testing.T) {
 	model := build(t, statements())
 

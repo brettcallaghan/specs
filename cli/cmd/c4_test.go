@@ -1,6 +1,6 @@
 // Tests for `c4` that the snapshot cases under cli/testdata/cases/ cannot
 // express: the harness there compares what ONE run produced, and
-// AC-C4-004.4 is a claim about a SECOND run. The first run builds and
+// AC-C4-004-4 is a claim about a SECOND run. The first run builds and
 // persists the index; the second reads it warm.
 package cmd_test
 
@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-// AC: AC-C4-004.4
+// AC: AC-C4-004-4
 func TestTwoC4RunsOverAnUnchangedCorpusEmitTheSameBytes(t *testing.T) {
 	dir := t.TempDir()
 	mustWriteFile(t, filepath.Join(dir, "specs.toml"), `[workspace]

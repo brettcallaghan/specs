@@ -26,7 +26,7 @@ const (
 // frontmatter property, not a body wikilink, is left alone — its Position
 // covers the property's YAML value rather than a `[[...]]` construct, and
 // there is no such construct here to replace. refs is trusted to already
-// exclude code regions (AC-SPECMD-001.4), which takes two steps upstream:
+// exclude code regions (AC-SPECMD-001-4), which takes two steps upstream:
 // [references.Extract] masks every code region except a gherkin fence,
 // whose wikilinks the index keeps, and the caller then drops those with
 // [references.OutsideGherkinFences] before resolving them here. Neither
@@ -44,8 +44,8 @@ const (
 // documents does not.
 //
 // count reports how many references were actually replaced
-// (AC-SPECMD-003.1). A count of zero is always accompanied by out
-// byte-identical to src (AC-SPECMD-001.6, AC-SPECMD-002.7).
+// (AC-SPECMD-003-1). A count of zero is always accompanied by out
+// byte-identical to src (AC-SPECMD-001-6, AC-SPECMD-002-7).
 func Substitute(src []byte, refs []specmodel.Reference, targets []*string) (out []byte, count int) {
 	var buf bytes.Buffer
 	buf.Grow(len(src))

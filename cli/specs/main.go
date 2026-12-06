@@ -12,7 +12,7 @@
 // here, `go install github.com/brettcallaghan/specs/cli/specs@…`
 // installs a binary called `specs`, which is the tool's name. At the
 // module root the same command would install one called `cli`. The Go
-// module proxy is the registry AC-SPEC-009.6 is satisfied by, so the
+// module proxy is the registry AC-SPEC-009-6 is satisfied by, so the
 // name that path produces is part of the deliverable, not cosmetic.
 package main
 

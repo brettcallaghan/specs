@@ -43,10 +43,10 @@ distribution).
 ### `SpecIndex` index model in Strata (added) — IDX
 
 **Intent:** Without this delta, the emitted index (`specs.json`,
-AC-SPEC-010.1) has no data model. The Strata sources cover frontmatter,
+AC-SPEC-010-1) has no data model. The Strata sources cover frontmatter,
 config, and profile registration, but not the artifact the CLI *writes*.
 The index is consumed across a boundary (the Architecture Catalogue) and
-must carry a versioned schema (AC-SPEC-002.2). For both reasons, its
+must carry a versioned schema (AC-SPEC-002-2). For both reasons, its
 shape is defined once in Strata and generated into the same
 JSON-Schema/Go/Markdown outputs as every other model, per [[adr-016]].
 The model is deliberately **additive**: it holds only the
@@ -62,15 +62,15 @@ vocabulary of [[module-document-core]]'s Corpus "index model":
 - A document-entry struct carrying the repository-relative `path`
   (String), the parsed `frontmatter` (the existing `DocumentFrontmatter`
   envelope or per-type struct), and an optional `parse_error` with its
-  position for a member that failed to parse (AC-SPEC-002.4).
+  position for a member that failed to parse (AC-SPEC-002-4).
 - An exclusion struct carrying `path`, a `reason` enum
   (`no-frontmatter` | `unknown-type`), and the declared `type` value
-  where the reason is `unknown-type` (AC-SPEC-001.4).
+  where the reason is `unknown-type` (AC-SPEC-001-4).
 - Behavior: the model SHALL declare `schema_version` as a required
-  property whose value this sprint fixes at `"1.0"` (AC-SPEC-002.2).
+  property whose value this sprint fixes at `"1.0"` (AC-SPEC-002-2).
 - Behavior: entries and exclusions SHALL be lists whose element order
   the emitter controls, so cross-platform output can be made
-  deterministic (AC-SPEC-009.7) without a model change.
+  deterministic (AC-SPEC-009-7) without a model change.
 
 **Anchors:** `schemas/*.strata`, `schemas/strata.config.json`,
 `scripts/generate-schemas.sh` (regenerates
@@ -106,7 +106,7 @@ check's output, so the command surface renders one shape and later
 features add checks without changing it. The finding JSON is a published
 interface surface (an agent parses it), so its shape is defined in Strata
 alongside the index model and generated, not hand-rolled in Go.
-Establishing this early makes the AC-SPEC-006.1 self-contained-diagnostic
+Establishing this early makes the AC-SPEC-006-1 self-contained-diagnostic
 guarantee uniform.
 
 **Data (Strata source, `schemas/`):** a finding model (for example,
@@ -114,7 +114,7 @@ guarantee uniform.
 as every other model, per [[adr-016]]:
 - A base `Finding` struct carrying a stable rule identifier, a severity
   (an enum `error` | `warning` | `unverified`), a repository-relative
-  path, a `Span`, and a message (AC-SPEC-006.1).
+  path, a `Span`, and a message (AC-SPEC-006-1).
 - A **discriminated union of finding variants** keyed by the rule (or a
   `kind` discriminator), each adding the structured fields that make the
   finding self-contained. For example, a slug-pattern variant carries the
@@ -124,16 +124,16 @@ as every other model, per [[adr-016]]:
   consumer can render or branch on structure rather than parse prose.
 - A report envelope carrying, per check requested, whether it ran, so the
   JSON distinguishes "check passed" from "check not requested"
-  (AC-SPEC-006.9).
+  (AC-SPEC-006-9).
 
 **Behavior:**
 - The component SHALL represent a check that was requested but could not
-  run as `unverified`, never as passed (AC-SPEC-006.3, AC-SPEC-006.4).
+  run as `unverified`, never as passed (AC-SPEC-006-3, AC-SPEC-006-4).
 - The component SHALL serialize the report both as human-readable text
   and as the generated finding JSON, so the command surface selects a
-  rendering rather than formatting findings itself (AC-SPEC-006.5).
+  rendering rather than formatting findings itself (AC-SPEC-006-5).
 - *Scope note:* this sprint builds the `unverified` mechanism but
-  registers no check that emits it (the mermaid example in AC-SPEC-006.3
+  registers no check that emits it (the mermaid example in AC-SPEC-006-3
   is a structure-feature concern). It defines only the finding variants
   the sprint's checks raise, and later features add variants to the union
   without changing the envelope.
@@ -147,17 +147,17 @@ as every other model, per [[adr-016]]:
 **Intent:** Split the frontmatter block off each document and parse it to
 a generic model that preserves each property's raw text, feeding both
 schema validation and typed decoding. Retaining the raw text lets
-AC-SPEC-003.2 validate what the author wrote rather than what YAML
+AC-SPEC-003-2 validate what the author wrote rather than what YAML
 inferred.
 
 **Behavior:**
 - The component SHALL extract the frontmatter region using the #Spans
   delimiter scanner and parse it to a generic document model.
 - The component SHALL retain the raw source text of each property
-  alongside its parsed value (AC-SPEC-003.2).
+  alongside its parsed value (AC-SPEC-003-2).
 - WHEN a document's frontmatter fails to parse, the component SHALL
   return a located parse error rather than raising, so the caller records
-  the failure and continues (AC-SPEC-002.4).
+  the failure and continues (AC-SPEC-002-4).
 
 **Anchors:** new package under `cli/core` (for example,
 `cli/core/frontmatter`); [[adr-015]] names `goccy/go-yaml` as the parser.
@@ -179,11 +179,11 @@ them.
 - WHEN validating a document, the component SHALL validate its
   frontmatter against the branch of that union selected by the document's
   `type`, reporting every violation as a `Finding` with the JSON Pointer
-  at which it occurred (AC-SPEC-003.1), validating the raw property text
-  where the schema constrains textual format (AC-SPEC-003.2).
+  at which it occurred (AC-SPEC-003-1), validating the raw property text
+  where the schema constrains textual format (AC-SPEC-003-2).
 - WHEN a document's `slug` does not match the pattern the active profile
   supplies for its `type`, the component SHALL report a `Finding` naming
-  both the actual slug and the expected pattern (AC-SPEC-003.5). The slug
+  both the actual slug and the expected pattern (AC-SPEC-003-5). The slug
   pattern is supplied by the profile's type table, not the union schema,
   because Strata cannot narrow the inherited `slug` per type.
 
@@ -209,19 +209,19 @@ consume.
 
 **Behavior (written in [[module-spec-profile]] vocabulary):**
 - The profile SHALL expose one `New` constructor returning a value
-  satisfying Document Core's `Profile` interface (AC-SPEC-008.6).
+  satisfying Document Core's `Profile` interface (AC-SPEC-008-6).
 - The profile SHALL embed the bundled union schema via Go's `//go:embed`
   and supply it to the Schema Registry as the one schema all its document
-  types validate against (AC-SPEC-003.1), so the binary carries the
-  schema and reads no schema file at runtime (AC-SPEC-009.4).
+  types validate against (AC-SPEC-003-1), so the binary carries the
+  schema and reads no schema file at runtime (AC-SPEC-009-4).
 - The profile SHALL supply, per document type in the `DocumentType`
   vocabulary, its slug pattern and whether it is numbered — a thin table,
-  not a per-type schema (AC-SPEC-003.5, AC-SPEC-007.1).
+  not a per-type schema (AC-SPEC-003-5, AC-SPEC-007-1).
 - The profile SHALL supply the `line_width` default the CLI resolves when
   `specs.toml` omits `[conventions].line_width`
   ([[contract-specs-configuration]] resolution).
 - The profile SHALL register under the name `specs` so an
-  adopting repository activates it without authoring one (AC-SPEC-008.6).
+  adopting repository activates it without authoring one (AC-SPEC-008-6).
 
 **Anchors:** new package `cli/profile`; the embedded schema is the
 generated `cli/core/schema/spec-model.schema.json`. The per-type table
@@ -242,32 +242,32 @@ orchestrates the parsers but holds no parsing logic of its own.
 **Behavior:**
 - WHEN invoked against a directory, the component SHALL treat every `.md`
   file beneath it whose frontmatter parses and declares a known `type` as
-  a corpus member (AC-SPEC-001.1), and SHALL consider only `.md` files,
+  a corpus member (AC-SPEC-001-1), and SHALL consider only `.md` files,
   passing over other files without recording them as exclusions
-  (AC-SPEC-001.6).
+  (AC-SPEC-001-6).
 - IF a `.md` file has no frontmatter or declares an unknown `type`, THEN
   the component SHALL record it as excluded with reason `no-frontmatter`
   or `unknown-type` respectively, reporting the declared type value in
-  the latter case (AC-SPEC-001.3, AC-SPEC-001.4).
+  the latter case (AC-SPEC-001-3, AC-SPEC-001-4).
 - The component SHALL NOT read files outside the configured spec root
-  (AC-SPEC-001.5).
+  (AC-SPEC-001-5).
 - WHEN a single file path is checked, the component SHALL check that file
   and resolve it against the full corpus discovered from the spec root
-  (AC-SPEC-001.2).
+  (AC-SPEC-001-2).
 - The component SHALL build a `SpecIndex` carrying, per member, its
   frontmatter and repository-relative path, plus `schema_version` and the
-  configured `workspace` (AC-SPEC-002.1, AC-SPEC-002.3).
+  configured `workspace` (AC-SPEC-002-1, AC-SPEC-002-3).
 - WHEN a member cannot be parsed, the component SHALL record the failure
   against it and index every other document rather than aborting
-  (AC-SPEC-002.4).
+  (AC-SPEC-002-4).
 - WHEN two members declare the same slug, compared without regard to
   letter case, the component SHALL report a `Finding` against each naming
-  the other's path (AC-SPEC-003.3, AC-SPEC-003.4).
+  the other's path (AC-SPEC-003-3, AC-SPEC-003-4).
 - The component SHALL emit every path in the index and in findings using
-  forward slashes, relative to the repository root (AC-SPEC-009.8), and
+  forward slashes, relative to the repository root (AC-SPEC-009-8), and
   SHALL order entries, exclusions and findings deterministically so the
   same corpus content yields identical output on any platform
-  (AC-SPEC-009.7).
+  (AC-SPEC-009-7).
 
 **Anchors:** `cli/core/corpus` (the package the blueprints name for the
 `Profile` interface); consumes #Frontmatter, the Schema Registry,
@@ -282,7 +282,7 @@ index rather than from a filesystem walk, so the query costs a lookup.
 - WHEN asked for the next identifier for a type the active profile
   registers as numbered, the component SHALL return one greater than the
   highest number in use for that type anywhere in the corpus, regardless
-  of directory (AC-SPEC-007.1).
+  of directory (AC-SPEC-007-1).
 
 **Anchors:** new package under `cli/core` (for example,
 `cli/core/numbering`); reads the `SpecIndex` produced by #Corpus.
@@ -296,24 +296,24 @@ cache" data concrete.
 
 **Behavior:**
 - WHEN asked to build the index, the CLI SHALL write it to `specs.json`
-  inside the configured spec root by default (AC-SPEC-010.1), to a
-  location named by the output-path option when given (AC-SPEC-010.2), or
+  inside the configured spec root by default (AC-SPEC-010-1), to a
+  location named by the output-path option when given (AC-SPEC-010-2), or
   to standard output — leaving the default file untouched — when the
-  option is `-` (AC-SPEC-010.3).
+  option is `-` (AC-SPEC-010-3).
 - WHEN writing the index to a file, the CLI SHALL replace any existing
   file atomically, so a concurrent reader never observes a partial file
-  (AC-SPEC-010.4).
+  (AC-SPEC-010-4).
 - The CLI SHALL detect staleness by a **content hash** of the index's
   inputs, not by modification time, so a fresh CI checkout whose files
   carry new mtimes but identical content is still served warm — the
-  condition AC-SPEC-009.1's CI budget depends on.
+  condition AC-SPEC-009-1's CI budget depends on.
 - WHEN a query or single-document check runs and the persisted index's
   input hash is unchanged since it was written, the CLI SHALL answer from
-  the persisted index without re-walking the corpus (AC-SPEC-010.5,
-  AC-SPEC-009.1, AC-SPEC-009.2).
+  the persisted index without re-walking the corpus (AC-SPEC-010-5,
+  AC-SPEC-009-1, AC-SPEC-009-2).
 - IF the persisted index is absent or any corpus input's hash has
-  changed, THEN the CLI SHALL rebuild it before answering (AC-SPEC-010.6),
-  completing a cold 1,000-document build within the AC-SPEC-009.3 budget.
+  changed, THEN the CLI SHALL rebuild it before answering (AC-SPEC-010-6),
+  completing a cold 1,000-document build within the AC-SPEC-009-3 budget.
 - The CLI SHALL produce identical output whether or not a warm index is
   present, so deleting `specs.json` is always safe.
 
@@ -339,14 +339,14 @@ thing an adopter gets wrong.
   passing it the resolved configuration.
 - The command surface SHALL read configuration from a TOML file at the
   repository root and resolve `[workspace].root` relative to it
-  (AC-SPEC-008.1), determining the spec root, the workspace identifier,
+  (AC-SPEC-008-1), determining the spec root, the workspace identifier,
   and — via the activated profile — the union schema and the slug
-  patterns its checks apply (AC-SPEC-008.2).
+  patterns its checks apply (AC-SPEC-008-2).
 - WHEN `specs.toml` is absent, the command surface SHALL report the path
-  it looked for and exit non-zero, inferring no spec root (AC-SPEC-008.3).
+  it looked for and exit non-zero, inferring no spec root (AC-SPEC-008-3).
 - IF the configuration is present but invalid, THEN the command surface
   SHALL report each offending key and its span, and SHALL NOT fall back
-  to a default for that key (AC-SPEC-008.4, AC-SPEC-008.5), reporting
+  to a default for that key (AC-SPEC-008-4, AC-SPEC-008-5), reporting
   every defect in one run and validating against
   `cli/core/schema/specs-config.schema.json`.
 - IF `[profile].name` names no profile in the registry, THEN the command
@@ -369,22 +369,22 @@ wrapper.
 **Behavior:**
 - The command surface SHALL expose the subcommands `index`, `check`,
   `slug-exists` and `next-id`, and SHALL list them with their options on
-  `--help` or a bare invocation (AC-SPEC-011.1–011.5).
+  `--help` or a bare invocation (AC-SPEC-011-1 to AC-SPEC-011-5).
 - `check` SHALL accept an optional path and the `--json`, `--strict` and
   `--only` options: `--json` writes the full finding set as JSON to
-  stdout (AC-SPEC-006.5); `--only` names a subset of checks by their rule
-  identifiers and runs only those (AC-SPEC-006.8); the report distinguishes
-  a passed check from an un-requested one (AC-SPEC-006.9).
+  stdout (AC-SPEC-006-5); `--only` names a subset of checks by their rule
+  identifiers and runs only those (AC-SPEC-006-8); the report distinguishes
+  a passed check from an un-requested one (AC-SPEC-006-9).
 - WHEN a check run produces at least one `error`, the command surface
-  SHALL exit non-zero (AC-SPEC-006.6); WHEN it produces only `warning` or
+  SHALL exit non-zero (AC-SPEC-006-6); WHEN it produces only `warning` or
   `unverified` findings, it SHALL exit zero unless `--strict` is set
-  (AC-SPEC-006.7).
+  (AC-SPEC-006-7).
 - The `index` subcommand SHALL exit zero after building an index that
-  contains parse failures (AC-SPEC-002.5), and SHALL accept the
-  output-path option of the CACHE delta (AC-SPEC-011.1).
+  contains parse failures (AC-SPEC-002-5), and SHALL accept the
+  output-path option of the CACHE delta (AC-SPEC-011-1).
 - `slug-exists` SHALL report whether a corpus member declares the given
-  slug and, if so, its path (AC-SPEC-007.2); `next-id` SHALL return the
-  next identifier for a numbered type (AC-SPEC-007.1, via #Numbering).
+  slug and, if so, its path (AC-SPEC-007-2); `next-id` SHALL return the
+  next identifier for a numbered type (AC-SPEC-007-1, via #Numbering).
 - WHEN a command or flag is added, its `--help` text SHALL derive from
   the same declaration that defines it (container Change guidance).
 
@@ -400,13 +400,13 @@ and supply-chain requirements that an adopting security review turns on.
 
 **Behavior:**
 - The CLI SHALL run on a machine with no language runtime, interpreter or
-  package manager installed beyond the binary itself (AC-SPEC-009.4).
+  package manager installed beyond the binary itself (AC-SPEC-009-4).
 - Installation SHALL retrieve no executable content from the network
-  (AC-SPEC-009.5), and the CLI SHALL be installable from at least one
-  package registry that supports on-premises mirroring (AC-SPEC-009.6).
+  (AC-SPEC-009-5), and the CLI SHALL be installable from at least one
+  package registry that supports on-premises mirroring (AC-SPEC-009-6).
 - The build SHALL produce the platform matrix by cross-compilation from a
   single source, and identical corpus content SHALL yield byte-identical
-  output across Linux, macOS and Windows (AC-SPEC-009.7, in concert with
+  output across Linux, macOS and Windows (AC-SPEC-009-7, in concert with
   the CO determinism behavior).
 
 **Anchors:** Go build/release configuration and CI under
@@ -491,7 +491,7 @@ and supply-chain requirements that an adopting security review turns on.
   is a content hash of the corpus inputs (`input_hash`, a `sha256:` digest
   carried in the emitted index). The decision rejects mtime because a
   fresh CI checkout carries new mtimes over identical content, which would
-  cold-build every CI run and break the AC-SPEC-009.1 budget the decision
+  cold-build every CI run and break the AC-SPEC-009-1 budget the decision
   exists to protect. No second alternative is in contention, so an ADR
   would record one rejected option and no open trade-off.
 - The parent, the index-schema ADR, the [[adr-016]] issue, the
@@ -515,7 +515,7 @@ and supply-chain requirements that an adopting security review turns on.
 - Filed during implementation and left open: the snapshot harness
   treats a missing expected artifact as "case carries none"; `spec
   --version` and version stamping; no `version` on
-  `ContainerBlueprint`; AC-SPEC-006.7's declared level unreachable. None
+  `ContainerBlueprint`; AC-SPEC-006-7's declared level unreachable. None
   blocks retirement.
 
 ## Sequencing constraints
@@ -561,58 +561,58 @@ binary and distribution.
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPEC-001.1 | **CO (proves)** | unit |
-| AC-SPEC-001.2 | **CO (proves)**, CLI | integration |
-| AC-SPEC-001.3 | **CO (proves)** | unit |
-| AC-SPEC-001.4 | **CO (proves)** | unit |
-| AC-SPEC-001.5 | **CO (proves)** | unit |
-| AC-SPEC-001.6 | **CO (proves)** | unit |
-| AC-SPEC-002.1 | **CO (proves)**, IDX | unit |
-| AC-SPEC-002.2 | **IDX (proves)**, CO | unit |
-| AC-SPEC-002.3 | **CO (proves)**, IDX | unit |
-| AC-SPEC-002.4 | **CO (proves)**, FM | unit |
-| AC-SPEC-002.5 | **CLI (proves)**, CO | integration |
-| AC-SPEC-003.1 | **SR (proves)**, PROF | unit |
-| AC-SPEC-003.2 | **SR (proves)**, FM | unit |
-| AC-SPEC-003.3 | **CO (proves)** | unit |
-| AC-SPEC-003.4 | **CO (proves)** | unit |
-| AC-SPEC-003.5 | **SR (proves)**, PROF | unit |
-| AC-SPEC-006.1 | **FIND (proves)** | unit |
-| AC-SPEC-006.3 | **FIND (proves)** | unit |
-| AC-SPEC-006.4 | **FIND (proves)** | unit |
-| AC-SPEC-006.5 | **CLI (proves)**, FIND | integration |
-| AC-SPEC-006.6 | **CLI (proves)** | integration |
-| AC-SPEC-006.7 | **CLI (proves)** | integration |
-| AC-SPEC-006.8 | **CLI (proves)**, FIND | integration |
-| AC-SPEC-006.9 | **FIND (proves)**, CLI | unit |
-| AC-SPEC-007.1 | **NUM (proves)**, PROF | unit |
-| AC-SPEC-007.2 | **CO (proves)**, CLI | integration |
-| AC-SPEC-008.1 | **CFG (proves)** | unit |
-| AC-SPEC-008.2 | **CFG (proves)**, PROF | unit |
-| AC-SPEC-008.3 | **CFG (proves)** | integration |
-| AC-SPEC-008.4 | **CFG (proves)** | unit |
-| AC-SPEC-008.5 | **CFG (proves)** | unit |
-| AC-SPEC-008.6 | **PROF (proves)**, CFG | integration |
-| AC-SPEC-009.1 | **CACHE (proves)** | integration |
-| AC-SPEC-009.2 | **CACHE (proves)** | integration |
-| AC-SPEC-009.3 | **CO (proves)**, CACHE | integration |
-| AC-SPEC-009.4 | **BUILD (proves)** | manual |
-| AC-SPEC-009.5 | **BUILD (proves)** | manual |
-| AC-SPEC-009.6 | **BUILD (proves)** | manual |
-| AC-SPEC-009.7 | **BUILD (proves)**, CO | e2e |
-| AC-SPEC-009.8 | **CO (proves)** | unit |
-| AC-SPEC-010.1 | **CACHE (proves)** | unit |
-| AC-SPEC-010.2 | **CACHE (proves)**, CLI | unit |
-| AC-SPEC-010.3 | **CACHE (proves)**, CLI | unit |
-| AC-SPEC-010.4 | **CACHE (proves)** | unit |
-| AC-SPEC-010.5 | **CACHE (proves)** | integration |
-| AC-SPEC-010.6 | **CACHE (proves)** | integration |
-| AC-SPEC-010.7 | **CACHE (proves)**, CLI | integration |
-| AC-SPEC-011.1 | **CLI (proves)**, CACHE | integration |
-| AC-SPEC-011.2 | **CLI (proves)** | integration |
-| AC-SPEC-011.3 | **CLI (proves)**, CO | integration |
-| AC-SPEC-011.4 | **CLI (proves)**, NUM | integration |
-| AC-SPEC-011.5 | **CLI (proves)** | integration |
+| AC-SPEC-001-1 | **CO (proves)** | unit |
+| AC-SPEC-001-2 | **CO (proves)**, CLI | integration |
+| AC-SPEC-001-3 | **CO (proves)** | unit |
+| AC-SPEC-001-4 | **CO (proves)** | unit |
+| AC-SPEC-001-5 | **CO (proves)** | unit |
+| AC-SPEC-001-6 | **CO (proves)** | unit |
+| AC-SPEC-002-1 | **CO (proves)**, IDX | unit |
+| AC-SPEC-002-2 | **IDX (proves)**, CO | unit |
+| AC-SPEC-002-3 | **CO (proves)**, IDX | unit |
+| AC-SPEC-002-4 | **CO (proves)**, FM | unit |
+| AC-SPEC-002-5 | **CLI (proves)**, CO | integration |
+| AC-SPEC-003-1 | **SR (proves)**, PROF | unit |
+| AC-SPEC-003-2 | **SR (proves)**, FM | unit |
+| AC-SPEC-003-3 | **CO (proves)** | unit |
+| AC-SPEC-003-4 | **CO (proves)** | unit |
+| AC-SPEC-003-5 | **SR (proves)**, PROF | unit |
+| AC-SPEC-006-1 | **FIND (proves)** | unit |
+| AC-SPEC-006-3 | **FIND (proves)** | unit |
+| AC-SPEC-006-4 | **FIND (proves)** | unit |
+| AC-SPEC-006-5 | **CLI (proves)**, FIND | integration |
+| AC-SPEC-006-6 | **CLI (proves)** | integration |
+| AC-SPEC-006-7 | **CLI (proves)** | integration |
+| AC-SPEC-006-8 | **CLI (proves)**, FIND | integration |
+| AC-SPEC-006-9 | **FIND (proves)**, CLI | unit |
+| AC-SPEC-007-1 | **NUM (proves)**, PROF | unit |
+| AC-SPEC-007-2 | **CO (proves)**, CLI | integration |
+| AC-SPEC-008-1 | **CFG (proves)** | unit |
+| AC-SPEC-008-2 | **CFG (proves)**, PROF | unit |
+| AC-SPEC-008-3 | **CFG (proves)** | integration |
+| AC-SPEC-008-4 | **CFG (proves)** | unit |
+| AC-SPEC-008-5 | **CFG (proves)** | unit |
+| AC-SPEC-008-6 | **PROF (proves)**, CFG | integration |
+| AC-SPEC-009-1 | **CACHE (proves)** | integration |
+| AC-SPEC-009-2 | **CACHE (proves)** | integration |
+| AC-SPEC-009-3 | **CO (proves)**, CACHE | integration |
+| AC-SPEC-009-4 | **BUILD (proves)** | manual |
+| AC-SPEC-009-5 | **BUILD (proves)** | manual |
+| AC-SPEC-009-6 | **BUILD (proves)** | manual |
+| AC-SPEC-009-7 | **BUILD (proves)**, CO | e2e |
+| AC-SPEC-009-8 | **CO (proves)** | unit |
+| AC-SPEC-010-1 | **CACHE (proves)** | unit |
+| AC-SPEC-010-2 | **CACHE (proves)**, CLI | unit |
+| AC-SPEC-010-3 | **CACHE (proves)**, CLI | unit |
+| AC-SPEC-010-4 | **CACHE (proves)** | unit |
+| AC-SPEC-010-5 | **CACHE (proves)** | integration |
+| AC-SPEC-010-6 | **CACHE (proves)** | integration |
+| AC-SPEC-010-7 | **CACHE (proves)**, CLI | integration |
+| AC-SPEC-011-1 | **CLI (proves)**, CACHE | integration |
+| AC-SPEC-011-2 | **CLI (proves)** | integration |
+| AC-SPEC-011-3 | **CLI (proves)**, CO | integration |
+| AC-SPEC-011-4 | **CLI (proves)**, NUM | integration |
+| AC-SPEC-011-5 | **CLI (proves)** | integration |
 
 ## Key decisions
 
@@ -664,9 +664,9 @@ Verified 2026-08-05.
 - [x] Every AC in the coverage table is verified at its declared level
       and cited from its tests per [[testing-standards]], **with two
       recorded exceptions**:
-  - AC-SPEC-009.4, AC-SPEC-009.5 and AC-SPEC-009.6 carry the `(manual)`
+  - AC-SPEC-009-4, AC-SPEC-009-5 and AC-SPEC-009-6 carry the `(manual)`
     marker in [[frd-spec-index]] and are exempt from citation.
-  - AC-SPEC-006.7 is declared `integration` but is cited only from the
+  - AC-SPEC-006-7 is declared `integration` but is cited only from the
     unit test of `exitCodeFor`. No snapshot case can reach it: every
     finding constructor this sprint registers emits `error` or
     `unverified`, and none emits `warning`, so no corpus produces the

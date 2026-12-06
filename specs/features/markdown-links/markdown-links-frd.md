@@ -97,24 +97,24 @@ Feature: Rewrite wikilinks to markdown links
   excludes any wikilink overlapping a code span, an indented block or a
   fenced block.
 
-  @AC-SPECMD-001.1
+  @AC-SPECMD-001-1
   Scenario: Each targetable wikilink becomes a markdown link
     When the CLI rewrites a document
     Then the CLI replaces each wikilink it is able to target with a markdown link whose text is the wikilink's own text and whose target is the path settled for that slug
 
-  @AC-SPECMD-001.2
+  @AC-SPECMD-001-2
   Scenario: An anchor stays in the emitted link's text
     Given a wikilink carrying an anchor
     When the CLI rewrites the document
     Then the emitted link's text keeps the anchor, so that the text remains the citation as the author wrote it
 
-  @AC-SPECMD-001.3
+  @AC-SPECMD-001-3
   Scenario: An anchor becomes a fragment on the settled path
     Given a wikilink carrying an anchor
     When the CLI rewrites the document
     Then the CLI appends to the settled path a fragment derived from the heading that anchor resolves to
 
-  @AC-SPECMD-001.4 @negative
+  @AC-SPECMD-001-4 @negative
   Scenario Outline: A wikilink inside a code region is left as written
     Given a wikilink occurring inside "<region>"
     When the CLI rewrites the document
@@ -127,24 +127,24 @@ Feature: Rewrite wikilinks to markdown links
       | a fenced code block    |
       | a gherkin fenced block |
 
-  @AC-SPECMD-001.5 @negative
+  @AC-SPECMD-001-5 @negative
   Scenario: Nothing but the rewritten wikilinks changes
     When the CLI rewrites a document
     Then the CLI alters no content of the document other than the wikilinks it rewrites
 
-  @AC-SPECMD-001.6
+  @AC-SPECMD-001-6
   Scenario: A document with no rewritable wikilink is emitted unchanged
     Given a document containing no rewritable wikilink
     When the CLI rewrites it
     Then the CLI emits that document unchanged
 
-  @AC-SPECMD-001.7
+  @AC-SPECMD-001-7
   Scenario: An anchor reaching no heading still yields a fragment
     Given a wikilink whose anchor resolves to no heading of the settled target
     When the CLI rewrites the document
     Then the CLI derives the fragment from the anchor as the author wrote it
 
-  @AC-SPECMD-001.8
+  @AC-SPECMD-001-8
   Scenario: An anchor-only citation targets a fragment of the document itself
     Given a wikilink carrying an anchor and no slug
     When the CLI rewrites the document
@@ -157,24 +157,24 @@ Feature: Rewrite wikilinks to markdown links
 `template-authoring-standards.md`, a citation of
 `` `[[template-authoring-standards]]` `` becomes
 `[template-authoring-standards](template-authoring-standards.md)`
-(AC-SPECMD-001.1). With `container-api` mapped to `container-api.md`,
+(AC-SPECMD-001-1). With `container-api` mapped to `container-api.md`,
 `` `[[container-api#Request Router]]` `` emits `container-api#Request Router` as
-its visible text (AC-SPECMD-001.2). It targets
+its visible text (AC-SPECMD-001-2). It targets
 `container-api.md#request-router`, the identifier of the heading that anchor
 resolves to rather than one derived from the anchor's own text. The two agree
 wherever an anchor names a heading in full, and where they don't, the copy has
-to reach the resolved heading (AC-SPECMD-001.3). A citation whose anchor reaches
+to reach the resolved heading (AC-SPECMD-001-3). A citation whose anchor reaches
 no heading is still rewritten, on a fragment derived from what the author wrote.
 That leaves the copy no worse than the source, which names a section that isn't
-there (AC-SPECMD-001.7). `` `[[#Decision]]` `` in a document that carries a
+there (AC-SPECMD-001-7). `` `[[#Decision]]` `` in a document that carries a
 `## Decision` heading becomes `[#Decision](#decision)`. The target is inside the
 document being rewritten, so no path goes in front of the fragment and no
 link-map entry could name one: an empty slug names no corpus document to map
-(AC-SPECMD-001.8). A guide that explains citation syntax writes
+(AC-SPECMD-001-8). A guide that explains citation syntax writes
 `` `[[document-slug]]` `` as an illustration, and the rewrite leaves it alone
-(AC-SPECMD-001.4).
+(AC-SPECMD-001-4).
 
-*Note:* for AC-SPECMD-001.4, a `gherkin` fence is a fenced code block, although
+*Note:* for AC-SPECMD-001-4, a `gherkin` fence is a fenced code block, although
 a wikilink inside it is still a reference to the index and the checks. The
 rewritten copy is for rendering, and a renderer shows a link inside a fenced
 block as literal text, so rewriting it there would only put Markdown syntax into
@@ -204,30 +204,30 @@ Feature: Report a citation the copy cannot reach
   exists to serve. The report is still worth making: the same signal
   covers a genuine mistyped slug.
 
-  @AC-SPECMD-002.3
+  @AC-SPECMD-002-3
   Scenario: A finding names the citation a reader must open
     When the CLI reports a finding about a citation it cannot target
     Then the CLI names the citing document, the slug, and the position of the citation
 
-  @AC-SPECMD-002.5
+  @AC-SPECMD-002-5
   Scenario: Every such finding is reported in one run
     When the CLI rewrites a document carrying several such citations
     Then the CLI reports every one of them rather than stopping at the first
 
-  @AC-SPECMD-002.8
+  @AC-SPECMD-002-8
   Scenario: Warnings alone do not fail the run
     Given a run whose every finding is of severity warning
     Then the CLI exits zero, so that illustrative prose does not fail a build that has nothing wrong with it
 
   Rule: A citation leaving a declared shipped set is a packaging mistake, and the run refuses to produce it
 
-    @AC-SPECMD-002.1
+    @AC-SPECMD-002-1
     Scenario: A slug the map omits is an error
       Given the caller names a link map
       And a wikilink's slug names a corpus document the map does not cover
       Then the CLI reports a finding of severity error
 
-    @AC-SPECMD-002.2 @negative
+    @AC-SPECMD-002-2 @negative
     Scenario: A slug the map omits stops the rewritten document
       Given the caller names a link map
       And a wikilink's slug names a corpus document the map does not cover
@@ -235,19 +235,19 @@ Feature: Report a citation the copy cannot reach
 
   Rule: A slug naming no corpus document was probably never a citation, so the run reports it and carries on
 
-    @AC-SPECMD-002.4
+    @AC-SPECMD-002-4
     Scenario: A slug naming no corpus document is a warning
       Given a wikilink whose slug names no corpus document
       And no link map entry covers it
       Then the CLI reports a finding of severity warning, distinguishable from the one a shipped-set omission reports, because the two call for different fixes
 
-    @AC-SPECMD-002.6
+    @AC-SPECMD-002-6
     Scenario: A slug naming no corpus document still yields a rewritten document
       Given a wikilink whose slug names no corpus document
       And no link map entry covers it
       Then the CLI emits the rewritten document notwithstanding that finding
 
-    @AC-SPECMD-002.7
+    @AC-SPECMD-002-7
     Scenario: A slug naming no corpus document is left as the author wrote it
       Given a wikilink whose slug names no corpus document
       And no link map entry covers it
@@ -257,19 +257,19 @@ Feature: Report a citation the copy cannot reach
 *Examples:* `frontmatter-standards` cites
 `` `[[document-relationship-standards]]` ``, a corpus document under
 `specs/standards/` that the plugin doesn't ship. Under a link map that omits it,
-the CLI reports both citations as errors (AC-SPECMD-002.1). The module
+the CLI reports both citations as errors (AC-SPECMD-002-1). The module
 blueprint template writes `` `[[component-<name>]]` `` and
 `` `[[module-<name>]]` `` in prose about element records, and the CLI reports
-each as a warning (AC-SPECMD-002.4).
+each as a warning (AC-SPECMD-002-4).
 
-*Note:* AC-SPECMD-002.1 is the reason the CLI never completes a given map by
-derivation (see AC-SPECMD-006.3).
+*Note:* AC-SPECMD-002-1 is the reason the CLI never completes a given map by
+derivation (see AC-SPECMD-006-3).
 
-*Note:* AC-SPECMD-001.8 is the one citation that reaches its target without
+*Note:* AC-SPECMD-001-8 is the one citation that reaches its target without
 naming a corpus document. That's why neither rule above applies to it while its
 anchor resolves: the document it points into is the one being rewritten. Where
 that anchor resolves to no heading, the citation reaches nothing, and
-AC-SPECMD-002.4 and AC-SPECMD-002.7 govern it like any other slug that names no
+AC-SPECMD-002-4 and AC-SPECMD-002-7 govern it like any other slug that names no
 corpus document.
 
 ### FEAT-SPECMD-003: Report what was rewritten
@@ -284,13 +284,13 @@ Feature: Report what was rewritten
   I want the rewrite to tell me how many citations it changed
   So that I can tell a document that was processed from one that merely had nothing to rewrite
 
-  @AC-SPECMD-003.1
+  @AC-SPECMD-003-1
   Scenario: A completed rewrite reports how many citations it changed
     Given a document carrying six wikilinks outside code regions, citing three documents
     When the rewrite completes
     Then the CLI reports six rewritten citations for that document
 
-  @AC-SPECMD-003.2
+  @AC-SPECMD-003-2
   Scenario: The count does not travel with the document
     Then the CLI reports that count on a stream other than the one carrying the rewritten document, so that redirecting the document to a file does not capture the report
 ```
@@ -307,13 +307,13 @@ Feature: Rewriting is repeatable
   I want re-running the rewrite to be a no-op
   So that I can run it in a check that fails only on real drift
 
-  @AC-SPECMD-004.1
+  @AC-SPECMD-004-1
   Scenario: A rewritten copy fed back through the rewrite comes out byte-identical
     Given a copy produced by an earlier run, whose citations are already markdown links and in which no wikilink remains
     When the CLI rewrites it
     Then the CLI emits that document unchanged
 
-  @AC-SPECMD-004.2 @negative
+  @AC-SPECMD-004-2 @negative
   Scenario: An existing markdown link is not rewritten
     Given a document containing a markdown link
     When the CLI rewrites it
@@ -344,19 +344,19 @@ Feature: Command surface and link-map input
   to one file rather than two edits to two files that nothing keeps in
   agreement.
 
-  @AC-SPECMD-005.1
+  @AC-SPECMD-005-1
   Scenario: One document per invocation
     Then the CLI rewrites exactly one document per invocation
 
-  @AC-SPECMD-005.2
+  @AC-SPECMD-005-2
   Scenario: The rewritten document goes to standard output
     Then the CLI writes the rewritten document to standard output
 
-  @AC-SPECMD-005.3 @negative
+  @AC-SPECMD-005-3 @negative
   Scenario: The rewrite touches no file
     Then the CLI creates, modifies and deletes no file
 
-  @AC-SPECMD-005.4
+  @AC-SPECMD-005-4
   Scenario: A link map is a YAML mapping from slug to a record carrying a path
     Given the caller names a link map
     When the CLI reads it
@@ -373,43 +373,43 @@ Feature: Command surface and link-map input
           - plugin/skills/spec/references/shared/
       """
 
-  @AC-SPECMD-005.5
+  @AC-SPECMD-005-5
   Scenario: A mapped path is used exactly as written
     Then the CLI uses a mapped path without resolving it, normalizing it, or making it relative to anything
 
-  @AC-SPECMD-005.6
+  @AC-SPECMD-005-6
   Scenario: A record's other properties are the caller's business
     Then the CLI ignores any property of a record other than "path", so that the link map can carry the caller's own per-document data without the CLI having to know what it means
 
-  @AC-SPECMD-005.7
+  @AC-SPECMD-005-7
   Scenario: A link map may be written in JSON
     Then the CLI accepts a link map written in JSON, JSON being valid YAML, so that a generated map need not be emitted in YAML syntax
 
-  @AC-SPECMD-005.8
+  @AC-SPECMD-005-8
   Scenario: A link map that cannot be read is named
     Given a link map that cannot be read, or a record that declares no "path"
     Then the CLI reports a finding naming the fault
 
-  @AC-SPECMD-005.9 @negative
+  @AC-SPECMD-005-9 @negative
   Scenario: A link map that cannot be read stops the rewritten document
     Given a link map that cannot be read, or a record that declares no "path"
     Then the CLI does not emit a rewritten document
 
-  @AC-SPECMD-005.10
+  @AC-SPECMD-005-10
   Scenario: An invocation naming no link map is accepted
     Then the CLI accepts an invocation that names no link map
 
-  @AC-SPECMD-005.11
+  @AC-SPECMD-005-11
   Scenario: A document that cannot be read is named
     Given a document named for rewriting that cannot be read
     Then the CLI reports a finding of severity "error" naming the file and the fault
 
-  @AC-SPECMD-005.12 @negative
+  @AC-SPECMD-005-12 @negative
   Scenario: A document that cannot be read produces no rewritten document
     Given a document named for rewriting that cannot be read
     Then the CLI does not emit a rewritten document
 
-  @AC-SPECMD-005.13
+  @AC-SPECMD-005-13
   Scenario: The link map's shape is stated where a caller meets it
     Then the command's help states that a link map maps each slug to a record declaring its "path"
     And a finding for a link map not of that shape names the expected shape
@@ -426,7 +426,7 @@ template-authoring-standards:
 ```
 
 The copying script loops over its map. It invokes the command once per output
-file and redirects standard output to that file (AC-SPECMD-005.2).
+file and redirects standard output to that file (AC-SPECMD-005-2).
 
 ### FEAT-SPECMD-006: Target the corpus's own layout when no map is given
 
@@ -447,29 +447,29 @@ Feature: Target the corpus's own layout when no map is given
   destination is the corpus layout itself, so there is no external layout
   to guess at.
 
-  @AC-SPECMD-006.1
+  @AC-SPECMD-006-1
   Scenario: With no map, a citation targets the cited document's corpus-relative path
     Given the caller names no link map
     When the CLI rewrites a citation
     Then the CLI targets it with the path of the cited document relative to the directory holding the citing document
 
-  @AC-SPECMD-006.2
+  @AC-SPECMD-006-2
   Scenario: With no map, the cited document's file name is used as the corpus holds it
     Given the caller names no link map
     When the CLI rewrites a citation
     Then the CLI uses the cited document's file name as the corpus holds it, changing neither its spelling nor its extension
 
-  @AC-SPECMD-006.3 @negative
+  @AC-SPECMD-006-3 @negative
   Scenario: Under a map, no path is ever derived
     Given the caller names a link map
-    Then the CLI derives a path for no slug, so that a slug the map omits is the finding AC-SPECMD-002.1 requires rather than a link the caller never asked for
+    Then the CLI derives a path for no slug, so that a slug the map omits is the finding AC-SPECMD-002-1 requires rather than a link the caller never asked for
 ```
 
 *Example:* this FRD cites `` `[[adr-018]]` ``, whose document is
 `specs/adrs/adr-018-references-as-index-edges.md`. With no map, the emitted
-target is `../../adrs/adr-018-references-as-index-edges.md` (AC-SPECMD-006.1).
+target is `../../adrs/adr-018-references-as-index-edges.md` (AC-SPECMD-006-1).
 It keeps that file name rather than one derived from the `adr-018` slug
-(AC-SPECMD-006.2).
+(AC-SPECMD-006-2).
 
 ## References
 
@@ -480,4 +480,4 @@ It keeps that file name rather than one derived from the `adr-018` slug
   resolvable in the first place
 - [[frd-spec-reference-integrity]] — the reference extraction and
   resolution this feature reuses rather than reimplements, including the
-  code-region exclusion AC-SPECMD-001.4 depends on
+  code-region exclusion AC-SPECMD-001-4 depends on

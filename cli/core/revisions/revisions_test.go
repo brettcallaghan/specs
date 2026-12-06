@@ -182,7 +182,7 @@ func qualify(branch string) string {
 // origin/main, origin/master, main and master, and the base is the
 // merge-base of HEAD and it.
 //
-// AC: AC-GHK-008.4, AC-GHK-008.10
+// AC: AC-GHK-008-4, AC-GHK-008-10
 func TestDefaultBranchIsOriginHEADThenOriginMainOriginMasterMainMaster(t *testing.T) {
 	order := []string{"origin/trunk", "origin/main", "origin/master", "main", "master"}
 
@@ -228,7 +228,7 @@ func TestDefaultBranchIsOriginHEADThenOriginMainOriginMasterMainMaster(t *testin
 // A named branch, tag, commit and expression each resolve, and the base is
 // the merge-base of HEAD and that revision.
 //
-// AC: AC-GHK-008.5
+// AC: AC-GHK-008-5
 func TestNamedRevisionResolvesToItsMergeBaseWithHEAD(t *testing.T) {
 	dir := newRepo(t)
 	first := commit(t, dir, "first")
@@ -617,7 +617,7 @@ func TestOperationsLeaveTheRepositoryUntouched(t *testing.T) {
 // With origin/HEAD unset and a local main behind origin/main, the base is
 // taken against origin/main and the stale local branch is reported.
 //
-// AC: AC-GHK-008.10, AC-GHK-008.14
+// AC: AC-GHK-008-10, AC-GHK-008-14
 func TestStaleLocalMainLosesToOriginMainAndIsReported(t *testing.T) {
 	dir := newRepo(t)
 	old := commit(t, dir, "old")
@@ -642,7 +642,7 @@ func TestStaleLocalMainLosesToOriginMainAndIsReported(t *testing.T) {
 // Nothing is behind where the local branch equals, leads or diverges from
 // the remote-tracking one, or where a revision is named.
 //
-// AC: AC-GHK-008.15
+// AC: AC-GHK-008-15
 func TestNoStalenessWhereNothingIsBehind(t *testing.T) {
 	setup := func(t *testing.T) (dir, old, newer string) {
 		dir = newRepo(t)
@@ -692,7 +692,7 @@ func TestNoStalenessWhereNothingIsBehind(t *testing.T) {
 	})
 }
 
-// AC: AC-SPECREF-002.11
+// AC: AC-SPECREF-002-11
 func TestFileAtReadsOneFileAsTheCommitHoldsIt(t *testing.T) {
 	dir := newRepo(t)
 	stage(t, dir, "100644", "specs/adrs/a.md", []byte("at HEAD\r\n"))
@@ -720,7 +720,7 @@ func TestFileAtReadsOneFileAsTheCommitHoldsIt(t *testing.T) {
 	wantClass(t, err, Invocation, "no-such-ref", "does not resolve")
 }
 
-// AC: AC-SPECREF-002.13
+// AC: AC-SPECREF-002-13
 func TestFileAtOnAnUnbornHEADIsAnEnvironmentError(t *testing.T) {
 	dir := newRepo(t)
 	_, _, err := open_(t, dir).FileAt("HEAD", "a.md")

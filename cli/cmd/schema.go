@@ -60,7 +60,7 @@ func compiledConfigSchema() (*jsonschema.Schema, error) {
 
 // checkConfigSchema validates raw — the generic value tree
 // [decodeConfig] produced — against the generated configuration schema,
-// reporting every violation in one pass (AC-SPEC-008.4) rather than
+// reporting every violation in one pass (AC-SPEC-008-4) rather than
 // stopping at the first.
 func checkConfigSchema(path string, src []byte, raw map[string]any, loc locations) ([]specmodel.Finding, error) {
 	compiled, err := compiledConfigSchema()

@@ -16,7 +16,7 @@
 // resolution it applies, and a format check run against the resolved
 // value tests what the parser inferred rather than what the author
 // wrote. Keeping the source text of every property alongside its parsed
-// value lets the Schema Registry check the written form (AC-SPEC-003.2).
+// value lets the Schema Registry check the written form (AC-SPEC-003-2).
 //
 // The block is located with the Spans delimiter scanner, never with an
 // independent search for the delimiters, so a position reported here is
@@ -142,7 +142,7 @@ type InlineComment struct {
 // classified from the parsed tree. A comment on a line holding nothing
 // else, or one after a quoted scalar, a flow collection, a block scalar's
 // header, an alias, or a key, anchor or tag whose value is on the lines
-// below, cuts no value short and is not one (AC-SPEC-003.10).
+// below, cuts no value short and is not one (AC-SPEC-003-10).
 func (d *Document) InlineComments() []InlineComment {
 	return d.comments
 }
@@ -179,7 +179,7 @@ func Locate(src []byte) (span.Region, bool) {
 //   - no document and a located error — the block is there and could not
 //     be read. Parse never panics on malformed input, so the caller
 //     records the failure against this document and carries on indexing
-//     the rest of the corpus (AC-SPEC-002.4).
+//     the rest of the corpus (AC-SPEC-002-4).
 //
 // A block is only recognised at the very start of the document. A `---`
 // further down is content.

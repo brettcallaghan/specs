@@ -9,7 +9,7 @@ import (
 )
 
 // newSlugExistsCmd builds the `slug-exists` subcommand: answer whether a
-// corpus member declares a given slug, per AC-SPEC-007.2 (AC-SPEC-011.3).
+// corpus member declares a given slug, per AC-SPEC-007-2 (AC-SPEC-011-3).
 func newSlugExistsCmd(streams *ioStreams, configPath *string) *cobra.Command {
 	var jsonOut bool
 	cmd := &cobra.Command{
@@ -31,7 +31,7 @@ func newSlugExistsCmd(streams *ioStreams, configPath *string) *cobra.Command {
 	return cmd
 }
 
-// slugExistsResult is slug-exists's answer (AC-SPEC-007.2): the slug as the
+// slugExistsResult is slug-exists's answer (AC-SPEC-007-2): the slug as the
 // declaring member writes it where one does and as asked where none does,
 // whether a member declares it, and that member's path — null where none
 // does, so the command has one key set whatever it finds.
@@ -47,7 +47,7 @@ type slugExistsResult struct {
 // It always exits zero: whether a slug is in use is a fact about the
 // corpus, not a failure of the command that asked. The corpus is opened
 // warm (corpus.Open), the same as check, because this is exactly the
-// corpus query FEAT-SPEC-009.1's latency budget is measured against.
+// corpus query AC-SPEC-009-1's latency budget is measured against.
 func runSlugExists(streams *ioStreams, configPath, slug string, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {

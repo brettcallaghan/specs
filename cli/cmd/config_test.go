@@ -68,7 +68,7 @@ func writeConfig(t *testing.T, dir, content string) string {
 	return path
 }
 
-// AC: AC-SPEC-008.1
+// AC: AC-SPEC-008-1
 func TestLoadResolvesSpecRootRelativeToTheConfigFile(t *testing.T) {
 	dir := t.TempDir()
 	path := writeConfig(t, dir, `
@@ -94,7 +94,7 @@ name = "test-profile"
 	}
 }
 
-// AC: AC-SPEC-008.2
+// AC: AC-SPEC-008-2
 func TestLoadResolvesWorkspaceProfileAndConventions(t *testing.T) {
 	dir := t.TempDir()
 	path := writeConfig(t, dir, `
@@ -159,7 +159,7 @@ name = "test-profile"
 	}
 }
 
-// AC: AC-SPEC-008.3
+// AC: AC-SPEC-008-3
 func TestLoadReportsTheAbsentConfigPathAndInfersNoSpecRoot(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "specs.toml")
@@ -180,7 +180,7 @@ func TestLoadReportsTheAbsentConfigPathAndInfersNoSpecRoot(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.4, AC-SPEC-008.5
+// AC: AC-SPEC-008-4, AC-SPEC-008-5
 func TestLoadReportsAnInvalidKeyWithItsSpanAndDoesNotDefaultIt(t *testing.T) {
 	dir := t.TempDir()
 	path := writeConfig(t, dir, `
@@ -327,7 +327,7 @@ root = "docs"
 	}
 	// A defect of the configuration object itself carries no pointer
 	// prefix in its message — a bare "/" says nothing to a reader — while
-	// its detail keeps the root pointer "" (AC-SPEC-006.1).
+	// its detail keeps the root pointer "" (AC-SPEC-006-1).
 	if want := `required property "profile" is not declared`; findings[0].Message != want {
 		t.Errorf("message = %q, want %q", findings[0].Message, want)
 	}
@@ -392,7 +392,7 @@ func registryWithBrokenRegistration() *cmd.Registry {
 // [profile].name — the only file position a compiled-in registration
 // has — and Load falls back to no Config rather than activating it.
 //
-// AC: AC-SPECREF-004.3
+// AC: AC-SPECREF-004-3
 func TestLoadReportsARegistrationDefectAtProfileNamePosition(t *testing.T) {
 	dir := t.TempDir()
 	path := writeConfig(t, dir, `

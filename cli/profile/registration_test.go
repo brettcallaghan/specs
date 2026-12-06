@@ -26,7 +26,7 @@ import (
 // the same way would assert nothing about which properties the
 // registration actually contains.
 //
-// It includes `provider` and `consumers`, which AC-SPECREF-004.2's
+// It includes `provider` and `consumers`, which AC-SPECREF-004-2's
 // illustrative list omits. Both hold slugs by declaration and both
 // resolve in this corpus today, and leaving them out would leave a
 // contract's two most load-bearing edges unchecked; the criterion is
@@ -53,7 +53,7 @@ var registeredReferenceProperties = map[string][]string{
 // slug, per type, so an adopting repository gets reference integrity over
 // this framework's own vocabulary without authoring a profile.
 //
-// AC: AC-SPECREF-004.2
+// AC: AC-SPECREF-004-2
 func TestTheProfileRegistersEverySlugHoldingProperty(t *testing.T) {
 	types := profile.New().DocumentTypes()
 
@@ -147,7 +147,7 @@ func TestTheProfileRegistersNoPairing(t *testing.T) {
 // the property holds one slug; only the corpus knows what that slug
 // resolved to, so the type half of the constraint is registered here.
 //
-// AC: AC-SPECREF-002.10
+// AC: AC-SPECREF-002-10
 func TestTheProfileRegistersOneTypedReference(t *testing.T) {
 	types := profile.New().DocumentTypes()
 
@@ -175,7 +175,7 @@ func TestTheProfileRegistersOneTypedReference(t *testing.T) {
 // only retired status, every other status as live, and `superseded_by` as
 // the successor property.
 //
-// AC: AC-SPECREF-004.4
+// AC: AC-SPECREF-004-4
 func TestTheProfileRegistersTheLifecycle(t *testing.T) {
 	rules := profile.New().Lifecycle()
 
@@ -226,7 +226,7 @@ func TestTheRegistrationHasNoDefects(t *testing.T) {
 // generated pattern exactly, so the registration cannot silently
 // diverge from the model it mirrors.
 //
-// AC: AC-GHK-002.1, AC-GHK-002.3
+// AC: AC-GHK-002-1, AC-GHK-002-3
 func TestFeatureTagPatternsMatchTheGeneratedIdentifiers(t *testing.T) {
 	tags := profile.New().FeatureTags()
 
@@ -248,7 +248,7 @@ func TestFeatureTagPatternsMatchTheGeneratedIdentifiers(t *testing.T) {
 // The owning-document tag prefix is frd-, and the two identifier patterns
 // share exactly the capture groups the derivation rule needs.
 //
-// AC: AC-GHK-002.1, AC-GHK-003.6
+// AC: AC-GHK-002-1, AC-GHK-003-6
 func TestFeatureTagsRegistersTheOwnerPrefixAndSharedCaptures(t *testing.T) {
 	tags := profile.New().FeatureTags()
 
@@ -265,7 +265,7 @@ func TestFeatureTagsRegistersTheOwnerPrefixAndSharedCaptures(t *testing.T) {
 // specs/standards/gherkin-guide.md's whole qualifier table, and nothing
 // beyond it.
 //
-// AC: AC-GHK-002.1
+// AC: AC-GHK-002-1
 func TestFeatureTagsRegistersTheQualifierVocabulary(t *testing.T) {
 	tags := profile.New().FeatureTags()
 

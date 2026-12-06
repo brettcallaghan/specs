@@ -9,8 +9,8 @@ import (
 
 // newC4Cmd builds the `c4` subcommand: emit the corpus's C4 model — the
 // element tree, the relationships and the statements the model does not
-// admit — as YAML, or as JSON under --json, per AC-C4-004.1 through
-// AC-C4-004.7.
+// admit — as YAML, or as JSON under --json, per AC-C4-004-1 through
+// AC-C4-004-7.
 //
 // Wired like [newListCmd]: flags in, one Document Core call, one rendering
 // out. It decides nothing about what the model holds; Document Core
@@ -50,7 +50,7 @@ func newC4Cmd(streams *ioStreams, configPath *string) *cobra.Command {
 // Warm, through the shared [openCorpus], for the reason `check` and `list`
 // are: the model is a projection of what the index already records. An
 // unknown --root is an answer Document Core gives, a model holding nothing
-// with root_declared false (AC-C4-004.6), so it is rendered like any other.
+// with root_declared false (AC-C4-004-6), so it is rendered like any other.
 func runC4(streams *ioStreams, configPath, root string, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {

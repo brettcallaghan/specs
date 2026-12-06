@@ -119,44 +119,44 @@ Feature: Admissible Gherkin Sources
 
   Executing scenarios is out of scope; these are specification records.
 
-  @AC-GHK-001.1
+  @AC-GHK-001-1
   Scenario: A fenced gherkin block in a markdown document is a Gherkin source
     Given a markdown document containing a fenced block tagged as gherkin
     When the CLI reads that document
     Then the CLI parses the block contents as a Gherkin document
 
-  @AC-GHK-001.2
+  @AC-GHK-001-2
   Scenario: A .feature file beneath the spec root is a Gherkin source
     Given a file whose name ends in .feature beneath the spec root
     When the CLI discovers the corpus
     Then the CLI parses its whole contents as a Gherkin document
     And the CLI attributes its features to the document their owning-document tag names
 
-  @AC-GHK-001.3
+  @AC-GHK-001-3
   Scenario: Both forms yield the same records
     Given one feature expressed as a fenced block and the same feature as a standalone file
     When the CLI extracts each
     Then the extracted feature and criterion records are equal except for their source location
 
-  @AC-GHK-001.4
+  @AC-GHK-001-4
   Scenario: A block that declares no Feature is still parsed
     Given a fenced gherkin block whose contents begin with a Rule or a Scenario
     When the CLI parses that block
     Then the CLI supplies a synthetic Feature header before parsing
     And every reported position maps to the line in the containing document
 
-  @AC-GHK-001.5 @negative
+  @AC-GHK-001-5 @negative
   Scenario: Positions never point at the synthetic header
     When the CLI reports any finding or span within a fenced block
     Then the CLI does not report a position that the synthetic header occupies
 
-  @AC-GHK-001.6
+  @AC-GHK-001-6
   Scenario: A standalone feature file sits with the documents of its feature
     Given a feature owned by an FRD with the slug frd-checkout
     When that feature is written as a standalone file
     Then the file sits in the same directory as the FRD that owns it
 
-  @AC-GHK-001.7
+  @AC-GHK-001-7
   Scenario: A fenced block is owned by the document it is written in
     Given a fenced gherkin block in a document whose frontmatter declares a slug
     When the CLI extracts the features in that block
@@ -164,8 +164,8 @@ Feature: Admissible Gherkin Sources
     And the CLI requires no tag on them to say so
 ```
 
-*Note:* AC-GHK-001.2 requires a change to [[frd-spec-index]], whose
-AC-SPEC-001.6 admits only files ending in `.md` as corpus candidates. A
+*Note:* AC-GHK-001-2 requires a change to [[frd-spec-index]], whose
+AC-SPEC-001-6 admits only files ending in `.md` as corpus candidates. A
 `.feature` file isn't a corpus member, because it carries no frontmatter
 and isn't a document. So what that criterion needs is a second discovery
 pass for feature sources, not an exception to corpus membership.
@@ -191,7 +191,7 @@ Feature: Tag Vocabulary
   its meaning silently, while a project's own conventions and a runner's
   tags still coexist with the framework's without failing the run.
 
-  @AC-GHK-002.1
+  @AC-GHK-002-1
   Scenario Outline: The framework tag vocabulary
     Given a Gherkin source
     When the CLI extracts its records
@@ -204,7 +204,7 @@ Feature: Tag Vocabulary
     Examples: identity
       | tag                  | element  | meaning                        |
       | @<PREFIX>-<CODE>-NNN | Feature  | the feature's identifier       |
-      | @AC-<CODE>-NNN.N     | Scenario | the criterion's identifier     |
+      | @AC-<CODE>-NNN-N     | Scenario | the criterion's identifier     |
 
     Examples: qualifiers
       | tag        | element  | meaning                              |
@@ -212,31 +212,31 @@ Feature: Tag Vocabulary
       | @manual    | Scenario | the criterion is verified by hand    |
       | @level-*   | Scenario | the intended verification level      |
 
-  @AC-GHK-002.2
+  @AC-GHK-002-2
   Scenario: Every feature carries an identifier tag
     Given a Feature in any Gherkin source
     When the CLI validates it
     Then the CLI requires exactly one feature identifier tag
 
-  @AC-GHK-002.10
+  @AC-GHK-002-10
   Scenario: A feature in a standalone file names its owning document
     Given a Feature in a standalone .feature file
     When the CLI validates it
     Then the CLI requires exactly one owning-document tag
 
-  @AC-GHK-002.11 @negative
+  @AC-GHK-002-11 @negative
   Scenario: An owning-document tag in a fenced block may not contradict its document
     Given a Feature in a fenced block carrying an owning-document tag that names another document
     When the CLI validates it
     Then the CLI reports a finding naming both documents
 
-  @AC-GHK-002.12 @negative
+  @AC-GHK-002-12 @negative
   Scenario: An owning-document tag naming no corpus member is reported
     Given a Feature in a standalone .feature file whose owning-document tag names a slug no corpus member declares
     When the CLI validates it
     Then the CLI reports a finding naming the slug
 
-  @AC-GHK-002.3
+  @AC-GHK-002-3
   Scenario Outline: An acceptance criterion identifier is well formed
     Given a criterion tagged "<tag>"
     When the CLI validates it
@@ -244,50 +244,50 @@ Feature: Tag Vocabulary
 
     Examples:
       | tag             | verdict     |
-      | @AC-CHK-003.1   | well formed |
-      | @AC-SPEC-001.12 | well formed |
-      | @AC-chk-003.1   | malformed   |
-      | @AC-CHK-3.1     | malformed   |
+      | @AC-CHK-003-1   | well formed |
+      | @AC-SPEC-001-12 | well formed |
+      | @AC-chk-003-1   | malformed   |
+      | @AC-CHK-3-1     | malformed   |
       | @AC-CHK-003     | malformed   |
 
-  @AC-GHK-002.4
+  @AC-GHK-002-4
   Scenario: An identifier is unique across the corpus
     Given two criteria in the corpus carrying the same identifier
     When the CLI validates the corpus
     Then the CLI reports a finding against each, naming the other's location
 
-  @AC-GHK-002.5
+  @AC-GHK-002-5
   Scenario: A criterion carrying more than one identifier is reported
     Given a Scenario carrying two tags that both match the identifier pattern
     When the CLI validates it
     Then the CLI reports a finding naming both
 
-  @AC-GHK-002.6
+  @AC-GHK-002-6
   Scenario: Identifiers on an outline live on its Examples blocks
     Given a Scenario Outline whose Examples blocks each carry an identifier
     When the CLI extracts its records
     Then the CLI emits one criterion record per tagged Examples block
 
-  @AC-GHK-002.7
+  @AC-GHK-002-7
   Scenario: Partially tagged Examples blocks are reported
     Given a Scenario Outline where some Examples blocks carry an identifier and others do not
     When the CLI validates it
     Then the CLI reports a finding naming the untagged blocks
 
-  @AC-GHK-002.9
+  @AC-GHK-002-9
   Scenario: An outline with untagged Examples blocks is one criterion
     Given a Scenario Outline carrying one identifier and several untagged Examples blocks
     When the CLI extracts its records
     Then the CLI emits one criterion record whose example rows are those of every block
 
-  @AC-GHK-002.8
+  @AC-GHK-002-8
   Scenario: A tag outside the vocabulary is reported as a warning
     Given a Feature or a Scenario carrying a tag the framework assigns no meaning
     When the CLI validates it
     Then the CLI reports a finding naming that tag with severity "warning"
 ```
 
-*Rationale for AC-GHK-002.7 and AC-GHK-002.9:* the dangerous case is an
+*Rationale for AC-GHK-002-7 and AC-GHK-002-9:* the dangerous case is an
 author who means several criteria and tags only the scenario. All the
 criteria but the first then cease to exist in a document that parses
 cleanly.
@@ -321,36 +321,36 @@ Feature: Feature Identity and Grouping
   hyphens, so a hyphenated slug cannot be split back into segments
   unambiguously.
 
-  @AC-GHK-003.1
+  @AC-GHK-003-1
   Scenario: A feature identifier survives its feature moving
     Given a feature whose identifier is unchanged
     When the feature moves from a fenced block into a standalone file
     Then a query for that identifier returns the feature from its new location
 
-  @AC-GHK-003.2
+  @AC-GHK-003-2
   Scenario: A feature record carries its identifier and its code
     When the CLI extracts a feature
     Then the record carries the identifier and the code that identifier groups it under
 
-  @AC-GHK-003.3
+  @AC-GHK-003-3
   Scenario: A code selects every feature grouped under it
     Given several features sharing a code
     When a query names that code
     Then the CLI returns every one of them
 
-  @AC-GHK-003.4
+  @AC-GHK-003-4
   Scenario: A feature identifier is unique across the corpus
     Given two features declaring the same identifier
     When the CLI validates the corpus
     Then the CLI reports a finding against each, naming the other's location
 
-  @AC-GHK-003.5 @negative
+  @AC-GHK-003-5 @negative
   Scenario: Sharing a code is not a defect
     Given several features declaring the same code with different numbers
     When the CLI validates the corpus
     Then the CLI reports no finding for the shared code
 
-  @AC-GHK-003.6
+  @AC-GHK-003-6
   Scenario: A criterion identifier derives from its feature's identifier
     Given a criterion beneath a feature
     When the CLI validates it
@@ -359,7 +359,7 @@ Feature: Feature Identity and Grouping
 
 *Rationale:* a feature's code isn't unique, and a feature has no
 separate slug. The corpus shows why a unique code would be wrong:
-`AC-SPEC-001.1` through `AC-SPEC-011.7` share the code `SPEC` across
+`AC-SPEC-001-1` through `AC-SPEC-011-7` share the code `SPEC` across
 every requirement of the spec-index feature. A code groups, and a code and
 a number together identify. A feature has no separate slug because the
 identifier already is the durable address, and a second one would be a
@@ -383,7 +383,7 @@ Feature: References Inside Gherkin
   question purely this framework's, and the answer is that a reference is
   a reference wherever it is written.
 
-  @AC-GHK-004.1
+  @AC-GHK-004-1
   Scenario Outline: A wikilink anywhere in a Gherkin source is a reference
     Given a Gherkin source carrying a wikilink in its "<position>"
     When the CLI extracts references
@@ -397,19 +397,19 @@ Feature: References Inside Gherkin
       | rule name           |
       | examples cell       |
 
-  @AC-GHK-004.2
+  @AC-GHK-004-2
   Scenario: A reference inside a fenced block is positioned in its document
     Given a wikilink inside a fenced gherkin block
     When the CLI records the reference
     Then the span addresses the wikilink's position in the containing document
 
-  @AC-GHK-004.3
+  @AC-GHK-004-3
   Scenario: References inside Gherkin resolve like any other
     Given a wikilink inside a Gherkin source naming no corpus member
     When the CLI checks references
     Then the CLI reports it unresolved as it would in prose
 
-  @AC-GHK-004.4 @negative
+  @AC-GHK-004-4 @negative
   Scenario: An anchor is not resolved against Gherkin structure
     Given a wikilink inside a Gherkin source naming an anchor
     When the CLI records the reference
@@ -417,7 +417,7 @@ Feature: References Inside Gherkin
     And the CLI does not attempt to resolve the anchor against a Feature, Rule or Scenario name
 ```
 
-*Rationale for AC-GHK-004.4:* a scenario name isn't a heading, and
+*Rationale for AC-GHK-004-4:* a scenario name isn't a heading, and
 anchors resolve against headings. Recording the anchor without resolving
 it keeps this feature from silently inventing a second anchor namespace,
 one that [[frd-spec-reference-integrity]] doesn't define.
@@ -456,47 +456,47 @@ Feature: Feature and Criterion Records
   and transpiled; this requirement states what it must carry, not how it
   is written down.
 
-  @AC-GHK-005.1
+  @AC-GHK-005-1
   Scenario: A feature record carries its identity, prose and provenance
     When the CLI extracts a feature
     Then the record carries its identifier, its code, its owning document, its name, its description, its source form and its span
 
-  @AC-GHK-005.2
+  @AC-GHK-005-2
   Scenario: A criterion record carries its identity, its text and its provenance
     When the CLI extracts a criterion
     Then the record carries its identifier, its name, its text, its tags, its qualifiers, its description and its span
     And the record carries the path of its owning document and the identifier of the feature it belongs to
 
-  @AC-GHK-005.3
+  @AC-GHK-005-3
   Scenario: A criterion's body is recorded as text, not decomposed
     Given a criterion written as a scenario with steps and an examples table
     When the CLI extracts it
     Then the record carries the steps and the table verbatim as the criterion's text
     And the record does not decompose them into separate step or row properties
 
-  @AC-GHK-005.4
+  @AC-GHK-005-4
   Scenario: Criteria are nested within their feature
     When the CLI extracts a feature
     Then the feature record carries its criteria in the order they are written
 
-  @AC-GHK-005.5
+  @AC-GHK-005-5
   Scenario: A criterion record carries a content hash
     When the CLI extracts a criterion
     Then the record carries a hash over the criterion's name and text
 
-  @AC-GHK-005.6 @negative
+  @AC-GHK-005-6 @negative
   Scenario: The content hash excludes position and parser identity
     Given a criterion whose content is unchanged
     When another criterion is inserted above it and the corpus is re-indexed
     Then the criterion's content hash does not change
 
-  @AC-GHK-005.7
+  @AC-GHK-005-7
   Scenario: Editing a criterion changes its hash
     Given a criterion whose text is edited
     When the corpus is re-indexed
     Then the criterion's content hash changes
 
-  @AC-GHK-005.8
+  @AC-GHK-005-8
   Scenario: Records reach the index under its declared schema
     When the CLI builds the index
     Then feature records are present in the index under its schema version
@@ -530,14 +530,14 @@ Feature: Validation and Diagnostics
   Judging whether a criterion is well written stays with a reviewing
   agent; this feature reports structural defects only.
 
-  @AC-GHK-006.1
+  @AC-GHK-006-1
   Scenario: A grammar error is reported at its position in the containing document
     Given a Gherkin source containing a malformed step keyword
     When the CLI validates it
     Then the CLI reports a finding at the line and column of the offending text in the containing document
     And the message names what the parser expected
 
-  @AC-GHK-006.2
+  @AC-GHK-006-2
   Scenario Outline: Structural defects the parser accepts are reported
     Given a Gherkin source containing "<defect>"
     When the CLI validates it
@@ -556,24 +556,24 @@ Feature: Validation and Diagnostics
       | normative prose in a Scenario description                |
       | partially tagged Examples blocks on one outline          |
 
-  @AC-GHK-006.3
+  @AC-GHK-006-3
   Scenario: Every finding carries a stable rule identifier
     When the CLI reports a Gherkin finding
     Then the finding carries a rule identifier, a severity, a path, a span and a message
 
-  @AC-GHK-006.4 @negative
+  @AC-GHK-006-4 @negative
   Scenario: A Feature description is not reported as normative prose
     Given a Feature description carrying a user story and a design note
     When the CLI validates it
     Then the CLI does not report that description as an untagged criterion
 
-  @AC-GHK-006.5
+  @AC-GHK-006-5
   Scenario: A diagnostic states the offending value and the expected form
     Given a criterion whose identifier does not match the required pattern
     When the CLI reports it
     Then the message quotes the identifier as written and the pattern it must match
 
-  @AC-GHK-006.6
+  @AC-GHK-006-6
   Scenario Outline: A structural defect fails the run
     Given a source containing "<condition>"
     When the CLI validates it
@@ -585,7 +585,7 @@ Feature: Validation and Diagnostics
       | a duplicated identifier                       |
       | a criterion with no steps                     |
 
-  @AC-GHK-006.7
+  @AC-GHK-006-7
   Scenario: Validating one document reports that document's findings
     When the CLI validates a single document containing Gherkin
     Then the CLI reports the findings for that document
@@ -593,7 +593,7 @@ Feature: Validation and Diagnostics
 ```
 
 Every Gherkin rule is an error but one: a tag outside the vocabulary is a
-warning (AC-GHK-002.8), because a project may use tags of its own. A
+warning (AC-GHK-002-8), because a project may use tags of its own. A
 Feature with no description and a criterion with no `@level-*` tag aren't
 findings at all. The description is the author's to write or omit, and
 the FRD template makes the level tag optional, so a warning on either
@@ -621,19 +621,19 @@ Feature: Queries by Tag
   in one shape per command, whether one record matched, several or none.
   Identifiers match regardless of case, as slugs do.
 
-  @AC-GHK-007.1
+  @AC-GHK-007-1
   Scenario: A feature is fetched by its identifier
     When a query names a feature identifier
     Then the CLI returns a list holding that feature, in the view the query selects, its record including its criteria under the full option
     And the answer has the shape of every other feature query
 
-  @AC-GHK-007.2
+  @AC-GHK-007-2
   Scenario: An acceptance criterion is fetched by its identifier
     When a query names an acceptance-criterion identifier
     Then the CLI returns a list holding that criterion's record
     And the answer has the shape of every other criterion query
 
-  @AC-GHK-007.3
+  @AC-GHK-007-3
   Scenario Outline: Features and criteria are listed by selection
     When a query lists "<selection>"
     Then the CLI returns "<result>"
@@ -645,7 +645,7 @@ Feature: Queries by Tag
       | criteria of a feature         | every criterion beneath that feature    |
       | criteria carrying a qualifier | every criterion tagged with it          |
 
-  @AC-GHK-007.4
+  @AC-GHK-007-4
   Scenario Outline: A query for an undeclared subject answers that it is not declared
     When a query names a "<subject>" that the corpus does not declare
     Then the CLI returns an empty list
@@ -658,18 +658,18 @@ Feature: Queries by Tag
       | feature identifier              |
       | feature code                    |
 
-  @AC-GHK-007.5
+  @AC-GHK-007-5
   Scenario: Query output is available as JSON
     When a query is invoked with the JSON option
     Then the CLI writes the matching records as JSON to standard output
 
-  @AC-GHK-007.6
+  @AC-GHK-007-6
   Scenario: Queries answer from the index
     Given an index whose inputs are unchanged since it was built
     When a feature or criterion query other than a change listing runs
     Then the CLI answers from the persisted index without re-walking the corpus
 
-  @AC-GHK-007.7
+  @AC-GHK-007-7
   Scenario Outline: Identifiers match regardless of case
     Given the corpus declares "<declared>"
     When a query names "<named>"
@@ -678,43 +678,43 @@ Feature: Queries by Tag
     Examples:
       | declared     | named        |
       | FEAT-GHK-001 | feat-ghk-001 |
-      | AC-GHK-001.1 | ac-ghk-001.1 |
+      | AC-GHK-001-1 | ac-ghk-001-1 |
       | GHK          | ghk          |
 
-  @AC-GHK-007.8 @negative
+  @AC-GHK-007-8 @negative
   Scenario: A qualifier outside the vocabulary is an invocation error
     When a query selects criteria by a qualifier the tag vocabulary does not register
     Then the CLI writes the value and every registered qualifier to standard error
     And the CLI exits 2
 
-  @AC-GHK-007.9
+  @AC-GHK-007-9
   Scenario: A qualifier may be written with its leading at sign
     When a query selects criteria by "@negative"
     Then the CLI returns the same answer as a query selecting by "negative"
 
-  @AC-GHK-007.10
+  @AC-GHK-007-10
   Scenario: A feature query answers in the compact view by default
     When a feature query runs without the full option
     Then the CLI returns each feature as its "id", its "code", its "name", its "path" and its "criteria_count", the number of criteria it holds, and nothing else
     And the compact answer holds every feature the full answer holds, in the same order
 
-  @AC-GHK-007.11
+  @AC-GHK-007-11
   Scenario: The full option returns every feature's whole record
     When a feature query runs with the full option
-    Then the CLI returns each feature's record as AC-GHK-005.1 and AC-GHK-005.4 describe it, its criteria included
+    Then the CLI returns each feature's record as AC-GHK-005-1 and AC-GHK-005-4 describe it, its criteria included
 
-  @AC-GHK-007.12 @negative
+  @AC-GHK-007-12 @negative
   Scenario: The full option is refused with the emit option
     When a feature query is asked to emit a feature file with the full option
     Then the CLI writes nothing to standard output
     And the CLI exits 2
 ```
 
-*Rationale:* AC-GHK-007.6 binds these queries to the warm-index behavior
+*Rationale:* AC-GHK-007-6 binds these queries to the warm-index behavior
 that [[frd-spec-index]] already specifies, rather than restating a latency
 budget this feature doesn't own.
 
-*Rationale for AC-GHK-007.10 to AC-GHK-007.12:* a feature record
+*Rationale for AC-GHK-007-10 to AC-GHK-007-12:* a feature record
 carries its description and every criterion's text, so listing every
 feature in full answers "which features exist?" with most of the corpus's
 normative text. The compact view is the default for the same reason the
@@ -726,12 +726,12 @@ view's `criteria` so that one key never holds two types. An emitted
 feature file is a document payload rather than an answer, so neither view
 applies to it. The combination is refused rather than one option ignored.
 
-*Rationale for AC-GHK-007.4 and AC-GHK-007.8:* an identifier or a code
+*Rationale for AC-GHK-007-4 and AC-GHK-007-8:* an identifier or a code
 is a fact about the corpus, which an author may write tomorrow. A
 qualifier is drawn from a registered set that no document can extend. So
 an undeclared identifier is an answer, and an unregistered qualifier is a
 mistake in the question, as [[cli-exit-status-standards]] draws the line.
-The registered qualifiers are those AC-GHK-002.1 lists: `negative`,
+The registered qualifiers are those AC-GHK-002-1 lists: `negative`,
 `manual`, and `level-*`.
 
 ### FEAT-GHK-008: Local Change Detection
@@ -760,19 +760,19 @@ Feature: Local Change Detection
   it exits 0 whatever it lists, unless the caller opts into failing on a
   non-empty answer with --exit-code.
 
-  @AC-GHK-008.1
+  @AC-GHK-008-1
   Scenario: Criteria whose content changed are listed
     Given a base revision of the repository
     When the CLI compares the current corpus against the corpus at that base
     Then the CLI lists every criterion whose content hash differs
 
-  @AC-GHK-008.2 @negative
+  @AC-GHK-008-2 @negative
   Scenario: A criterion that only moved is not listed as changed
     Given a criterion whose content is unchanged since the base but whose position moved
     When the CLI compares the current corpus against the base
     Then the CLI does not list that criterion
 
-  @AC-GHK-008.3
+  @AC-GHK-008-3
   Scenario Outline: Added and removed criteria are distinguished from changed ones
     Given a criterion that is "<state>" relative to the base
     When the CLI compares
@@ -784,13 +784,13 @@ Feature: Local Change Detection
       | present now, absent before       | added          |
       | absent now, present before       | removed        |
 
-  @AC-GHK-008.4
+  @AC-GHK-008-4
   Scenario: The default base is the repository's default branch
     Given a query for changed criteria that names no revision
     When the CLI compares
     Then the base is the merge-base of HEAD and the repository's default branch
 
-  @AC-GHK-008.5
+  @AC-GHK-008-5
   Scenario Outline: A named revision replaces the default
     Given a query for changed criteria whose --since option names a "<revision>"
     When the CLI compares
@@ -802,20 +802,20 @@ Feature: Local Change Detection
       | tag      |
       | commit   |
 
-  @AC-GHK-008.6
+  @AC-GHK-008-6
   Scenario: Uncommitted edits are compared
     Given a criterion edited in the working tree and not committed
     When the CLI compares the current corpus against the base
     Then the CLI lists that criterion as changed
 
-  @AC-GHK-008.7 @negative
+  @AC-GHK-008-7 @negative
   Scenario: Rebuilding the index does not change the answer
     Given a criterion edited since the base
     And the index rebuilt after that edit
     When the CLI compares the current corpus against the base
     Then the CLI still lists that criterion as changed
 
-  @AC-GHK-008.8
+  @AC-GHK-008-8
   Scenario Outline: A change listing fails only when asked to
     Given a comparison whose answer is "<answer>"
     When the CLI lists changed criteria "<option>"
@@ -828,7 +828,7 @@ Feature: Local Change Detection
       | empty     | with --exit-code    | 0      |
       | non-empty | with --exit-code    | 1      |
 
-  @AC-GHK-008.9 @negative
+  @AC-GHK-008-9 @negative
   Scenario Outline: A comparison that cannot be made answers nothing
     Given a query for changed criteria run "<condition>"
     When the CLI attempts the comparison
@@ -842,7 +842,7 @@ Feature: Local Change Detection
       | where HEAD and the base share no merge-base                | environment error | 3      |
       | naming a revision git does not know                        | invocation error  | 2      |
 
-  @AC-GHK-008.10
+  @AC-GHK-008-10
   Scenario Outline: The default branch is the first candidate that exists
     Given a repository holding "<references>"
     When a query for changed criteria names no revision
@@ -859,7 +859,7 @@ Feature: Local Change Detection
       | main, master                          | main          |
       | master                                | master        |
 
-  @AC-GHK-008.11
+  @AC-GHK-008-11
   Scenario: A change listing names its base and locates each listed criterion
     When the CLI lists changed criteria
     Then the answer holds the base, as the revision compared against and the merge-base commit, followed by the listed criteria
@@ -867,7 +867,7 @@ Feature: Local Change Detection
     And the "name" is the current name for an added or changed criterion and the base's name for a removed one, and is omitted where the criterion has none
     And the listed criteria are ordered by identifier
 
-  @AC-GHK-008.12 @negative
+  @AC-GHK-008-12 @negative
   Scenario Outline: A comparison option without --changed is an invocation error
     When a criterion query is given "<option>" without --changed
     Then the CLI writes nothing to standard output
@@ -879,14 +879,14 @@ Feature: Local Change Detection
       | --exit-code  |
       | --full       |
 
-  @AC-GHK-008.13 @negative
+  @AC-GHK-008-13 @negative
   Scenario: A spec root outside the git work tree cannot be compared
     Given a configured spec root that lies outside the git work tree
     When a query for changed criteria runs
     Then the CLI writes nothing to standard output
     And the CLI reports an environment error naming the spec root and the work tree, and exits 3
 
-  @AC-GHK-008.14
+  @AC-GHK-008-14
   Scenario: A local default branch behind its remote-tracking branch is reported
     Given a query for changed criteria that names no revision
     And the default branch chosen is a remote-tracking branch
@@ -895,7 +895,7 @@ Feature: Local Change Detection
     Then the CLI writes a warning to standard error naming both branches and their short commits
     And the CLI writes to standard output exactly the answer it writes where no such local branch exists
 
-  @AC-GHK-008.15 @negative
+  @AC-GHK-008-15 @negative
   Scenario Outline: No staleness warning is written where nothing is behind
     Given a query for changed criteria "<condition>"
     When the CLI compares
@@ -907,7 +907,7 @@ Feature: Local Change Detection
       | whose local default branch has commits the remote-tracking one lacks   |
       | whose --since option names a revision                                  |
 
-  @AC-GHK-008.16
+  @AC-GHK-008-16
   Scenario Outline: The full option carries each listed criterion's records
     Given a change listing invoked with the full option
     When the CLI lists a criterion classified "<classification>"
@@ -921,7 +921,7 @@ Feature: Local Change Detection
       | removed        | base_record            |
 ```
 
-*Rationale for AC-GHK-008.10, AC-GHK-008.14 and AC-GHK-008.15:* a local
+*Rationale for AC-GHK-008-10, AC-GHK-008-14 and AC-GHK-008-15:* a local
 branch is only as current as the last time someone updated it, and a
 cloud session or a CI checkout typically never updates it. Its
 remote-tracking branch is refreshed by every fetch. A base taken from a
@@ -934,7 +934,7 @@ that the answer a caller parses is the same whether or not it fires. A
 local branch that is ahead of or diverged from its remote-tracking branch
 isn't "behind", so it draws no warning.
 
-*Rationale for AC-GHK-008.11 and AC-GHK-008.16:* a reviewer reading a
+*Rationale for AC-GHK-008-11 and AC-GHK-008-16:* a reviewer reading a
 change listing needs to know what each listed criterion is about without
 one further query per identifier, so every entry carries its name. The
 full option carries the records themselves: both sides of a change, so
@@ -960,19 +960,19 @@ Feature: Publication
   translated rather than read by a second extractor, so nothing here is
   a compatibility mode ([[adr-021]] constraint 9).
 
-  @AC-GHK-009.1
+  @AC-GHK-009-1
   Scenario: A conforming feature file is emitted for a feature
     Given a feature authored as a fenced block
     When the CLI is asked to emit it
     Then the CLI writes a valid Gherkin feature file carrying the same tags, description and criteria
 
-  @AC-GHK-009.2
+  @AC-GHK-009-2
   Scenario: Emitted output round-trips
     Given an emitted feature file
     When the CLI parses it
     Then the extracted records equal those extracted from the source, except for their source location
 
-  @AC-GHK-009.4
+  @AC-GHK-009-4
   Scenario: The notation of a record is stated
     When the CLI extracts a criterion
     Then the record states which notation it was written in
@@ -985,7 +985,7 @@ Feature: Publication
 - [[adr-002]] — EARS, which continues to govern every normative
   statement that is not a feature or an acceptance criterion
 - [[frd-spec-index]] — the index, the finding record, the warm
-  index these queries answer from, and AC-SPEC-001.6, whose `.md`-only
+  index these queries answer from, and AC-SPEC-001-6, whose `.md`-only
   corpus membership FEAT-GHK-001 leaves standing
 - [[cli-exit-status-standards]] — the query and gate statuses these
   queries and the change listing follow

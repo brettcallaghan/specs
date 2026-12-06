@@ -1,6 +1,6 @@
 // Tests for `list` that the snapshot cases under cli/testdata/cases/
 // cannot express: the harness there compares what ONE run produced, and
-// AC-SPECLIST-004.3 is a claim about a SECOND run — that two invocations
+// AC-SPECLIST-004-3 is a claim about a SECOND run — that two invocations
 // over an unchanged corpus emit the same bytes in the index's own order.
 //
 // The two runs are not equivalent behind the scenes, which is what makes
@@ -62,7 +62,7 @@ func quoted(title string) string {
 	return `"` + title + `"`
 }
 
-// AC: AC-SPECLIST-004.3
+// AC: AC-SPECLIST-004-3
 func TestTwoListRunsOverAnUnchangedCorpusEmitTheSameBytesInIndexOrder(t *testing.T) {
 	dir := t.TempDir()
 	writeListFixture(t, dir)
@@ -124,7 +124,7 @@ func equalStrings(a, b []string) bool {
 	return true
 }
 
-// AC: AC-SPECLIST-002.4
+// AC: AC-SPECLIST-002-4
 //
 // The snapshot case list-type-empty pins the single-occurrence form,
 // `--type ""`. This covers the variant a snapshot case would only

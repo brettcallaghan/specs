@@ -22,16 +22,16 @@ import (
 
 // IndexFileName is the fixed name of the index artifact: one file, in the
 // configured spec root, that every skill body, CI configuration and hook
-// can name without configuration (AC-SPEC-010.1).
+// can name without configuration (AC-SPEC-010-1).
 //
 // It sits beside the documents it describes rather than in a build
 // directory because it is a description of them, and discovery reads only
-// `.md` files (AC-SPEC-001.6), so it is never mistaken for a corpus
+// `.md` files (AC-SPEC-001-6), so it is never mistaken for a corpus
 // member.
 const IndexFileName = "specs.json"
 
 // StdoutTarget is the output-path value that selects standard output
-// instead of a file (AC-SPEC-010.3).
+// instead of a file (AC-SPEC-010-3).
 const StdoutTarget = "-"
 
 // tempPattern names the temporary file an atomic replacement writes
@@ -42,9 +42,9 @@ const tempPattern = ".specs-*.json.tmp"
 // IndexPath resolves where one build writes its index.
 //
 // An empty out is the default: [IndexFileName] inside the configured spec
-// root (AC-SPEC-010.1). [StdoutTarget] stays itself, and is the one value
-// that names no file at all (AC-SPEC-010.3). Anything else is taken as
-// given and used instead of the default (AC-SPEC-010.2) — resolved by the
+// root (AC-SPEC-010-1). [StdoutTarget] stays itself, and is the one value
+// that names no file at all (AC-SPEC-010-3). Anything else is taken as
+// given and used instead of the default (AC-SPEC-010-2) — resolved by the
 // caller's working directory, not by the spec root, because an option
 // naming `build/spec-index.json` means that path in the repository the
 // caller is standing in.
@@ -87,9 +87,9 @@ func Marshal(index specmodel.SpecIndex) ([]byte, error) {
 //
 // dest of [StdoutTarget] writes to stdout and touches no file — in
 // particular it neither creates nor modifies the default artifact
-// (AC-SPEC-010.3). Any other dest is a file path: its parent directories
+// (AC-SPEC-010-3). Any other dest is a file path: its parent directories
 // are created if absent, and an existing file there is replaced
-// atomically (AC-SPEC-010.4).
+// atomically (AC-SPEC-010-4).
 func Write(index specmodel.SpecIndex, dest string, stdout io.Writer) error {
 	data, err := Marshal(index)
 	if err != nil {
@@ -110,7 +110,7 @@ func Write(index specmodel.SpecIndex, dest string, stdout io.Writer) error {
 
 // writeAtomic replaces the file at dest with data, so that a concurrent
 // reader observes either the old complete index or the new one and never
-// a partially written file (AC-SPEC-010.4).
+// a partially written file (AC-SPEC-010-4).
 //
 // The mechanism is write-to-temporary-then-rename, in dest's own
 // directory so the rename stays within one filesystem and is therefore a
@@ -164,7 +164,7 @@ func writeAtomic(dest string, data []byte) error {
 // replaces the destination whether or not anyone holds it open, and a
 // reader that already has the old inode keeps reading it. Windows draws
 // no such line between a name and the file behind it, so the two sides of
-// AC-SPEC-010.4 collide — and the index is rewritten by a write-time hook
+// AC-SPEC-010-4 collide — and the index is rewritten by a write-time hook
 // while queries read it, which is precisely the interleaving the
 // criterion exists to make safe.
 //
@@ -269,7 +269,7 @@ func retryWhile(budget time.Duration, retryable func(error) bool, op func() erro
 // failing, it blocks the writer. Callers that want the decoded index
 // should use [Load], which reads through here.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func ReadArtifact(path string) ([]byte, error) {
 	var data []byte
 	err := throughSharingConflicts(func() error {
@@ -312,7 +312,7 @@ func Load(path string) (specmodel.SpecIndex, error) {
 // one-sided: every condition that is not "this index was built from
 // exactly these inputs" rebuilds. An absent file, an unreadable one, one
 // written by an older index shape, one carrying no hash, one whose hash
-// differs by a byte (AC-SPEC-010.6) — all of them rebuild. A stale answer
+// differs by a byte (AC-SPEC-010-6) — all of them rebuild. A stale answer
 // is a silent wrong answer, and rebuilding costs a second at worst.
 //
 // The two paths are interchangeable by construction: the warm corpus holds
@@ -422,8 +422,8 @@ func fromIndex(index specmodel.SpecIndex, opts Options) (*Corpus, error) {
 	// The graph is read from the persisted index, not re-derived: the rows
 	// were resolved by the build that wrote them, so serving them warm
 	// parses no document at all. That is what keeps the `refs` query and
-	// the inbound half of a single-document check inside the AC-SPEC-009.1
-	// and AC-SPEC-009.2 budgets (AC-SPECREF-003.4).
+	// the inbound half of a single-document check inside the AC-SPEC-009-1
+	// and AC-SPEC-009-2 budgets (AC-SPECREF-003-4).
 	c.indexReferences()
 
 	members, err := c.collidingMembers()
@@ -443,7 +443,7 @@ func fromIndex(index specmodel.SpecIndex, opts Options) (*Corpus, error) {
 // source has to be read to place that finding.
 //
 // A slug recovered from a member whose frontmatter failed to parse
-// collides as a parsed one does (AC-SPEC-003.7), so entries are grouped
+// collides as a parsed one does (AC-SPEC-003-7), so entries are grouped
 // by the slug they declare, through the same reader every slug lookup
 // uses, and each is placed exactly where the cold build placed it.
 func (c *Corpus) collidingMembers() ([]member, error) {

@@ -20,18 +20,18 @@ status: approved
 for every corpus member:
 
 - The `[[slug]]` references parsed from its body, with the span of each
-  occurrence (AC-SPECREF-001.1).
+  occurrence (AC-SPECREF-001-1).
 - The references held by its reference-bearing frontmatter properties
-  (AC-SPECREF-001.7).
+  (AC-SPECREF-001-7).
 - Its inbound references, derived from every other member's outbound ones
-  (AC-SPECREF-001.3).
+  (AC-SPECREF-001-3).
 
 It also requires that a reference resolving to nothing is *recorded* rather
-than dropped, because indexing never fails (AC-SPECREF-001.6). That FRD puts
+than dropped, because indexing never fails (AC-SPECREF-001-6). That FRD puts
 the shape of this data out of scope on purpose and leaves it to this ADR.
 
 The index is `SpecIndex`, declared in `schemas/index.strata` and generated as
-[[adr-016]] decides. Two constraints bear on the shape. First, AC-SPEC-002.3
+[[adr-016]] decides. Two constraints bear on the shape. First, AC-SPEC-002-3
 gives every entry a workspace identifier so that indexes emitted by separate
 repositories merge into one graph. References that occur inside document bodies
 behave like edges in that graph, not like members of the objects they connect.
@@ -53,24 +53,24 @@ stored a second time.
 
 | Option | Pros | Cons | Why rejected |
 |--------|------|------|--------------|
-| Outbound array embedded on each `IndexEntry`, inbound derived at load | One document's outbound references are a property access<br>Smallest change to the existing model | Inbound edges are absent from the artifact, so every consumer re-derives them<br>Merging two workspaces' indexes means rewriting entries rather than appending rows<br>A reference's own attributes (span, origin, resolution) sit on the source endpoint, which is only one of the two documents that care | Consumers other than this CLI read the artifact (AC-SPEC-002.3's merged graph, the Architecture Catalogue in [[container-spec-cli]]). Making each of them re-derive the reverse is what the index exists to prevent |
+| Outbound array embedded on each `IndexEntry`, inbound derived at load | One document's outbound references are a property access<br>Smallest change to the existing model | Inbound edges are absent from the artifact, so every consumer re-derives them<br>Merging two workspaces' indexes means rewriting entries rather than appending rows<br>A reference's own attributes (span, origin, resolution) sit on the source endpoint, which is only one of the two documents that care | Consumers other than this CLI read the artifact (AC-SPEC-002-3's merged graph, the Architecture Catalogue in [[container-spec-cli]]). Making each of them re-derive the reverse is what the index exists to prevent |
 | Outbound *and* inbound arrays embedded on each `IndexEntry` | Both directions are readable with no indexing at all | Stores the reverse of every edge twice, so the two copies can disagree<br>Every edge is written into two entries, so an emitter bug is legible in one place and wrong in another<br>Contradicts the declare-once, derive-the-reverse rule that [[document-relationship-standards]] rests on, and does so in the artifact that rule cites as its authority | A framework that tells authors not to mirror an edge cannot mirror it in its own index |
-| One top-level `references` edge collection; both directions derived at load | One row per occurrence, so a repeated reference is two rows with two spans (AC-SPECREF-001.5) rather than a special case<br>Cross-workspace merge is a row append<br>An unresolved reference is a row with a resolution state, so AC-SPECREF-001.6 needs no second collection<br>A reference's attributes belong to the edge, which is what they describe | "What does this document reference" costs an index build at load rather than a property access<br>The collection is the largest part of the index by row count | N/A — selected |
+| One top-level `references` edge collection; both directions derived at load | One row per occurrence, so a repeated reference is two rows with two spans (AC-SPECREF-001-5) rather than a special case<br>Cross-workspace merge is a row append<br>An unresolved reference is a row with a resolution state, so AC-SPECREF-001-6 needs no second collection<br>A reference's attributes belong to the edge, which is what they describe | "What does this document reference" costs an index build at load rather than a property access<br>The collection is the largest part of the index by row count | N/A — selected |
 
 ## Consequences
 
 **Positive:**
 
 - `specs refs` answers two questions: what points at this document, and what
-  this document points at (AC-SPECREF-003.1, AC-SPECREF-003.2). Both are served
+  this document points at (AC-SPECREF-003-1, AC-SPECREF-003-2). Both are served
   from one list, so the two answers cannot disagree.
 - Merging indexes across workspaces is appending rows. An edge from workspace A
   that names a slug declared in workspace B needs no rewrite of either
-  repository's entries. That's the case AC-SPEC-002.3 exists for, and the one
+  repository's entries. That's the case AC-SPEC-002-3 exists for, and the one
   the FRD names as a known follow-on.
 - Ordering is a property of one list. Sorting rows by path and then by
-  position within the document satisfies AC-SPECREF-001.5's ordering
-  requirement and AC-SPEC-009.7's byte-identical output in the same
+  position within the document satisfies AC-SPECREF-001-5's ordering
+  requirement and AC-SPEC-009-7's byte-identical output in the same
   rule, with no per-entry ordering to keep consistent.
 - `schema_version` doesn't change. The collection is an addition alongside the
   existing shape, which [[container-spec-cli]]'s additive rule permits at the
@@ -97,7 +97,7 @@ stored a second time.
 
 - [[frd-spec-reference-integrity]] — the requirements this shape serves,
   and the document that defers the shape here
-- [[frd-spec-index]] — AC-SPEC-002.2 and AC-SPEC-002.3, the
+- [[frd-spec-index]] — AC-SPEC-002-2 and AC-SPEC-002-3, the
   versioned schema and the workspace identifier this shape is chosen
   against
 - [[container-spec-cli]] — the additive `schema_version` rule, and the Open

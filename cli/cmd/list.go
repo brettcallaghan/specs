@@ -13,8 +13,8 @@ import (
 
 // newListCmd builds the `list` subcommand: report a summary of every
 // corpus member, filtered by document type and by whether documents no
-// longer in effect are wanted, per AC-SPECLIST-001.1 through
-// AC-SPECLIST-004.5.
+// longer in effect are wanted, per AC-SPECLIST-001-1 through
+// AC-SPECLIST-004-5.
 //
 // The tenth subcommand, wired like the nine before it: flags in, one
 // Document Core call, one rendering out. It decides nothing about what a
@@ -60,7 +60,7 @@ func newListCmd(streams *ioStreams, configPath *string) *cobra.Command {
 // and a CSV reader given "" yields no field at all. `--type ""` therefore
 // arrived as a slice with no elements, indistinguishable from the flag
 // never having been passed, and Document Core answered "no type filter"
-// with the whole corpus — the opposite of the rejection AC-SPECLIST-002.4
+// with the whole corpus — the opposite of the rejection AC-SPECLIST-002-4
 // requires, and the most dangerous answer to a `--type "$KIND"` whose
 // KIND is unset. An empty occurrence was dropped even beside a good one,
 // so `--type "" --type adr` could not be told from `--type adr`.
@@ -135,9 +135,9 @@ func (v typeFilterValue) String() string {
 //
 // No count, no echo of the filters and no outcome line, per
 // [[cli-output-standards]]'s "the answer is the properties the command
-// established... and SHALL contain nothing else" (AC-SPECLIST-004.5).
+// established... and SHALL contain nothing else" (AC-SPECLIST-004-5).
 // Documents is never nil, so an empty answer renders as `documents: []`
-// rather than as null — the empty collection AC-SPECLIST-001.7 requires
+// rather than as null — the empty collection AC-SPECLIST-001-7 requires
 // be an answer.
 type listResult struct {
 	Documents []corpus.DocumentSummary `json:"documents"`
@@ -154,7 +154,7 @@ type listResult struct {
 // matching nothing is a fact about the corpus rather than a failure of
 // the invocation. A `--type` value the active profile does not register
 // is an invocation error (exit 2), reported on standard error with every
-// registered type rather than answered (AC-SPECLIST-002.4): answering it
+// registered type rather than answered (AC-SPECLIST-002-4): answering it
 // with an empty collection would make a typo indistinguishable from an
 // empty category.
 func runList(streams *ioStreams, configPath string, types []string, all, jsonOut bool) error {
@@ -191,12 +191,12 @@ func runList(streams *ioStreams, configPath string, types []string, all, jsonOut
 }
 
 // renderList writes the answer as YAML, or as JSON under --json, both
-// carrying the same values in the same order (AC-SPECLIST-004.1,
-// AC-SPECLIST-004.2).
+// carrying the same values in the same order (AC-SPECLIST-004-1,
+// AC-SPECLIST-004-2).
 //
 // [renderYAML] is used unchanged: it already implements the YAML style
 // rules, including the double-quoting that keeps a title carrying ": "
-// reading back as written (AC-SPECLIST-004.4), and it resolves fields
+// reading back as written (AC-SPECLIST-004-4), and it resolves fields
 // from the same json tags `encoding/json` does, so the two renderings
 // cannot carry different keys.
 func renderList(streams *ioStreams, result listResult, asJSON bool) error {

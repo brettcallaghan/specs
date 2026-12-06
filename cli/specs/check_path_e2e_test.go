@@ -90,7 +90,7 @@ func corpusFindingsIn(t *testing.T, bin, dir string, paths ...string) []string {
 	return kept
 }
 
-// AC: AC-SPECREF-002.11, AC-SPECREF-002.9
+// AC: AC-SPECREF-002-11, AC-SPECREF-002-9
 func TestCheckPathReportsCitationsAnUncommittedSlugRenameBroke(t *testing.T) {
 	bin := sharedSpec(t)
 	dir := citationRepo(t)
@@ -118,7 +118,7 @@ func TestCheckPathReportsCitationsAnUncommittedSlugRenameBroke(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECREF-002.11
+// AC: AC-SPECREF-002-11
 func TestCheckPathReportsAnchorsElsewhereAHeadingRemovalBroke(t *testing.T) {
 	bin := sharedSpec(t)
 	dir := citationRepo(t)
@@ -139,7 +139,7 @@ func TestCheckPathReportsAnchorsElsewhereAHeadingRemovalBroke(t *testing.T) {
 // as broken by this document's change; nor is anything for a document new
 // since HEAD.
 //
-// AC: AC-SPECREF-002.9
+// AC: AC-SPECREF-002-9
 func TestCheckPathReportsNothingElsewhereWithoutAChangeAgainstHEAD(t *testing.T) {
 	bin := sharedSpec(t)
 	dir := citationRepo(t)
@@ -158,7 +158,7 @@ func TestCheckPathReportsNothingElsewhereWithoutAChangeAgainstHEAD(t *testing.T)
 	}
 }
 
-// AC: AC-SPECREF-002.13
+// AC: AC-SPECREF-002-13
 func TestCheckPathOutsideAWorkTreeNotesWhatItSkipped(t *testing.T) {
 	bin := sharedSpec(t)
 	repo := citationRepo(t)

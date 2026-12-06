@@ -248,7 +248,7 @@ help with. So the CLI reports it through the same machinery as every
 other defect, not as a bare startup failure.
 
 - WHEN the CLI validates `specs.toml`, it SHALL emit findings carrying
-  the rule identifier, severity, path and span that AC-SPEC-006.1 of
+  the rule identifier, severity, path and span that AC-SPEC-006-1 of
   [[frd-spec-index]] requires of every finding, so a
   configuration defect is consumable by the same tooling as a corpus
   defect.
@@ -366,7 +366,7 @@ does apply:
 - [[module-document-core]] — the host the internal surface registers into
 - [[module-spec-profile]] — the profile that populates it
 - [[frd-spec-index]] — FEAT-SPEC-008, the requirements this
-  contract realizes, and AC-SPEC-006.1, the finding shape configuration
+  contract realizes, and AC-SPEC-006-1, the finding shape configuration
   checks emit
 - [[testing-standards]] — the snapshot cases that exercise the
   configuration checks

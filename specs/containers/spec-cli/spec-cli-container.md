@@ -299,12 +299,12 @@ team provides.
     other command.
   - IF a reading command can't write the index it built, THEN the Spec CLI
     SHALL answer with the same output and exit status as when the write
-    succeeds (AC-SPEC-010.7). Enforced by:
+    succeeds (AC-SPEC-010-7). Enforced by:
     `TestAQueryThatCannotPersistTheIndexAnswersUnchanged` in
     `cli/cmd/index_persist_test.go`.
   - WHEN a change alters the meaning or type of a property that an emitted
     index has carried, or removes one, the change SHALL bump
-    `schema_version` (AC-SPEC-002.2). Enforced by: review only.
+    `schema_version` (AC-SPEC-002-2). Enforced by: review only.
   - WHEN a change adds to the index shape without altering a property an
     emitted index has carried, the change MAY keep `schema_version`.
   - WHERE no emitted index has ever carried a property, a change MAY alter
@@ -335,7 +335,7 @@ to a tagged release, published with a `SHA256SUMS` checksum file.
 `.github/workflows/release.yml` publishes the release.
 
 The release build SHALL disable cgo, so that each binary runs with no
-language runtime installed (AC-SPEC-009.4). Enforced by: review only. The
+language runtime installed (AC-SPEC-009-4). Enforced by: review only. The
 `no-runtime` job in `.github/workflows/cli.yml` runs a binary built with cgo
 disabled in an image that holds no language runtime, but it builds that
 binary itself instead of through `scripts/build-release.sh`.
@@ -411,7 +411,7 @@ the one `specs.toml` is validated against.
 ## Open questions
 
 - [ ] Whether the CLI ships a `serve` mode that holds the index in memory
-      across queries. It isn't required: AC-SPEC-009.1 states a latency
+      across queries. It isn't required: AC-SPEC-009-1 states a latency
       target, not a gate, and a warm run (one that reads a current
       `specs.json`) meets it on a quiet machine. It's the natural home for
       filesystem watching, a follow-on capability. Blocks nothing today.

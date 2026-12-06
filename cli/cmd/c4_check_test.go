@@ -83,7 +83,7 @@ func contains(lines []string, fragment string) bool {
 	return false
 }
 
-// AC: AC-C4-DIAG-001.1, AC-C4-DIAG-001.3
+// AC: AC-C4-DIAG-001-1, AC-C4-DIAG-001-3
 func TestC4ParseReportsAnUnreadableStatementAndAnUnreadDiagram(t *testing.T) {
 	findings := c4Findings(c4Run(t))
 
@@ -95,7 +95,7 @@ func TestC4ParseReportsAnUnreadableStatementAndAnUnreadDiagram(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-001.4
+// AC: AC-C4-DIAG-001-4
 func TestADiagramInAFeatureBlueprintIsNotChecked(t *testing.T) {
 	findings := c4Findings(c4Run(t))
 
@@ -104,7 +104,7 @@ func TestADiagramInAFeatureBlueprintIsNotChecked(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-002.1, AC-C4-DIAG-002.2, AC-C4-DIAG-002.5
+// AC: AC-C4-DIAG-002-1, AC-C4-DIAG-002-2, AC-C4-DIAG-002-5
 func TestResolvedNodesExternalNodesAndPassiveStoresRaiseNothing(t *testing.T) {
 	findings := c4Findings(c4Run(t))
 
@@ -121,7 +121,7 @@ func TestResolvedNodesExternalNodesAndPassiveStoresRaiseNothing(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-002.3, AC-C4-DIAG-002.4
+// AC: AC-C4-DIAG-002-3, AC-C4-DIAG-002-4
 func TestUndeclaredAndAmbiguousNodesAreErrors(t *testing.T) {
 	report := c4Run(t)
 
@@ -223,7 +223,7 @@ func at(t *testing.T, f specmodel.Finding, path string, line uint64, severity st
 	}
 }
 
-// AC: AC-C4-DIAG-003.1
+// AC: AC-C4-DIAG-003-1
 func TestABidirectionalArrowIsAnError(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	at(t, relationshipFinding(t, report, "c4/bidirectional"), "docs/containers/alpha.md", 23, "error")
@@ -232,7 +232,7 @@ func TestABidirectionalArrowIsAnError(t *testing.T) {
 // The second a -> b statement — written Rel_Back(b, a) — is the
 // duplicate; Rel(b, a) is a different pair and is not.
 //
-// AC: AC-C4-DIAG-003.2
+// AC: AC-C4-DIAG-003-2
 func TestAnEdgeDrawnTwiceInOneDiagramIsAnError(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	f := relationshipFinding(t, report, "c4/duplicate-edge")
@@ -242,7 +242,7 @@ func TestAnEdgeDrawnTwiceInOneDiagramIsAnError(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-003.3
+// AC: AC-C4-DIAG-003-3
 func TestStatementsThatDisagreeAreAWarningOnTheSecond(t *testing.T) {
 	for _, args := range [][]string{nil, {"docs/containers/beta.md"}} {
 		code := 1
@@ -259,13 +259,13 @@ func TestStatementsThatDisagreeAreAWarningOnTheSecond(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-004.2
+// AC: AC-C4-DIAG-004-2
 func TestContradictoryInteractionTagsAreAnError(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	at(t, relationshipFinding(t, report, "c4/interaction-conflict"), "docs/containers/alpha.md", 27, "error")
 }
 
-// AC: AC-C4-DIAG-004.3
+// AC: AC-C4-DIAG-004-3
 func TestAContractTagNamingNoContractIsAnError(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	f := relationshipFinding(t, report, "c4/contract-unresolved")
@@ -279,7 +279,7 @@ func TestAContractTagNamingNoContractIsAnError(t *testing.T) {
 // does not provide. Rel(a, b) carries it too, and Alpha consumes it and
 // Beta provides it, so that one raises nothing.
 //
-// AC: AC-C4-DIAG-004.4
+// AC: AC-C4-DIAG-004-4
 func TestAContractTagTheEndpointsDoNotDeclareIsAWarning(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	f := relationshipFinding(t, report, "c4/contract-mismatch")
@@ -289,7 +289,7 @@ func TestAContractTagTheEndpointsDoNotDeclareIsAWarning(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-004.5
+// AC: AC-C4-DIAG-004-5
 func TestTagsJoinedWithACommaAreAWarning(t *testing.T) {
 	report := c4RunCase(t, relationshipCase, 1)
 	f := relationshipFinding(t, report, "c4/tag-separator")

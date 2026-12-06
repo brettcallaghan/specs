@@ -74,7 +74,7 @@ func headingNamed(t *testing.T, entry specmodel.IndexEntry, text string) specmod
 // and to the entry where no heading does. Each appears exactly once,
 // whether or not its content is valid, and no finding is raised.
 //
-// AC: AC-SPECSTR-001.2
+// AC: AC-SPECSTR-001-2
 func TestRegisteredRecordBlocksAreRecordedAndAttached(t *testing.T) {
 	built, repo := recordCorpus(t, []corpus.RecordBlockTag{{Tag: "widget"}})
 	entry := entryFor(t, built.Index(), "specs/adrs/adr-001.md")
@@ -117,7 +117,7 @@ func TestRegisteredRecordBlocksAreRecordedAndAttached(t *testing.T) {
 
 // With no tag registered, every collection is empty, never null.
 //
-// AC: AC-SPECSTR-001.2
+// AC: AC-SPECSTR-001-2
 func TestNoRegisteredTagRecordsNoBlocks(t *testing.T) {
 	built, _ := recordCorpus(t, nil)
 	entry := entryFor(t, built.Index(), "specs/adrs/adr-001.md")
@@ -134,7 +134,7 @@ func TestNoRegisteredTagRecordsNoBlocks(t *testing.T) {
 
 // One function decodes a recorded block into the caller's own type.
 //
-// AC: AC-SPECSTR-001.2
+// AC: AC-SPECSTR-001-2
 func TestDecodeRecordBlockDecodesIntoACallerType(t *testing.T) {
 	built, repo := recordCorpus(t, []corpus.RecordBlockTag{{Tag: "widget"}})
 	entry := entryFor(t, built.Index(), "specs/adrs/adr-001.md")
@@ -168,7 +168,7 @@ func TestDecodeRecordBlockDecodesIntoACallerType(t *testing.T) {
 // A record inside a container block decodes from the content the parser
 // reads, not from the raw lines with their prefixes.
 //
-// AC: AC-SPECSTR-001.2
+// AC: AC-SPECSTR-001-2
 func TestDecodeRecordBlockDecodesRecordsInsideContainers(t *testing.T) {
 	cases := map[string]string{
 		"blockquote": "# T\n\n> ```component\n> name: x\n> kind: y\n> ```\n",
@@ -200,7 +200,7 @@ func TestDecodeRecordBlockDecodesRecordsInsideContainers(t *testing.T) {
 // A span that does not cover a fenced block of the block's tag is an
 // error, not an empty decode.
 //
-// AC: AC-SPECSTR-001.2
+// AC: AC-SPECSTR-001-2
 func TestDecodeRecordBlockRejectsASpanThatIsNotABlockOfItsTag(t *testing.T) {
 	src := []byte("# T\n\n```component\nname: x\n```\n\n```other\nname: y\n```\n")
 	found := markdown.Fenced(src, []string{"component"})

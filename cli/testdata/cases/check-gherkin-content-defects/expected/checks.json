@@ -57,7 +57,7 @@
       "message": "Scenario description reads as a normative statement, which is a probable untagged criterion",
       "detail": {
         "kind": "identifier-pattern",
-        "pattern": "^AC-(?P\u003ccode\u003e[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*)-(?P\u003cnumber\u003e[0-9]{3})\\.[0-9]+$"
+        "pattern": "^AC-(?P\u003ccode\u003e[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*)-(?P\u003cnumber\u003e[0-9]{3})-[0-9]+$"
       }
     },
     {

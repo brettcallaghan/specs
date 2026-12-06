@@ -96,7 +96,7 @@ const (
 	// property the configuration schema requires.
 	RuleConfigMissingProperty = specmodel.RuleIdConfigMissingProperty
 	// RuleConfigUndeclaredKey covers a key specs.toml declares that the
-	// configuration schema does not define (AC-SPEC-008.4) — most often a
+	// configuration schema does not define (AC-SPEC-008-4) — most often a
 	// typo, which is exactly why an undeclared key is checked rather than
 	// silently ignored.
 	RuleConfigUndeclaredKey = specmodel.RuleIdConfigUndeclaredKey
@@ -111,7 +111,7 @@ const (
 	// [corpus.ValidateRegistration]. A registration is compiled in and so
 	// has no position of its own; every finding this rule covers is
 	// positioned at [profile].name, the configuration value that selected
-	// it (AC-SPECREF-004.3).
+	// it (AC-SPECREF-004-3).
 	RuleConfigInvalidRegistration = specmodel.RuleIdConfigInvalidRegistration
 	// RuleLinkMapInvalid covers a link map that cannot be read at all, or
 	// that go-yaml cannot parse — including a slug repeated as a
@@ -254,7 +254,7 @@ func configUnknownProfile(path string, at specmodel.Span, name string, registere
 // configRegistrationDefect reports one defect [corpus.ValidateRegistration]
 // found in the active profile's own registration, positioned at
 // [profile].name — the only file position a compiled-in registration has
-// (AC-SPECREF-004.3). key names the offending property or status,
+// (AC-SPECREF-004-3). key names the offending property or status,
 // qualified with its document type where the defect belongs to one, so a
 // reader sees exactly what [corpus.RegistrationDefect.Key] alone would
 // leave ambiguous between two document types registering the same
@@ -280,7 +280,7 @@ func configRegistrationDefect(path string, at specmodel.Span, defect corpus.Regi
 
 // linkMapUnreadable reports a link map [LoadLinkMap] could not open at
 // all — most plausibly a path naming nothing, per
-// [[container-spec-cli#Command Surface]]'s AC-SPECMD-005.8. There is no
+// [[container-spec-cli#Command Surface]]'s AC-SPECMD-005-8. There is no
 // source to derive a span from, so the finding carries the position an
 // empty file would.
 func linkMapUnreadable(path string, err error) specmodel.Finding {
@@ -301,7 +301,7 @@ func linkMapUnreadable(path string, err error) specmodel.Finding {
 // linkMapUnparseable reports a link map go-yaml could not decode —
 // invalid YAML syntax, or a slug repeated as a top-level key, which
 // go-yaml itself rejects as a duplicate mapping key rather than letting
-// one silently win (AC-SPECMD-005.8).
+// one silently win (AC-SPECMD-005-8).
 func linkMapUnparseable(path string, src []byte, err error) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleLinkMapInvalid,
@@ -318,12 +318,12 @@ func linkMapUnparseable(path string, src []byte, err error) specmodel.Finding {
 }
 
 // linkMapShape is the shape a link map must have, as a finding about a
-// map of another shape states it (AC-SPECMD-005.13).
+// map of another shape states it (AC-SPECMD-005-13).
 const linkMapShape = `each corpus slug mapped to a record declaring "path", e.g. adr-012: {path: ../adrs/adr-012.md}`
 
 // linkMapWrongShape reports a link map that is valid YAML of the wrong
 // shape: its top level when slug is empty, and otherwise the entry for
-// slug, naming what was found and the shape expected (AC-SPECMD-005.13).
+// slug, naming what was found and the shape expected (AC-SPECMD-005-13).
 func linkMapWrongShape(path string, src []byte, slug, found string) specmodel.Finding {
 	pointer, subject := "", "the link map"
 	if slug != "" {
@@ -365,7 +365,7 @@ func documentUnreadable(path string, err error) specmodel.Finding {
 }
 
 // linkMapMissingPath reports a link-map record for slug that declares no
-// path property (AC-SPECMD-005.8). The pointer names the slug the same
+// path property (AC-SPECMD-005-8). The pointer names the slug the same
 // way a JSON Pointer would, though the source is YAML rather than the
 // JSON a schema violation elsewhere in this package points into.
 func linkMapMissingPath(path string, src []byte, slug string) specmodel.Finding {

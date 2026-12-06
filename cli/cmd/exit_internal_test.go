@@ -1,11 +1,11 @@
 // Whitebox tests for exitCodeFor and buildCheckReport: the exit-status
-// derivation rule (AC-SPEC-006.6, AC-SPEC-006.7) and the --only
-// accounting (AC-SPEC-006.8) that back the check subcommand.
+// derivation rule (AC-SPEC-006-6, AC-SPEC-006-7) and the --only
+// accounting (AC-SPEC-006-8) that back the check subcommand.
 //
 // These run against a synthetic [finding.Report] rather than a real
 // corpus, because no check registered in this sprint raises severity
 // warning or unverified (cli/core/finding's own doc comment says so) —
-// there is no corpus fixture that could exercise AC-SPEC-006.7
+// there is no corpus fixture that could exercise AC-SPEC-006-7
 // end-to-end today. Testing the derivation rule directly is what proves
 // the CLI already honors it correctly once such a check exists, rather
 // than leaving it untested until one does.
@@ -30,7 +30,7 @@ func unverifiedFinding(rule specmodel.RuleId) specmodel.Finding {
 	return specmodel.Finding{Rule: rule, Severity: finding.SeverityUnverified, Path: "doc.md", Message: "could not run"}
 }
 
-// AC: AC-SPEC-006.6
+// AC: AC-SPEC-006-6
 func TestExitCodeForIsNonZeroWhenAnyFindingIsAnError(t *testing.T) {
 	report := finding.NewReport(finding.RuleSchemaViolation)
 	report.Add(errorFinding(finding.RuleSchemaViolation))
@@ -43,7 +43,7 @@ func TestExitCodeForIsNonZeroWhenAnyFindingIsAnError(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-006.7
+// AC: AC-SPEC-006-7
 func TestExitCodeForWarningOrUnverifiedOnlyExitsZeroUnlessStrict(t *testing.T) {
 	warningReport := finding.NewReport(finding.RuleSlugPattern)
 	warningReport.Add(warningFinding(finding.RuleSlugPattern))
@@ -73,7 +73,7 @@ func TestExitCodeForCleanReportIsAlwaysZero(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-006.8, AC-SPEC-006.9
+// AC: AC-SPEC-006-8, AC-SPEC-006-9
 func TestBuildCheckReportOnlyRunsNamedChecks(t *testing.T) {
 	findings := []specmodel.Finding{
 		errorFinding(finding.RuleSlugPattern),

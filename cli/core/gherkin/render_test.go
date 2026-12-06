@@ -53,7 +53,7 @@ func toRenderFeature(f *gherkin.Feature) gherkin.RenderFeature {
 	}
 }
 
-// AC: AC-GHK-009.2
+// AC: AC-GHK-009-2
 //
 // Parsing an emitted file yields records equal to those extracted from
 // the source, but for their source location: a feature carrying a
@@ -68,12 +68,12 @@ func TestRenderIsParsesInverse(t *testing.T) {
 		"  I want to pay\n\n" +
 		"  So that my order ships\n\n" +
 		"  Rule: a declined card returns the basket\n\n" +
-		"    @AC-CHK-001.1 @negative\n" +
+		"    @AC-CHK-001-1 @negative\n" +
 		"    Scenario: the card declines\n" +
 		"      The bank is the authority here.\n" +
 		"      Given a basket\n" +
 		"      When the card declines\n\n" +
-		"  @AC-CHK-001.2\n" +
+		"  @AC-CHK-001-2\n" +
 		"  Scenario: pays with a card\n" +
 		"    Given a basket\n" +
 		"      \"\"\"\n" +
@@ -83,11 +83,11 @@ func TestRenderIsParsesInverse(t *testing.T) {
 		"  Scenario Outline: pays with <method>\n" +
 		"    Given a basket\n" +
 		"    When paying with <method>\n\n" +
-		"    @AC-CHK-001.3\n" +
+		"    @AC-CHK-001-3\n" +
 		"    Examples: accepted\n" +
 		"      | method |\n" +
 		"      | card   |\n\n" +
-		"    @AC-CHK-001.4\n" +
+		"    @AC-CHK-001-4\n" +
 		"    Examples: declined\n" +
 		"      | method |\n" +
 		"      | cash   |\n"
@@ -149,7 +149,7 @@ func TestRenderIsParsesInverse(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-009.1
+// AC: AC-GHK-009-1
 func TestRenderWritesTheOwningDocumentTagAndTheFeatureIdentifierAboveFeature(t *testing.T) {
 	rendered := gherkin.Render(gherkin.RenderFeature{
 		Tags: []string{"frd-checkout", "FEAT-CHK-001"},
@@ -162,12 +162,12 @@ func TestRenderWritesTheOwningDocumentTagAndTheFeatureIdentifierAboveFeature(t *
 	}
 }
 
-// AC: AC-GHK-009.1
+// AC: AC-GHK-009-1
 func TestRenderChoosesScenarioOutlineOnlyWhereTextCarriesAnExamplesBlock(t *testing.T) {
 	plain := gherkin.Render(gherkin.RenderFeature{
 		Name: "Checkout",
 		Criteria: []gherkin.RenderCriterion{
-			{Tags: []string{"AC-CHK-001.1"}, Name: "pays", Text: "Given a basket"},
+			{Tags: []string{"AC-CHK-001-1"}, Name: "pays", Text: "Given a basket"},
 		},
 	})
 	if !strings.Contains(string(plain), "\n  Scenario: pays\n") {
@@ -177,7 +177,7 @@ func TestRenderChoosesScenarioOutlineOnlyWhereTextCarriesAnExamplesBlock(t *test
 	outline := gherkin.Render(gherkin.RenderFeature{
 		Name: "Checkout",
 		Criteria: []gherkin.RenderCriterion{{
-			Tags: []string{"AC-CHK-001.1"},
+			Tags: []string{"AC-CHK-001-1"},
 			Name: "pays with <method>",
 			Text: "Given a basket\nExamples: accepted\n  | method |\n  | card   |",
 		}},

@@ -35,7 +35,7 @@ func entry(path, docType, slug string) specmodel.IndexEntry {
 	return specmodel.IndexEntry{Path: path, Frontmatter: &frontmatter}
 }
 
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextOnAnEmptyCorpusReturnsOne(t *testing.T) {
 	index := specindexOf()
 
@@ -48,7 +48,7 @@ func TestNextOnAnEmptyCorpusReturnsOne(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextIsOneGreaterThanTheHighestAcrossAGapInTheSequence(t *testing.T) {
 	index := specindexOf(
 		entry("specs/adrs/ADR-001-x.md", "adr", "adr-001-x"),
@@ -65,7 +65,7 @@ func TestNextIsOneGreaterThanTheHighestAcrossAGapInTheSequence(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextIsIndependentOfDirectory(t *testing.T) {
 	index := specindexOf(
 		entry("specs/adrs/ADR-005-x.md", "adr", "adr-005-x"),
@@ -83,7 +83,7 @@ func TestNextIsIndependentOfDirectory(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextOnlyCountsMembersOfTheRequestedType(t *testing.T) {
 	index := specindexOf(
 		entry("specs/adrs/ADR-002-x.md", "adr", "adr-002-x"),
@@ -103,7 +103,7 @@ func TestNextOnlyCountsMembersOfTheRequestedType(t *testing.T) {
 // the table but with Numbered false — is refused rather than answered
 // from whatever slugs happen to match.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextRefusesATypeNotRegisteredAsNumbered(t *testing.T) {
 	index := specindexOf(entry("specs/frds/frd-checkout.md", "frd", "frd-checkout"))
 
@@ -117,7 +117,7 @@ func TestNextRefusesATypeNotRegisteredAsNumbered(t *testing.T) {
 // one registered with Numbered false — both mean the profile offers no
 // next-id query for it.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextRefusesATypeAbsentFromTheTable(t *testing.T) {
 	index := specindexOf()
 
@@ -130,7 +130,7 @@ func TestNextRefusesATypeAbsentFromTheTable(t *testing.T) {
 // A member whose frontmatter failed to parse carries no Type or Slug to
 // read, and must not panic or otherwise disrupt the count.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestNextSkipsEntriesWithNoParsedFrontmatter(t *testing.T) {
 	index := specindexOf(
 		entry("specs/adrs/ADR-004-x.md", "adr", "adr-004-x"),
@@ -165,7 +165,7 @@ func specindexOf(entries ...specmodel.IndexEntry) specmodel.SpecIndex {
 // Format writes the number zero-padded to the type's registered width, and
 // unpadded where the width is 0; a wider number is never truncated.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestFormatPadsToTheRegisteredWidth(t *testing.T) {
 	cases := []struct {
 		docType string
@@ -196,7 +196,7 @@ func TestFormatPadsToTheRegisteredWidth(t *testing.T) {
 // A type the profile does not register as numbered, or does not register
 // at all, is refused with the same error Next returns.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestFormatRefusesATypeThatIsNotNumbered(t *testing.T) {
 	for _, docType := range []string{"frd", "unregistered"} {
 		if _, err := numbering.Format(docType, 1, rules); !errors.Is(err, numbering.ErrNotNumbered) {

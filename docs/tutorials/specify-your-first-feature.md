@@ -91,7 +91,7 @@ Open the new FRD and look for the following parts:
   CLI index the corpus.
 - **The user story:** who wants the feature, and why.
 - **Acceptance criteria:** tagged Gherkin scenarios. Each feature has a
-  `FEAT-<CODE>-NNN` tag, and each scenario has an `AC-<CODE>-NNN.N` tag. Tests
+  `FEAT-<CODE>-NNN` tag, and each scenario has an `AC-<CODE>-NNN-N` tag. Tests
   cite these ids to show which criterion they verify.
 
 If a criterion doesn't say what you meant, tell the skill what to change.

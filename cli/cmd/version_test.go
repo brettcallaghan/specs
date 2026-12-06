@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// AC: AC-SPEC-011.7
+// AC: AC-SPEC-011-7
 func TestVersionReport(t *testing.T) {
 	t.Run("ldflags version overrides the module version", func(t *testing.T) {
 		info := &debug.BuildInfo{Main: debug.Module{Version: "(devel)"}}

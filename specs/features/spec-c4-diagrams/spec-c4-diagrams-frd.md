@@ -33,10 +33,10 @@ Resolving a node needs the elements it may name, and two of the checks need
 an element's contract edges. The index carries both:
 
 - **Recorded record blocks.** An un-promoted element is declared by a
-  `component` record block, which the index records per AC-SPECSTR-001.2
+  `component` record block, which the index records per AC-SPECSTR-001-2
   of [[frd-spec-structure]]. Without recorded blocks, a node that names an
   un-promoted element is reported as undeclared.
-- **Each document's type-specific frontmatter.** AC-SPEC-002.1 of
+- **Each document's type-specific frontmatter.** AC-SPEC-002-1 of
   [[frd-spec-index]] requires the index to carry every frontmatter property
   a document's type defines. Node resolution reads `entity_name` and
   `modules` from the index, and the contract checks read the contract edges
@@ -108,25 +108,25 @@ Feature: C4 Diagram Parsing
   feature carries the span of the statement it concerns and a rule
   identifier in the c4 namespace, selectable with --only.
 
-  @AC-C4-DIAG-001.1
+  @AC-C4-DIAG-001-1
   Scenario: A statement the parser cannot read is an error
     Given a C4 diagram containing a statement outside the parsed subset
     When the user runs specs check on that document
     Then the report holds a c4/parse finding of severity error at that statement's span
 
-  @AC-C4-DIAG-001.2
+  @AC-C4-DIAG-001-2
   Scenario: A quoted argument may contain parentheses and commas
     Given a C4 diagram containing Component(x, "X", "Go package (planned), internal", "desc")
     When the user runs specs check on that document
     Then the report holds no c4 finding for that statement
 
-  @AC-C4-DIAG-001.3
+  @AC-C4-DIAG-001-3
   Scenario: A Mermaid diagram the parser does not read is unverified
     Given a mermaid block in an architecture blueprint that is not a C4 diagram, including a C4Dynamic or C4Deployment block
     When the user runs specs check on that document
     Then the report holds a c4/parse finding of severity unverified naming the diagram type
 
-  @AC-C4-DIAG-001.4 @negative
+  @AC-C4-DIAG-001-4 @negative
   Scenario: Diagrams outside architecture blueprints are not checked
     Given a C4 diagram in a feature blueprint
     When the user runs specs check on that document
@@ -150,33 +150,33 @@ Feature: Node Resolution
   component named Parser. External C4 elements and passive stores are
   not declared elements and are never reported as undeclared.
 
-  @AC-C4-DIAG-002.1
+  @AC-C4-DIAG-002-1
   Scenario: A node resolves to the element whose entity name it carries
     Given a container blueprint whose entity_name is Spec CLI
     And a C4 diagram node labelled Spec CLI in a document whose scope includes it
     When the user runs specs check on that document
     Then the report holds no c4 finding for that node
 
-  @AC-C4-DIAG-002.2
+  @AC-C4-DIAG-002-2
   Scenario: A label resolves within the drawing document's scope
     Given two containers whose rosters each declare a component with entity_name Parser
     And a C4Component diagram in the first container's blueprint with a node labelled Parser
     When the user runs specs check on that document
     Then the report holds no c4/ambiguous-node finding for that node
 
-  @AC-C4-DIAG-002.3
+  @AC-C4-DIAG-002-3
   Scenario: A node naming no element in scope is an error
     Given a C4 diagram whose Container or Component node label matches no element in scope
     When the user runs specs check on that document
     Then the report holds a c4/undeclared-node finding of severity error at that node's span
 
-  @AC-C4-DIAG-002.4
+  @AC-C4-DIAG-002-4
   Scenario: A node naming several elements in scope is an error
     Given a C4 diagram node whose label matches the entity names of two elements in scope
     When the user runs specs check on that document
     Then the report holds a c4/ambiguous-node finding of severity error at that node's span, naming both elements
 
-  @AC-C4-DIAG-002.5 @negative
+  @AC-C4-DIAG-002-5 @negative
   Scenario Outline: External C4 elements and passive stores are not undeclared
     Given a C4 diagram whose "<node>" names no element in scope
     When the user runs specs check on that document
@@ -208,19 +208,19 @@ Feature: Relationship Conformance
   relationship across the whole corpus, since an edge may be drawn in both
   of its homes.
 
-  @AC-C4-DIAG-003.1
+  @AC-C4-DIAG-003-1
   Scenario: A bidirectional arrow is an error
     Given a C4 diagram containing a BiRel statement
     When the user runs specs check on that document
     Then the report holds a c4/bidirectional finding of severity error at that statement's span
 
-  @AC-C4-DIAG-003.2
+  @AC-C4-DIAG-003-2
   Scenario: An edge drawn twice in one diagram is an error
     Given a C4 diagram containing two relationship statements from alias a to alias b
     When the user runs specs check on that document
     Then the report holds a c4/duplicate-edge finding of severity error at the second statement's span
 
-  @AC-C4-DIAG-003.3
+  @AC-C4-DIAG-003-3
   Scenario: Relationship statements of one relationship that disagree are a warning
     Given one relationship drawn in two diagrams with different technology arguments
     When the user runs specs check
@@ -242,7 +242,7 @@ Feature: Reserved Relationship Tags
   Mermaid parses a tagged relationship without error, so it will not catch
   a wrong tag; this feature does. Unreserved tags are not checked.
 
-  @AC-C4-DIAG-004.1
+  @AC-C4-DIAG-004-1
   Scenario Outline: Positional and named tags are read alike
     Given the statement <statement>
     When the user runs specs check on that document
@@ -253,25 +253,25 @@ Feature: Reserved Relationship Tags
       | Rel(a, b, "Uses", "HTTP", "", "", "async+audited")     |
       | Rel(a, b, "Uses", "HTTP", $tags="async+audited")       |
 
-  @AC-C4-DIAG-004.2
+  @AC-C4-DIAG-004-2
   Scenario: Contradictory interaction tags are an error
     Given the statement Rel(a, b, "Uses", $tags="sync+async")
     When the user runs specs check on that document
     Then the report holds a c4/interaction-conflict finding of severity error at that statement's span
 
-  @AC-C4-DIAG-004.3
+  @AC-C4-DIAG-004-3
   Scenario: A contract tag naming no contract is an error
     Given the statement Rel(a, b, "Uses", $tags="contract:contract-missing") where no contract has that slug
     When the user runs specs check on that document
     Then the report holds a c4/contract-unresolved finding of severity error at that statement's span
 
-  @AC-C4-DIAG-004.4
+  @AC-C4-DIAG-004-4
   Scenario: A contract tag the endpoints do not declare is a warning
     Given a statement tagged with a contract the source does not consume or the target does not provide
     When the user runs specs check on that document
     Then the report holds a c4/contract-mismatch finding of severity warning at that statement's span
 
-  @AC-C4-DIAG-004.5
+  @AC-C4-DIAG-004-5
   Scenario: Tags joined with a comma are a warning
     Given the statement Rel(a, b, "Uses", $tags="async,audited")
     When the user runs specs check on that document
@@ -288,4 +288,4 @@ Feature: Reserved Relationship Tags
 - [[frd-spec-structure]] — record blocks, which declare un-promoted
   elements
 - [[frd-spec-index]] — the check engine, rule identifiers, and the
-  unverified severity of AC-SPEC-006.3
+  unverified severity of AC-SPEC-006-3

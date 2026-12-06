@@ -67,7 +67,7 @@ const (
 	// value on the same line, which silently cuts the value short at its
 	// "#". It reports at [SeverityWarning]: the block still parses and
 	// the shortened value may even be valid, so it is a probable mistake
-	// rather than a conformance failure (AC-SPEC-003.9).
+	// rather than a conformance failure (AC-SPEC-003-9).
 	RuleInlineComment = specmodel.RuleIdFrontmatterInlineComment
 	// RuleSlugPattern covers a slug that does not match the pattern the
 	// active profile supplies for the document's type.
@@ -159,7 +159,7 @@ const (
 	// RuleTagUnregistered covers a Gherkin tag the active profile's tag
 	// vocabulary assigns no meaning. It is the one Gherkin rule that
 	// reports at [SeverityWarning]: a project's own tags coexist with the
-	// vocabulary, and only a misspelt one loses a meaning (AC-GHK-002.8).
+	// vocabulary, and only a misspelt one loses a meaning (AC-GHK-002-8).
 	RuleTagUnregistered = specmodel.RuleIdGherkinTagUnregistered
 
 	// RuleGherkinParse covers a Gherkin source that could not be parsed.
@@ -260,7 +260,7 @@ func MissingProperty(path string, at specmodel.Span, pointer, property string) s
 }
 
 // InlineComment reports a comment trailing the value of property on the
-// same line, located at the comment's "#" (AC-SPEC-003.9). The text after
+// same line, located at the comment's "#" (AC-SPEC-003-9). The text after
 // the "#" is not part of the value, and quoting the value keeps it.
 func InlineComment(path string, at specmodel.Span, property string) specmodel.Finding {
 	return specmodel.Finding{
@@ -350,10 +350,10 @@ func FrontmatterParse(path string, at specmodel.Span, message string) specmodel.
 // defect is best fixed: a body reference is quoted back exactly as the
 // author wrote it, brackets included, while a frontmatter reference names
 // the property that holds it rather than making the reader search the
-// document for the offending value (AC-SPECREF-002.1, AC-SPECREF-002.3).
+// document for the offending value (AC-SPECREF-002-1, AC-SPECREF-002-3).
 // nonMember is nil for an ordinary unresolved slug and set when the slug
 // matched a non-member file, in which case the message states that
-// reason instead of "matches nothing" (AC-SPECREF-002.7).
+// reason instead of "matches nothing" (AC-SPECREF-002-7).
 func UnresolvedReference(
 	path string, at specmodel.Span, text, slug string,
 	origin specmodel.ReferenceOrigin, nonMember *specmodel.ReferenceNonMember,
@@ -401,7 +401,7 @@ func nonMemberReason(nonMember specmodel.ReferenceNonMember) string {
 
 // UnresolvedAnchor reports a reference's anchor matching no heading of
 // its target document, once the target's slug has resolved and its
-// headings are known (AC-SPECANCH-002.1). Raised against the referring
+// headings are known (AC-SPECANCH-002-1). Raised against the referring
 // document, matching [UnresolvedReference] and every other
 // reference-integrity finding — the reader's next step is to open the
 // target named in the message, not the document this finding is
@@ -422,7 +422,7 @@ func UnresolvedAnchor(path string, at specmodel.Span, anchor, targetPath string)
 
 // AmbiguousAnchor reports an anchor that selects more than one heading of
 // its target document, naming every match by the heading path that
-// selects it alone and the line it is written on (AC-SPECANCH-002.5).
+// selects it alone and the line it is written on (AC-SPECANCH-002-5).
 // Raised against the referring document, like [UnresolvedAnchor].
 func AmbiguousAnchor(path string, at specmodel.Span, anchor, targetPath string, matches []specmodel.AnchorMatch) specmodel.Finding {
 	named := make([]string, len(matches))
@@ -450,7 +450,7 @@ func AmbiguousAnchor(path string, at specmodel.Span, anchor, targetPath string, 
 // It carries [SeverityWarning] rather than [SeverityError]: the target
 // still resolves — the reader reaches a real document that says it has
 // been replaced — so failing a build on it would punish a corpus for
-// retiring anything (AC-SPECREF-002.6). successor is nil where the
+// retiring anything (AC-SPECREF-002-6). successor is nil where the
 // target declares none; not every retirement has a successor, and a
 // message that implied otherwise would send the reader looking for one.
 func RetiredTarget(path string, at specmodel.Span, slug string, successor *string) specmodel.Finding {
@@ -478,7 +478,7 @@ func RetiredTarget(path string, at specmodel.Span, slug string, successor *strin
 // targetPath, both times with the same property, counterpart, sourcePath
 // and targetPath — the same structured detail from both calls, so the
 // two findings describe the relationship in one direction rather than
-// each from its own point of view (AC-SPECREF-002.5). at is the
+// each from its own point of view (AC-SPECREF-002-5). at is the
 // declared value's span when path is sourcePath, and the target's
 // frontmatter-block span when path is targetPath: an absent property has
 // no position of its own.
@@ -501,7 +501,7 @@ func IncompletePairing(path string, at specmodel.Span, property, counterpart, so
 
 // ReferenceType reports a reference-bearing property whose resolved
 // target declares a document `type` other than the one the active
-// profile requires for that property (AC-SPECREF-002.10).
+// profile requires for that property (AC-SPECREF-002-10).
 func ReferenceType(path string, at specmodel.Span, property, slug, expectedType, actualType string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleTypeMismatch,
@@ -524,7 +524,7 @@ func ReferenceType(path string, at specmodel.Span, property, slug, expectedType,
 //
 // It carries [SeverityError]: the slug resolves to a real document, so a
 // build that renders the map's target set incomplete must not pass
-// silently (AC-SPECMD-002.1). citingPath is the document that wrote the
+// silently (AC-SPECMD-002-1). citingPath is the document that wrote the
 // citation, and the finding is raised against it; mapPath is carried
 // alongside so the finding is actionable without the caller having the
 // map open.
@@ -550,7 +550,7 @@ func UnmappedCitation(citingPath string, at specmodel.Span, slug, mapPath string
 // resolves to nothing is as often illustrative prose — a template
 // teaching citation syntax — as it is a mistyped reference, and the two
 // cannot be told apart, so a build with no other finding must not fail
-// on it (AC-SPECMD-002.4). citingPath is the document that wrote the
+// on it (AC-SPECMD-002-4). citingPath is the document that wrote the
 // citation, and the finding is raised against it.
 func UnresolvedCitation(citingPath string, at specmodel.Span, slug string) specmodel.Finding {
 	return specmodel.Finding{
@@ -618,7 +618,7 @@ func Unverified(rule specmodel.RuleId, path string, at specmodel.Span, reason st
 }
 
 // FeatureUntagged reports a Feature carrying no identifier tag
-// (AC-GHK-002.2).
+// (AC-GHK-002-2).
 func FeatureUntagged(path string, at specmodel.Span, pattern string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleFeatureUntagged,
@@ -633,7 +633,7 @@ func FeatureUntagged(path string, at specmodel.Span, pattern string) specmodel.F
 }
 
 // CriterionUntagged reports a Scenario carrying no identifier tag
-// (AC-GHK-002.2, AC-GHK-006.2).
+// (AC-GHK-002-2, AC-GHK-006-2).
 func CriterionUntagged(path string, at specmodel.Span, pattern string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleCriterionUntagged,
@@ -649,7 +649,7 @@ func CriterionUntagged(path string, at specmodel.Span, pattern string) specmodel
 
 // IdentifierMalformed reports an identifier tag that does not match the
 // pattern registered for identifiers of its kind, quoting both
-// (AC-GHK-002.3, AC-GHK-006.5).
+// (AC-GHK-002-3, AC-GHK-006-5).
 func IdentifierMalformed(path string, at specmodel.Span, identifier, pattern string) specmodel.Finding {
 	id := identifier
 	return specmodel.Finding{
@@ -667,7 +667,7 @@ func IdentifierMalformed(path string, at specmodel.Span, identifier, pattern str
 
 // IdentifierMultiple reports a Feature or a Scenario carrying more than
 // one tag matching its identifier pattern, naming every one of them
-// (AC-GHK-002.5).
+// (AC-GHK-002-5).
 func IdentifierMultiple(path string, at specmodel.Span, tags []string, pattern string) specmodel.Finding {
 	joined := strings.Join(tags, ", ")
 	return specmodel.Finding{
@@ -685,7 +685,7 @@ func IdentifierMultiple(path string, at specmodel.Span, tags []string, pattern s
 
 // IdentifierDuplicate reports a feature or a criterion identifier
 // declared by two records in the corpus, against one of them and naming
-// the other's location (AC-GHK-002.4, AC-GHK-003.4).
+// the other's location (AC-GHK-002-4, AC-GHK-003-4).
 //
 // The caller raises one of these against each record, so that checking
 // either one surfaces the collision — the same shape [DuplicateSlug]
@@ -706,7 +706,7 @@ func IdentifierDuplicate(path string, at specmodel.Span, identifier, otherPath s
 }
 
 // CriterionCodeMismatch reports a criterion whose identifier's code and
-// number are not its feature's (AC-GHK-003.6). pattern is the registered
+// number are not its feature's (AC-GHK-003-6). pattern is the registered
 // criterion pattern criterionId matches — this is not a malformed
 // identifier, so the pattern is quoted for context rather than as the
 // constraint that failed; the message states the derivation that did.
@@ -726,7 +726,7 @@ func CriterionCodeMismatch(path string, at specmodel.Span, criterionId, featureI
 }
 
 // OwnerMissing reports a feature in a standalone feature source carrying
-// no owning-document tag (AC-GHK-002.10). Both halves of the detail are
+// no owning-document tag (AC-GHK-002-10). Both halves of the detail are
 // absent: there is no tag to quote, and a standalone feature file is no
 // document, so it names none of its own to disagree with.
 func OwnerMissing(path string, at specmodel.Span, ownerPrefix string) specmodel.Finding {
@@ -742,7 +742,7 @@ func OwnerMissing(path string, at specmodel.Span, ownerPrefix string) specmodel.
 
 // OwnerMismatch reports a feature in a fenced block carrying an
 // owning-document tag that names a document other than the one it is
-// written in, naming both (AC-GHK-002.11).
+// written in, naming both (AC-GHK-002-11).
 func OwnerMismatch(path string, at specmodel.Span, taggedSlug, documentSlug string) specmodel.Finding {
 	tagged, doc := taggedSlug, documentSlug
 	return specmodel.Finding{
@@ -778,7 +778,7 @@ func OwnerUnresolved(path string, at specmodel.Span, slug string) specmodel.Find
 
 // TagUnregistered reports a Gherkin tag, given without its leading `@`,
 // that the tag vocabulary assigns no meaning, naming the tag as written
-// and the qualifiers that are registered (AC-GHK-002.8).
+// and the qualifiers that are registered (AC-GHK-002-8).
 func TagUnregistered(path string, at specmodel.Span, tag string, registered []string) specmodel.Finding {
 	list := "none"
 	if len(registered) > 0 {
@@ -799,7 +799,7 @@ func TagUnregistered(path string, at specmodel.Span, tag string, registered []st
 
 // GherkinParse reports a Gherkin source that could not be parsed, at the
 // line and column of the offending text in the containing document, with
-// the parser's own expectation quoted in the message (AC-GHK-006.1).
+// the parser's own expectation quoted in the message (AC-GHK-006-1).
 func GherkinParse(path string, at specmodel.Span, expected string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleGherkinParse,
@@ -813,7 +813,7 @@ func GherkinParse(path string, at specmodel.Span, expected string) specmodel.Fin
 	}
 }
 
-// CriterionEmpty reports a criterion with no steps (AC-GHK-006.2). It
+// CriterionEmpty reports a criterion with no steps (AC-GHK-006-2). It
 // carries no structured detail beyond the shared envelope: unlike a
 // malformed identifier, an empty criterion has no offending value to
 // quote — only its own absence, which the message states.
@@ -850,7 +850,7 @@ func ScenarioProse(path string, at specmodel.Span, pattern string) specmodel.Fin
 
 // ExamplesPartiallyTagged reports a Scenario Outline whose Examples
 // blocks carry an identifier on some and not others, naming the
-// untagged blocks (AC-GHK-002.7, AC-GHK-006.2). Position is the first
+// untagged blocks (AC-GHK-002-7, AC-GHK-006-2). Position is the first
 // untagged block's own span — every one of them is carried in the
 // detail, and the message points a reader at the first if they open
 // nothing else.
@@ -874,7 +874,7 @@ func ExamplesPartiallyTagged(path string, untagged []specmodel.Span) specmodel.F
 }
 
 // C4Parse reports a statement of a C4 diagram the parser could not read,
-// quoting the statement and the parser's reason (AC-C4-DIAG-001.1).
+// quoting the statement and the parser's reason (AC-C4-DIAG-001-1).
 func C4Parse(path string, at specmodel.Span, statement, reason string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleC4Parse,
@@ -891,7 +891,7 @@ func C4Parse(path string, at specmodel.Span, statement, reason string) specmodel
 
 // C4UnreadDiagram reports a `mermaid` block in an architecture blueprint
 // whose diagram type the parser does not read, naming the type
-// (AC-C4-DIAG-001.3). It carries [SeverityUnverified] under
+// (AC-C4-DIAG-001-3). It carries [SeverityUnverified] under
 // [RuleC4Parse]: the block was not looked inside, which is not the claim
 // that it was and is sound.
 func C4UnreadDiagram(path string, at specmodel.Span, diagramType string) specmodel.Finding {
@@ -909,7 +909,7 @@ func C4UnreadDiagram(path string, at specmodel.Span, diagramType string) specmod
 
 // C4UndeclaredNode reports a node, not an external C4 element, whose label
 // names no C4 element in the scope of its C4 drawing document and which is not
-// a passive store (AC-C4-DIAG-002.3).
+// a passive store (AC-C4-DIAG-002-3).
 func C4UndeclaredNode(path string, at specmodel.Span, alias, label string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleC4UndeclaredNode,
@@ -926,7 +926,7 @@ func C4UndeclaredNode(path string, at specmodel.Span, alias, label string) specm
 }
 
 // C4AmbiguousNode reports a node whose label names more than one element
-// in scope, naming every one in slug order (AC-C4-DIAG-002.4).
+// in scope, naming every one in slug order (AC-C4-DIAG-002-4).
 func C4AmbiguousNode(path string, at specmodel.Span, alias, label string, matches []string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleC4AmbiguousNode,
@@ -944,7 +944,7 @@ func C4AmbiguousNode(path string, at specmodel.Span, alias, label string, matche
 }
 
 // C4Bidirectional reports a `BiRel` statement: an arrow states one
-// dependency, in one direction (AC-C4-DIAG-003.1).
+// dependency, in one direction (AC-C4-DIAG-003-1).
 func C4Bidirectional(path string, at specmodel.Span, source, target string) specmodel.Finding {
 	return c4Relationship(RuleC4Bidirectional, SeverityError, path, at, source, target,
 		fmt.Sprintf("BiRel(%s, %s) states no direction; draw the dependency as Rel", source, target))
@@ -952,14 +952,14 @@ func C4Bidirectional(path string, at specmodel.Span, source, target string) spec
 
 // C4DuplicateEdge reports the later of two relationship statements in
 // one diagram from the same source alias to the same target alias, after
-// `Rel_Back` normalisation (AC-C4-DIAG-003.2).
+// `Rel_Back` normalisation (AC-C4-DIAG-003-2).
 func C4DuplicateEdge(path string, at specmodel.Span, source, target string) specmodel.Finding {
 	return c4Relationship(RuleC4DuplicateEdge, SeverityError, path, at, source, target,
 		fmt.Sprintf("%s -> %s is drawn more than once in this diagram", source, target))
 }
 
 // C4InteractionConflict reports a relationship statement tagged both
-// `sync` and `async` (AC-C4-DIAG-004.2).
+// `sync` and `async` (AC-C4-DIAG-004-2).
 func C4InteractionConflict(path string, at specmodel.Span, source, target string) specmodel.Finding {
 	return c4Relationship(RuleC4InteractionConflict, SeverityError, path, at, source, target,
 		fmt.Sprintf("%s -> %s is tagged both sync and async", source, target))
@@ -983,7 +983,7 @@ func c4Relationship(rule specmodel.RuleId, severity specmodel.Severity, path str
 
 // C4StatementConflict reports a statement of a relationship that differs in
 // technology, description or tags from the relationship's first statement
-// by path and then by span, which it names (AC-C4-DIAG-003.3). It is a
+// by path and then by span, which it names (AC-C4-DIAG-003-3). It is a
 // warning: the relationship is declared, and which statement is right is
 // the author's call.
 func C4StatementConflict(path string, at specmodel.Span, source, target, otherPath string, otherSpan specmodel.Span, differs string) specmodel.Finding {
@@ -1004,7 +1004,7 @@ func C4StatementConflict(path string, at specmodel.Span, source, target, otherPa
 }
 
 // C4ContractUnresolved reports a `contract:` tag naming a slug no member
-// of the registered contract type declares (AC-C4-DIAG-004.3).
+// of the registered contract type declares (AC-C4-DIAG-004-3).
 func C4ContractUnresolved(path string, at specmodel.Span, slug, source, target string) specmodel.Finding {
 	return c4Contract(RuleC4ContractUnresolved, SeverityError, path, at, slug, source, target,
 		fmt.Sprintf("contract:%s names no contract", slug))
@@ -1012,7 +1012,7 @@ func C4ContractUnresolved(path string, at specmodel.Span, slug, source, target s
 
 // C4ContractMismatch reports a `contract:` tag naming a contract the
 // source element does not consume or the target element does not
-// provide (AC-C4-DIAG-004.4). why says which.
+// provide (AC-C4-DIAG-004-4). why says which.
 func C4ContractMismatch(path string, at specmodel.Span, slug, source, target, why string) specmodel.Finding {
 	return c4Contract(RuleC4ContractMismatch, SeverityWarning, path, at, slug, source, target,
 		fmt.Sprintf("contract:%s on %s -> %s: %s", slug, source, target, why))
@@ -1036,7 +1036,7 @@ func c4Contract(rule specmodel.RuleId, severity specmodel.Severity, path string,
 
 // C4TagSeparator reports a tags argument containing a comma: tags are
 // joined with `+`, so a comma-joined pair reads as one unreserved tag
-// (AC-C4-DIAG-004.5).
+// (AC-C4-DIAG-004-5).
 func C4TagSeparator(path string, at specmodel.Span, tags string) specmodel.Finding {
 	return specmodel.Finding{
 		Rule:     RuleC4TagSeparator,
@@ -1068,7 +1068,7 @@ func pointerPrefix(pointer string) string {
 // The accounting is the half that is easy to omit and expensive to lack.
 // A report that listed findings alone would let "the slug check passed"
 // and "the slug check was never run" produce identical output, which is
-// exactly the confusion AC-SPEC-006.9 exists to prevent.
+// exactly the confusion AC-SPEC-006-9 exists to prevent.
 //
 // A Report is not safe for concurrent use; a run that checks documents in
 // parallel collects into one Report from a single goroutine.
@@ -1111,7 +1111,7 @@ func NewReport(known ...specmodel.RuleId) *Report {
 //
 // Until the check reports — through [Report.Ran], [Report.Add] or
 // [Report.Unverified] — its outcome is [specmodel.CheckOutcomeUnverified].
-// That default is deliberate and is what AC-SPEC-006.4 asks for: a check
+// That default is deliberate and is what AC-SPEC-006-4 asks for: a check
 // that starts and never finishes must not be reported as having passed,
 // so silence reads as "not known" rather than as "fine".
 func (r *Report) Request(rule specmodel.RuleId) {
@@ -1228,8 +1228,8 @@ func (r *Report) Model() specmodel.FindingReport {
 	for _, rule := range r.order {
 		state := r.results[rule]
 		// A check the run was not asked for is not reported at all, so
-		// it can never read as passed (AC-SPEC-006.9) and a narrowed run
-		// lists only what it was asked (AC-SPEC-006.8).
+		// it can never read as passed (AC-SPEC-006-9) and a narrowed run
+		// lists only what it was asked (AC-SPEC-006-8).
 		if state.outcome == specmodel.CheckOutcomeNotRequested {
 			continue
 		}
@@ -1272,7 +1272,7 @@ func less(a, b specmodel.Finding) bool {
 
 // JSON renders the report as the generated finding JSON.
 //
-// This is the machine rendering AC-SPEC-006.5 requires the command
+// This is the machine rendering AC-SPEC-006-5 requires the command
 // surface to write; the command surface selects it rather than
 // formatting findings itself.
 func (r *Report) JSON() ([]byte, error) {

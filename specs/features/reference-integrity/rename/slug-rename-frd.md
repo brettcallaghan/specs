@@ -51,7 +51,7 @@ not overlooked:
   exactly as they do today. This is the one case an alias would solve
   and a rename can't. It's why `former_slugs` is recorded here as
   rejected-for-now rather than rejected: when the merged graph of
-  AC-SPEC-002.3 is real, the question should be reopened.
+  AC-SPEC-002-3 is real, the question should be reopened.
 - **Renaming the file on disk.** Under [[adr-012]], a slug is
   location-independent (a reference resolves against frontmatter, never
   a path), so a slug rename implies nothing about the filename. Keeping
@@ -107,34 +107,34 @@ Feature: Rename a Slug and Its References
   position are the ones that define the conventions, and they are the
   worst documents in the corpus to silently corrupt.
 
-  @AC-SPECREN-001.1
+  @AC-SPECREN-001-1
   Scenario: One invocation renames the declaration and every reference
     When the CLI is asked to rename a current slug to a new slug
     Then the CLI rewrites the declaring document's frontmatter slug and every reference to it in the corpus in one invocation
 
-  @AC-SPECREN-001.2 @negative
+  @AC-SPECREN-001-2 @negative
   Scenario: Only recorded reference spans are rewritten
     When the CLI performs a rename
     Then the CLI rewrites only spans the index recorded as references
     And the CLI rewrites no matching text in a fenced code block or an inline code span
 
-  @AC-SPECREN-001.3
+  @AC-SPECREN-001-3
   Scenario: An anchor and display text survive the rewrite
     Given a rewritten reference carrying an anchor or display text
     When the CLI rewrites it
     Then the CLI preserves both unchanged
 
-  @AC-SPECREN-001.4
+  @AC-SPECREN-001-4
   Scenario: Reference-bearing frontmatter is rewritten too
     When the CLI performs a rename
     Then the CLI rewrites the value in every frontmatter property the active profile registers as reference-bearing
 
-  @AC-SPECREN-001.5
+  @AC-SPECREN-001-5
   Scenario: The new slug is written in the spelling it was given
     When the CLI performs a rename
     Then the CLI writes the new slug in the spelling it was given, regardless of the letter case each reference used
 
-  @AC-SPECREN-001.6 @negative
+  @AC-SPECREN-001-6 @negative
   Scenario: A slug rename touches no filename
     When the CLI performs a rename
     Then the CLI renames, moves and deletes no file
@@ -142,28 +142,28 @@ Feature: Rename a Slug and Its References
 
 *Examples:* `specs rename adr-011-targeted-verification-gates adr-011`
 edits one ADR's frontmatter and the 26 references across 9 other
-documents (AC-SPECREN-001.1). [[adr-012]] contains
+documents (AC-SPECREN-001-1). [[adr-012]] contains
 `` `[[container-<name>#Display Name]]` `` and other backticked
 illustrations of the notation. A rename driven by text search corrupts
 the document that defines the convention. A rename driven by the
-recorded spans of AC-SPECREF-001.1 can't, because AC-SPECREF-001.2 never
-recorded those as references (AC-SPECREN-001.2).
+recorded spans of AC-SPECREF-001-1 can't, because AC-SPECREF-001-2 never
+recorded those as references (AC-SPECREN-001-2).
 `` `[[old-slug#Element Registry|the registry]]` `` becomes
 `` `[[new-slug#Element Registry|the registry]]` ``: only the slug half
-is the tool's business (AC-SPECREN-001.3). A document's
+is the tool's business (AC-SPECREN-001-3). A document's
 `sources: ["adr-011-targeted-verification-gates"]` and a retired
 document's `superseded_by` are both rewritten, per the properties
-AC-SPECREF-004.2 registers. A rename that swept only body links would
-leave the relational graph pointing at the old name (AC-SPECREN-001.4).
+AC-SPECREF-004-2 registers. A rename that swept only body links would
+leave the relational graph pointing at the old name (AC-SPECREN-001-4).
 `` `[[ADR-011]]` `` and `` `[[adr-011]]` `` both become
 `` `[[adr-012]]` `` when renamed to `adr-012`. Resolution is
-case-insensitive per AC-SPEC-003.4, so both were valid before, and
+case-insensitive per AC-SPEC-003-4, so both were valid before, and
 leaving them divergent preserves a difference that means nothing and
-greps badly (AC-SPECREN-001.5). Renaming the slug of
+greps badly (AC-SPECREN-001-5). Renaming the slug of
 `specs/adrs/adr-011-targeted-verification-gates.md` leaves the path
-untouched (AC-SPECREN-001.6).
+untouched (AC-SPECREN-001-6).
 
-*Rationale:* AC-SPECREN-001.2 is the criterion this whole feature turns
+*Rationale:* AC-SPECREN-001-2 is the criterion this whole feature turns
 on. Renaming references is a five-minute job with `sed`, and a permanent
 hazard: the documents most likely to contain the literal text of a slug
 in a non-reference position are the ones that define the conventions,
@@ -188,27 +188,27 @@ Feature: Preflight and Preview
   of this command is the whole corpus and its input is two strings that
   are easy to transpose, so preview is the default.
 
-  @AC-SPECREN-002.1
+  @AC-SPECREN-002-1
   Scenario: A rename previews by default and writes only when instructed
     When the CLI is asked to rename a slug
     Then the CLI produces a preview of every edit the rename would make
     And the CLI modifies no file unless explicitly instructed to write
 
-  @AC-SPECREN-002.2
+  @AC-SPECREN-002-2
   Scenario: A new slug already in use stops the rename
     Given the new slug is already declared by a corpus member, comparing without regard to letter case
     When the CLI is asked to perform the rename
     Then the CLI reports the conflict
     And the CLI does not perform the rename
 
-  @AC-SPECREN-002.3
+  @AC-SPECREN-002-3
   Scenario: A current slug nothing declares stops the rename
     Given the current slug is declared by no corpus member
     When the CLI is asked to perform the rename
     Then the CLI reports that
     And the CLI does not perform the rename
 
-  @AC-SPECREN-002.4
+  @AC-SPECREN-002-4
   Scenario: A failed write leaves the corpus untouched
     Given a file that cannot be written
     When the CLI performs the rename
@@ -219,23 +219,23 @@ Feature: Preflight and Preview
 *Examples:* `specs rename old new` reports "1 declaration, 26 references
 in 9 documents" with each file and span, and changes nothing. The same
 command with the write instruction performs the rename
-(AC-SPECREN-002.1). Renaming `adr-011` to `adr-012` where `adr-012`
+(AC-SPECREN-002-1). Renaming `adr-011` to `adr-012` where `adr-012`
 exists reports the collision and names the document holding it. It
-doesn't produce the duplicate slug AC-SPEC-003.4 forbids, which would
-leave every reference to either one ambiguous (AC-SPECREN-002.2). A
+doesn't produce the duplicate slug AC-SPEC-003-4 forbids, which would
+leave every reference to either one ambiguous (AC-SPECREN-002-2). A
 transposed argument order is caught instead of rewriting the corpus
-toward a name nothing declares (AC-SPECREN-002.3). A read-only file in
+toward a name nothing declares (AC-SPECREN-002-3). A read-only file in
 the corpus aborts the rename with nothing changed. Otherwise the
 declaring document would be renamed and eleven of twenty-six references
 would still cite the old name. That state is strictly worse than not
 having run the command, because the corpus would disagree with itself in
-a way no single check explains (AC-SPECREN-002.4).
+a way no single check explains (AC-SPECREN-002-4).
 
 *Rationale:* Every criterion here exists because this command's failure
 modes are worse than its success is valuable. A rename that half
 completes, or that renames toward a name already taken, produces a
 corpus that's harder to repair than the one the author started with.
-Preview-by-default (AC-SPECREN-002.1) is the same argument as the
+Preview-by-default (AC-SPECREN-002-1) is the same argument as the
 ordering [[frd-spec-index]] sets between indexing and checking:
 the destructive step is always the one you opt into.
 
@@ -251,17 +251,17 @@ Feature: Outcome
   I want a rename to report what it changed and to leave the corpus resolving
   So that I can verify the result without re-reading every file it touched
 
-  @AC-SPECREN-003.1
+  @AC-SPECREN-003-1
   Scenario: A completed rename reports what it modified
     When a rename completes
     Then the CLI reports every document it modified and the number of references rewritten in each
 
-  @AC-SPECREN-003.2
+  @AC-SPECREN-003-2
   Scenario: A completed rename leaves the corpus resolving
     When a rename completes
     Then no reference to the renamed slug is left unresolved for the reason the rename introduced
 
-  @AC-SPECREN-003.3
+  @AC-SPECREN-003-3
   Scenario: A rename that changes nothing is a successful no-op
     Given a rename that would change nothing
     When it runs
@@ -270,15 +270,15 @@ Feature: Outcome
 ```
 
 *Examples:* Nine documents listed with their counts, summing to 26, are
-the artifact a reviewer reads against the diff (AC-SPECREN-003.1). A
+the artifact a reviewer reads against the diff (AC-SPECREN-003-1). A
 check run immediately after the rename reports no `reference/unresolved`
-finding naming either the old or the new slug (AC-SPECREN-003.2).
+finding naming either the old or the new slug (AC-SPECREN-003-2).
 Renaming a slug to itself, or renaming a document no other document
 references, is a successful no-op. That's consistent with
-AC-SPECREF-003.5 and AC-SPEC-007.2, where an empty answer is an answer
-(AC-SPECREN-003.3).
+AC-SPECREF-003-5 and AC-SPEC-007-2, where an empty answer is an answer
+(AC-SPECREN-003-3).
 
-*Rationale:* AC-SPECREN-003.2 is deliberately written as a property of
+*Rationale:* AC-SPECREN-003-2 is deliberately written as a property of
 the corpus, not as a description of the tool's behavior. A test can
 assert it without knowing how the rename was implemented, and it's the
 criterion an author actually cares about. The others describe how the
@@ -300,31 +300,31 @@ Feature: Command Surface and Skill Adoption
   A command that exists and is not named in the surface an agent reads is
   indistinguishable, in practice, from a command that was never built.
 
-  @AC-SPECREN-004.1
+  @AC-SPECREN-004-1
   Scenario: A rename subcommand is exposed
     Then the CLI exposes a rename subcommand accepting the current slug and the new slug, previewing by default and writing only when instructed, per FEAT-SPECREN-002
 
-  @AC-SPECREN-004.2
+  @AC-SPECREN-004-2
   Scenario: The shipped skill lists the subcommand beside the others
     Then the shipped skill lists the rename subcommand and the question it answers alongside the other subcommands, in the same command surface an agent reads before choosing how to act
 
-  @AC-SPECREN-004.3
+  @AC-SPECREN-004-3
   Scenario: The shipped skill says what the command is for
     Then the shipped skill states that renaming a slug is what this command is for, so that an agent prefers it over editing references directly
 ```
 
 *Examples:* `specs rename adr-011-targeted-verification-gates adr-011`
 previews, and the same command with the write flag performs the rename.
-The subcommand vocabulary AC-SPEC-011.5 lists gains an entry, and the
-existing entries are neither renamed nor repurposed (AC-SPECREN-004.1).
+The subcommand vocabulary AC-SPEC-011-5 lists gains an entry, and the
+existing entries are neither renamed nor repurposed (AC-SPECREN-004-1).
 The command table in [[specs-cli-reference]] gains a
 `specs rename <current-slug> <new-slug>` row reading "Rename a slug and
-every reference to it" (AC-SPECREN-004.2). The guidance sits with the
+every reference to it" (AC-SPECREN-004-2). The guidance sits with the
 existing instruction to prefer the CLI for anything it decides ("its
 answer is verifiable by whoever reviews the work, where yours is an
 assertion"). That instruction applies unchanged to an edit the tool can
-make correctly and a hand sweep frequently can't (AC-SPECREN-004.3, and
-AC-SPECREN-001.2).
+make correctly and a hand sweep frequently can't (AC-SPECREN-004-3, and
+AC-SPECREN-001-2).
 
 *Rationale:* This requirement advertises the command and gates nothing.
 No checkpoint is added to any workflow, and no agent is required to run
@@ -339,7 +339,7 @@ agent reads is indistinguishable, in practice, from a command that was
 never built. Naming it in an acceptance criterion is what stops it being
 dropped as polish once the interesting part works.
 
-The skill's command surface documents a real binary, so AC-SPECREN-004.2
+The skill's command surface documents a real binary, so AC-SPECREN-004-2
 lands when the subcommand does. Advertising a `rename` that doesn't
 exist yet would send an agent to a command that fails, and the skill
 describes exactly the subcommands that are built.
@@ -352,9 +352,9 @@ describes exactly the subcommands that are built.
 - [[frd-spec-index]] — the index, corpus discovery, and command
   surface this feature extends
 - [[frd-spec-anchor-references]] — the anchor half of a reference, whose
-  preservation AC-SPECREN-001.3 requires
+  preservation AC-SPECREN-001-3 requires
 - [[contract-specs-configuration]] — declares the reference-bearing
-  properties AC-SPECREN-001.4 rewrites
+  properties AC-SPECREN-001-4 rewrites
 - [[adr-012]] — the `[[slug]]` convention, and the decision that slugs
   are location-independent
 - [[adr-021]] — Gherkin, the notation these features and acceptance

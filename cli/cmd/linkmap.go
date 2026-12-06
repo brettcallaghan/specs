@@ -20,7 +20,7 @@ type LinkMap map[string]string
 // linkMapRecord is one link-map entry's decoded shape. A record may
 // carry any other property — a copying script's own per-document data,
 // for instance — and this package reads Path and ignores the rest
-// (AC-SPECMD-005.6); go-yaml's default decoding into a struct already
+// (AC-SPECMD-005-6); go-yaml's default decoding into a struct already
 // does that without any option needing to be set.
 type linkMapRecord struct {
 	Path string `yaml:"path"`
@@ -31,14 +31,14 @@ type linkMapRecord struct {
 // mirroring [Load]'s specs.toml handling in this package: the map is
 // caller-supplied file input, so it is read by the Command Surface, and
 // every defect it carries is reported as a finding in one run rather
-// than resolving a map with any known defect (AC-SPECMD-005.4).
+// than resolving a map with any known defect (AC-SPECMD-005-4).
 //
 // Unlike [Load], there is no ErrConfigNotFound distinction here: the
 // link map is a per-invocation input a caller names explicitly, not
 // repository configuration with its own absence contract, so an
 // unreadable file is reported the same way an unparseable one is — a
 // finding naming the file and the fault, and no map resolved
-// (AC-SPECMD-005.8).
+// (AC-SPECMD-005-8).
 //
 // A slug appearing twice as a top-level key is a parse fault, not a
 // silent overwrite: go-yaml rejects a duplicate mapping key while
@@ -46,7 +46,7 @@ type linkMapRecord struct {
 // otherwise.
 //
 // The file is decoded with a YAML parser, so a map written in JSON is
-// accepted unchanged — JSON is valid YAML (AC-SPECMD-005.7).
+// accepted unchanged — JSON is valid YAML (AC-SPECMD-005-7).
 //
 // LoadLinkMap reports every record missing a path in one run rather than
 // stopping at the first, the same "report every defect" discipline
@@ -62,7 +62,7 @@ func LoadLinkMap(path string) (LinkMap, []specmodel.Finding) {
 	// is told apart from a shape fault — it is YAML, but not a mapping of
 	// slugs to records declaring a path — and the shape fault is reported
 	// with the shape expected rather than with the decoder's account of
-	// the mismatch (AC-SPECMD-005.13).
+	// the mismatch (AC-SPECMD-005-13).
 	var untyped any
 	if err := yaml.Unmarshal(src, &untyped); err != nil {
 		return nil, []specmodel.Finding{linkMapUnparseable(path, src, err)}

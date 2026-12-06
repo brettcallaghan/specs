@@ -8,7 +8,7 @@
 # tree to LF is what lets one set of expected bytes be the answer on all
 # three platforms.
 #
-# It does not weaken the CRLF guarantee AC-SPEC-009.7 makes — it is what
+# It does not weaken the CRLF guarantee AC-SPEC-009-7 makes — it is what
 # makes that guarantee testable. The CRLF checkout the criterion names is
 # reproduced synthetically, on every platform, by
 # cli/cmd/portability_test.go, which replays every case from a working

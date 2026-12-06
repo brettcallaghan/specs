@@ -154,7 +154,7 @@ func TestNarrowingKeepsDerivedPropertiesWhole(t *testing.T) {
 // no element and no relationship, with root_declared false. A root naming
 // an element is declared, and a whole-corpus model names no root.
 //
-// AC: AC-C4-004.6
+// AC: AC-C4-004-6
 func TestARootNamingNoElementIsAnsweredAsNotDeclared(t *testing.T) {
 	model, err := buildRooted(t, narrowed(), "component-missing")
 	if err != nil {

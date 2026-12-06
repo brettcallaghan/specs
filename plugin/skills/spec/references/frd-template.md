@@ -75,7 +75,7 @@ Splitting and merging features
 ID conventions
   - Requirements: FEAT-<CODE>-NNN (zero-padded sequence, e.g. FEAT-CHK-001),
     written as a tag on the Feature
-  - Acceptance criteria: AC-<CODE>-NNN.N (e.g. AC-CHK-001.2), written as a
+  - Acceptance criteria: AC-<CODE>-NNN-N (e.g. AC-CHK-001-2), written as a
     tag on the Scenario, deriving its code and number from its Feature's
   - Features share a CODE; a code and a number together identify one. The
     code is the grouping axis, not the slug: a hyphenated slug can't be
@@ -95,7 +95,7 @@ Tags
   |-----------------------------|-------------------------------|----------|
   | @FEAT-<CODE>-<nnn>          | on the Feature                | yes |
   | @frd-<slug>                 | on the Feature, in a .feature file only | yes there |
-  | @AC-<CODE>-<nnn>.<n>        | on each Scenario, or each Examples block that is its own criterion | yes |
+  | @AC-<CODE>-<nnn>-<n>        | on each Scenario, or each Examples block that is its own criterion | yes |
   | @negative                   | on a criterion that forbids   | yes, where it applies |
   | @manual                     | on a hand-verified criterion  | yes, where it applies |
   | @level-unit, -integration, -e2e | on a Scenario             | optional |
@@ -238,17 +238,17 @@ Feature: <Requirement Name>
   <A design note: the constraint that governs this capability and that no
   single criterion states. Omit where there is nothing to say.>
 
-  @AC-<CODE>-001.1
+  @AC-<CODE>-001-1
   Scenario: <what this criterion establishes>
     When <event>
     Then <observable outcome>
 
-  @AC-<CODE>-001.2
+  @AC-<CODE>-001-2
   Scenario: <what this criterion establishes>
     Given <state>
     Then <observable outcome>
 
-  @AC-<CODE>-001.3
+  @AC-<CODE>-001-3
   Scenario: <what this criterion establishes>
     Given <condition>
     When <event>
@@ -267,7 +267,7 @@ Feature: <Requirement Name>
   I want to <action>
   So that I can <outcome>
 
-  @AC-<CODE>-002.1
+  @AC-<CODE>-002-1
   Scenario Outline: <the criterion, stated once over its data>
     When the system receives "<input>"
     Then the system responds with "<result>"
@@ -277,7 +277,7 @@ Feature: <Requirement Name>
       | <value> | <value>  |
       | <value> | <value>  |
 
-  @AC-<CODE>-002.2 @negative
+  @AC-<CODE>-002-2 @negative
   Scenario: <what this criterion forbids>
     Then <the system does not do the forbidden thing>
 ```
@@ -305,17 +305,17 @@ Good example:
     I want confirmation after my payment is processed
     So that I know my order was placed
 
-    @AC-CHK-003.1
+    @AC-CHK-003-1
     Scenario: A successful payment shows the order number
       When payment processing succeeds
       Then the confirmation page shows the order number and estimated delivery date
 
-    @AC-CHK-003.2
+    @AC-CHK-003-2
     Scenario: A declined payment returns the customer to the form
       Given payment processing fails
       Then the customer is returned to the payment form with an error message describing the failure reason
 
-    @AC-CHK-003.3
+    @AC-CHK-003-3
     Scenario: Navigating away does not lose the transaction
       When the customer navigates away during processing
       Then the system completes the transaction and displays the confirmation on their next visit

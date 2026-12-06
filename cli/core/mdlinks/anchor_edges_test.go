@@ -33,7 +33,7 @@ import (
 // that produced content contributes the content and not its own
 // punctuation.
 //
-// AC: AC-SPECMD-001.7
+// AC: AC-SPECMD-001-7
 func TestTheAnchorRuleKeepsUnicodeLettersAndDigitsAndDropsTheRest(t *testing.T) {
 	cases := []struct {
 		name   string
@@ -89,7 +89,7 @@ func TestTheAnchorRuleKeepsUnicodeLettersAndDigitsAndDropsTheRest(t *testing.T) 
 // citing document's path, however the two might spell alike. Getting
 // that wrong emits a target one level short of the file it names.
 //
-// AC: AC-SPECMD-006.1, AC-SPECMD-006.2
+// AC: AC-SPECMD-006-1, AC-SPECMD-006-2
 func TestADerivedTargetMatchesDirectoriesAgainstDirectoriesOnly(t *testing.T) {
 	cases := []struct {
 		name       string

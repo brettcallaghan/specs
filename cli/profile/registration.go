@@ -58,7 +58,7 @@ const successorProperty = "superseded_by"
 
 // typedReferences is the whole of this profile's typed-reference
 // registration: a feature blueprint's `frd` must resolve to a document of
-// type `frd` (AC-SPECREF-002.10).
+// type `frd` (AC-SPECREF-002-10).
 //
 // It is authored rather than derived, because it is the one constraint
 // the vocabulary cannot state. `FeatureBlueprint.frd` is declared as a

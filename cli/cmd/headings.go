@@ -19,8 +19,8 @@ import (
 
 // newHeadingsCmd builds the `headings` subcommand: answer a heading
 // selection with every match's path, text, identifier, level and the span
-// of the content beneath it, per AC-SPECSTR-003.1 through
-// AC-SPECSTR-003.6.
+// of the content beneath it, per AC-SPECSTR-003-1 through
+// AC-SPECSTR-003-6.
 //
 // One flat command with no subcommand of its own, as every command on
 // this surface is. It is the query that makes agent review auditable as
@@ -92,11 +92,11 @@ var errNoEmitWithJSON = errors.New("--json cannot be combined with --emit")
 
 // errNoFullWithEmit rejects --full beside --emit for the same reason: an
 // emitted section is a document payload, to which neither view applies
-// (AC-SPECSTR-003.17).
+// (AC-SPECSTR-003-17).
 var errNoFullWithEmit = errors.New("--full cannot be combined with --emit")
 
 // headingMatch is one heading a selection matched, carrying exactly what
-// AC-SPECSTR-003.1 names.
+// AC-SPECSTR-003-1 names.
 //
 // Section is the span of the content beneath the heading and not the
 // content itself: the index records no section content, and --emit reads
@@ -107,7 +107,7 @@ type headingMatch struct {
 	Identifier string `json:"identifier"`
 	// Anchor is the identifier of each enclosing heading from the
 	// outermost down, then the heading's own, joined by "#"
-	// (AC-SPECSTR-003.9): the part after the "#" of a reference.
+	// (AC-SPECSTR-003-9): the part after the "#" of a reference.
 	Anchor string `json:"anchor"`
 	// Ref is the member's declared slug, "#" and Anchor, or its path in
 	// place of the slug where it declares none. Pasted into specs
@@ -131,10 +131,10 @@ type headingMatch struct {
 // [[cli-output-standards]]'s "the answer is the properties the command
 // established... and SHALL contain nothing else". Matches is never nil,
 // so an empty answer renders as `matches: []` rather than as null — the
-// empty collection that AC-SPECSTR-003.6 requires be an answer.
+// empty collection that AC-SPECSTR-003-6 requires be an answer.
 //
 // Declared is present exactly when the selection has a document half, and
-// is false when no corpus member is that document (AC-SPECSTR-003.8), so
+// is false when no corpus member is that document (AC-SPECSTR-003-8), so
 // a heading that matches nothing reads apart from a document that does
 // not exist. A selection with no document half names no document and
 // carries no such key.
@@ -180,12 +180,12 @@ func (s selection) isPath() bool {
 // corpus's.
 //
 // The corpus is opened warm, as check, refs, slug-exists and next-id do,
-// because a heading query is exactly the corpus query FEAT-SPEC-009.1's
+// because a heading query is exactly the corpus query AC-SPEC-009-1's
 // latency budget is measured against — and because the headings are in
 // the index, a warm open answers without reading a document off disk.
 //
 // It always exits zero. A selection matching nothing is a fact about the
-// corpus rather than a failure of the invocation (AC-SPECSTR-003.6).
+// corpus rather than a failure of the invocation (AC-SPECSTR-003-6).
 func runHeadings(streams *ioStreams, configPath, operand string, emit, all, full, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {
@@ -207,7 +207,7 @@ func runHeadings(streams *ioStreams, configPath, operand string, emit, all, full
 
 	sel := parseSelection(operand)
 	// A member no longer in effect is withheld unless every status was
-	// asked for (AC-SPECSTR-003.14); the same filter serves the query and
+	// asked for (AC-SPECSTR-003-14); the same filter serves the query and
 	// the --emit refusal that lists its matches.
 	var inEffect func(specmodel.IndexEntry) bool
 	if !all {
@@ -230,7 +230,7 @@ func runHeadings(streams *ioStreams, configPath, operand string, emit, all, full
 
 // headingsCompactResult is the default answer: the properties the query
 // established, exactly as [headingsResult] carries them, over the matches
-// in the compact view of [[cli-output-standards]] (AC-SPECSTR-003.16).
+// in the compact view of [[cli-output-standards]] (AC-SPECSTR-003-16).
 type headingsCompactResult struct {
 	Declared *bool                 `json:"declared,omitempty"`
 	Matches  []headingCompactMatch `json:"matches"`
@@ -249,7 +249,7 @@ type headingCompactMatch struct {
 
 // compactHeadings derives the compact view from the full answer, so the
 // two list the same matches in the same order by construction
-// (AC-SPECSTR-003.16).
+// (AC-SPECSTR-003-16).
 func compactHeadings(result headingsResult) headingsCompactResult {
 	compact := headingsCompactResult{
 		Declared: result.Declared,
@@ -282,12 +282,12 @@ func (s selection) declaredIn(index specmodel.SpecIndex) bool {
 //
 // Ordering is the index's throughout rather than the command's, so two
 // runs over an unchanged corpus print identical bytes for the same
-// reason the index itself is byte-identical (AC-SPEC-009.7).
+// reason the index itself is byte-identical (AC-SPEC-009-7).
 //
 // direct runs parallel to the matches and marks the ones the selection
 // itself names, as opposed to those carried only because they are nested
-// inside a match (AC-SPECSTR-003.4). A selection with no heading half
-// names every heading of the documents it selects (AC-SPECSTR-003.3).
+// inside a match (AC-SPECSTR-003-4). A selection with no heading half
+// names every heading of the documents it selects (AC-SPECSTR-003-3).
 func selectHeadings(index specmodel.SpecIndex, sel selection, inEffect func(specmodel.IndexEntry) bool) (matches []headingMatch, direct []bool) {
 	matches = []headingMatch{}
 
@@ -296,7 +296,7 @@ func selectHeadings(index specmodel.SpecIndex, sel selection, inEffect func(spec
 			continue
 		}
 		// A document named explicitly is answered whatever its status
-		// (AC-SPECSTR-003.15): the caller asked for it.
+		// (AC-SPECSTR-003-15): the caller asked for it.
 		if sel.document == "" && inEffect != nil && !inEffect(entry) {
 			continue
 		}
@@ -316,7 +316,7 @@ func selectHeadings(index specmodel.SpecIndex, sel selection, inEffect func(spec
 		// The heading half is a heading path query: one segment is
 		// matched on its identifier, and several select the heading
 		// named by the last beneath each earlier one, at any depth
-		// (AC-SPECSTR-003.10, AC-SPECSTR-003.11) — or, where they spell
+		// (AC-SPECSTR-003-10, AC-SPECSTR-003-11) — or, where they spell
 		// some heading's full path, that heading alone.
 		var selected []bool
 		if sel.heading != "" {
@@ -329,7 +329,7 @@ func selectHeadings(index specmodel.SpecIndex, sel selection, inEffect func(spec
 			chosen[i] = true
 			named[i] = true
 			// A matched heading carries the headings nested beneath it,
-			// each with its own level (AC-SPECSTR-003.4): every heading
+			// each with its own level (AC-SPECSTR-003-4): every heading
 			// after it and deeper than it, up to the next heading at its
 			// own level or above.
 			for j := i + 1; j < len(entry.Headings); j++ {
@@ -362,7 +362,7 @@ func selectHeadings(index specmodel.SpecIndex, sel selection, inEffect func(spec
 }
 
 // selects reports whether entry is within the selection's document half.
-// An empty half selects every corpus member (AC-SPECSTR-003.3).
+// An empty half selects every corpus member (AC-SPECSTR-003-3).
 func (s selection) selects(entry specmodel.IndexEntry) bool {
 	if s.document == "" {
 		return true
@@ -372,7 +372,7 @@ func (s selection) selects(entry specmodel.IndexEntry) bool {
 	}
 	// A slug, compared without regard to letter case, the same way the
 	// corpus's own slug lookup compares one — including a slug recovered
-	// from a member whose frontmatter did not parse (AC-SPEC-003.7).
+	// from a member whose frontmatter did not parse (AC-SPEC-003-7).
 	slug := envelope.DeclaredSlug(entry)
 	return slug != "" && strings.EqualFold(slug, s.document)
 }
@@ -393,7 +393,7 @@ func renderHeadings(streams *ioStreams, result any, asJSON bool) error {
 }
 
 // emitSection writes the content the one heading the selection names
-// stands over, read back through the recorded span (AC-SPECSTR-003.5).
+// stands over, read back through the recorded span (AC-SPECSTR-003-5).
 //
 // A document payload, written as itself: no envelope, no heading and no
 // summary, per [[cli-output-standards]]. That leaves a payload no place
@@ -402,17 +402,17 @@ func renderHeadings(streams *ioStreams, result any, asJSON bool) error {
 // matches but are not counted, since its span already covers their text.
 //
 // No heading named is refused, writing nothing to standard output
-// (AC-SPECSTR-003.13): raw text cannot carry the `declared` property or an
+// (AC-SPECSTR-003-13): raw text cannot carry the `declared` property or an
 // empty `matches`, so an empty output would read the same for an absent
 // heading, an undeclared document and an empty section. The message says
 // which of the first two it was. More than one is an invocation error that writes nothing to standard
 // output and names every heading the selection named, so the caller can
-// narrow it (AC-SPECSTR-003.7). Under "Select one of:" go only the
+// narrow it (AC-SPECSTR-003-7). Under "Select one of:" go only the
 // matches whose ref, pasted back, names that heading
 // alone — tested by running that very selection, not predicted. The rest
 // are listed apart: a one-segment heading path is an identifier
 // comparison and full-path precedence applies to several segments only
-// (AC-SPECSTR-003.11), so a top-level heading of a document with no H1
+// (AC-SPECSTR-003-11), so a top-level heading of a document with no H1
 // that shares its identifier with another heading has no selection of its
 // own, and neither do two siblings sharing text all the way up. Its
 // content is read through the span the query without --emit returns.

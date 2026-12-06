@@ -26,11 +26,11 @@ features:
       end_line: 33
       end_column: 1
     criteria:
-      - id: AC-CHK-001.1
+      - id: AC-CHK-001-1
         path: docs/features/frd-checkout.md
         feature_id: FEAT-CHK-001
         tags:
-          - AC-CHK-001.1
+          - AC-CHK-001-1
           - level-unit
         name: A basket with something in it can be paid for
         text: |-
@@ -49,11 +49,11 @@ features:
           start_column: 1
           end_line: 26
           end_column: 29
-      - id: AC-CHK-001.2
+      - id: AC-CHK-001-2
         path: docs/features/frd-checkout.md
         feature_id: FEAT-CHK-001
         tags:
-          - AC-CHK-001.2
+          - AC-CHK-001-2
           - negative
           - level-unit
         name: An empty basket cannot be paid for

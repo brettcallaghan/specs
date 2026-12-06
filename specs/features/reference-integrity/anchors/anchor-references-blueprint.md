@@ -244,7 +244,7 @@ cases under `cli/testdata/cases/`.
     exit status becomes sensitive to anchors for the first time.
 - The heading tree in `Markdown Structure` SHALL be built before the
   ARES and CHK deltas land. [[frd-spec-structure]] specifies it, and
-  AC-SPECSTR-001.1 (a heading recorded with the span of the content
+  AC-SPECSTR-001-1 (a heading recorded with the span of the content
   beneath it) is all this feature needs from it. Stage 2 lands after
   that criterion does. Shipping stage 2 first would report `unverified`
   for every anchored reference in the corpus, and this repository's own
@@ -290,22 +290,22 @@ checks in `Corpus`; CMD = Command Surface in [[container-spec-cli]].
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPECANCH-001.1 | **AEX (proves)** | unit |
-| AC-SPECANCH-001.2 | **AEX (proves)** | unit |
-| AC-SPECANCH-001.5 | **AEX (proves)** | unit |
-| AC-SPECANCH-001.6 | **SREF (proves)**, AEX | integration |
-| AC-SPECANCH-002.1 | **CHK (proves)**, ARES, FIND | unit |
-| AC-SPECANCH-002.2 | **ARES (proves)**, MDL | unit |
-| AC-SPECANCH-002.4 | **CHK (proves)**, ARES, FIND | unit |
-| AC-SPECANCH-002.5 | **CHK (proves)**, ARES, FIND | unit |
-| AC-SPECANCH-002.6 | **ARES (proves)** | unit |
-| AC-SPECANCH-002.7 | **ARES (proves)**, AEX | unit |
-| AC-SPECANCH-002.8 | **CHK (proves)**, ARES | unit |
-| AC-SPECANCH-002.9 | **CHK (proves)**, CMD, FIND | integration |
-| AC-SPECANCH-003.1 | **CMD (proves)**, ARES | integration |
-| AC-SPECANCH-003.2 | **CHK (proves)**, CMD | integration |
-| AC-SPECANCH-003.3 | **CMD (proves)** | integration |
-| AC-SPECANCH-003.4 | **CMD (proves)**, ARES | integration |
+| AC-SPECANCH-001-1 | **AEX (proves)** | unit |
+| AC-SPECANCH-001-2 | **AEX (proves)** | unit |
+| AC-SPECANCH-001-5 | **AEX (proves)** | unit |
+| AC-SPECANCH-001-6 | **SREF (proves)**, AEX | integration |
+| AC-SPECANCH-002-1 | **CHK (proves)**, ARES, FIND | unit |
+| AC-SPECANCH-002-2 | **ARES (proves)**, MDL | unit |
+| AC-SPECANCH-002-4 | **CHK (proves)**, ARES, FIND | unit |
+| AC-SPECANCH-002-5 | **CHK (proves)**, ARES, FIND | unit |
+| AC-SPECANCH-002-6 | **ARES (proves)** | unit |
+| AC-SPECANCH-002-7 | **ARES (proves)**, AEX | unit |
+| AC-SPECANCH-002-8 | **CHK (proves)**, ARES | unit |
+| AC-SPECANCH-002-9 | **CHK (proves)**, CMD, FIND | integration |
+| AC-SPECANCH-003-1 | **CMD (proves)**, ARES | integration |
+| AC-SPECANCH-003-2 | **CHK (proves)**, CMD | integration |
+| AC-SPECANCH-003-3 | **CMD (proves)** | integration |
+| AC-SPECANCH-003-4 | **CMD (proves)**, ARES | integration |
 
 ## Key decisions
 
@@ -344,16 +344,16 @@ checks in `Corpus`; CMD = Command Surface in [[container-spec-cli]].
 - [x] Every AC in the coverage table is verified at its declared level
   and cited from its tests per [[ac-traceability-standards]] — all 16.
   Eleven of the twelve declared `unit` carry an `// AC:` comment on a
-  unit test: AC-SPECANCH-001.1/.2/.5 in
-  `cli/core/references/references_test.go`; 002.2/.6/.7 in
-  `cli/core/references/anchor_test.go`; 002.1/.4/.5/.8/.9 in
-  `cli/core/corpus/anchor_check_test.go`. The five declared
+  unit test: AC-SPECANCH-001-1, -2 and -5 in
+  `cli/core/references/references_test.go`; 002-2, 002-6 and 002-7
+  in `cli/core/references/anchor_test.go`; 002-1, 002-4, 002-5, 002-8
+  and 002-9 in `cli/core/corpus/anchor_check_test.go`. The five declared
   `integration` are cited by a snapshot case manifest's `cites`, which
   [[testing-standards]] accepts equally: `index-citation-anchor`
-  (001.6), `check-anchor-defects` and `check-only-anchor-rule` (002.9,
+  (001-6), `check-anchor-defects` and `check-only-anchor-rule` (002-9,
   which is cited at both levels), `refs-anchor` and `refs-anchor-json`
-  (003.1), `check-path-anchor-elsewhere` (003.2), `refs-anchor-no-match`
-  (003.3), `refs-anchor-ambiguous` (003.4)
+  (003-1), `check-path-anchor-elsewhere` (003-2), `refs-anchor-no-match`
+  (003-3), `refs-anchor-ambiguous` (003-4)
 - [x] Every issue listed as subsumed in Tracker reconciliation is closed
   or re-scoped (none: the prerequisite closed as such. The
   retired-document exemption question, which is deferred, and the
@@ -362,10 +362,10 @@ checks in `Corpus`; CMD = Command Surface in [[container-spec-cli]].
 
 - [x] [[frd-spec-markdown-links]]'s revised fragment criteria are
   verified by the MDL delta's tests, since this feature is what makes
-  them true — AC-SPECMD-001.3 by
+  them true — AC-SPECMD-001-3 by
   `TestAResolvedAnchorTakesItsFragmentFromTheResolvedHeading` and
   `TestAMappedTargetCarriesTheResolvedHeadingsFragmentToo` in
-  `cli/core/mdlinks/mdlinks_test.go`, AC-SPECMD-001.7 by the
+  `cli/core/mdlinks/mdlinks_test.go`, AC-SPECMD-001-7 by the
   authored-anchor fallback tests in the same file and in
   `cli/core/mdlinks/anchor_edges_test.go`. Both branches are exercised
   by fixture rather than by corpus input, because the matcher resolves
@@ -388,7 +388,7 @@ None.
 - [[frd-spec-reference-integrity]] — the parent feature, whose
   extraction and resolution this design extends
 - [[frd-spec-structure]] — supplies the heading tree stage 2 matches
-  against, in AC-SPECSTR-001.1
+  against, in AC-SPECSTR-001-1
 - [[frd-spec-markdown-links]] — the rewriter MDL makes a consumer of
   the shared derivation
 - [[c4-standards]] — the container, module and component definitions the

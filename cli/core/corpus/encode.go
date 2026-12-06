@@ -17,7 +17,7 @@ import (
 // The generated frontmatter encoder refuses a required enum left at its
 // empty value, and a member that omits one — `status`, a blueprint's
 // `kind` — is a finding for check, never a reason the index cannot be
-// written (AC-SPEC-002.4, AC-SPEC-002.5). envelope.Encode omits such a
+// written (AC-SPEC-002-4, AC-SPEC-002-5). envelope.Encode omits such a
 // property instead, and is byte-identical to the generated encoder
 // everywhere else, so the index of a corpus with no such member is
 // unchanged.

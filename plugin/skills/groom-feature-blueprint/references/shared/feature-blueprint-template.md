@@ -487,7 +487,7 @@ exactly one SHALL be marked as the proving delta — the one whose tests
 carry the AC citation at the declared level — with the others listed
 as participating:
 
-  | AC-PKG-006.1 | SR, **PD (proves)** | unit |
+  | AC-PKG-006-1 | SR, **PD (proves)** | unit |
 
 For `manual` ACs, the proving delta is the one after which the
 behavior is end-to-end verifiable. Grooming places the citation
@@ -511,9 +511,9 @@ delta (— <focus>); ...
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-<PREFIX>-001.1 | <KEY> | unit |
-| AC-<PREFIX>-001.2 | <KEY>, **<KEY2> (proves)** — via [[contract-<name>]] | integration |
-| AC-<PREFIX>-002.1 | <...> | e2e |
+| AC-<PREFIX>-001-1 | <KEY> | unit |
+| AC-<PREFIX>-001-2 | <KEY>, **<KEY2> (proves)** — via [[contract-<name>]] | integration |
+| AC-<PREFIX>-002-1 | <...> | e2e |
 
 ## Key decisions
 

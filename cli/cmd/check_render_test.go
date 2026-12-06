@@ -71,7 +71,7 @@ func topLevelKeys(doc string) []string {
 	return keys
 }
 
-// AC: AC-SPEC-006.5, AC-SPEC-006.11, AC-SPEC-006.12
+// AC: AC-SPEC-006-5, AC-SPEC-006-11, AC-SPEC-006-12
 func TestCheckRendersTheSameValuesAsYAMLAndAsJSON(t *testing.T) {
 	for _, tc := range []struct {
 		name string
@@ -104,7 +104,7 @@ func TestCheckRendersTheSameValuesAsYAMLAndAsJSON(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-006.8, AC-SPEC-006.9
+// AC: AC-SPEC-006-8, AC-SPEC-006-9
 func TestCheckOnlyListsExactlyTheRequestedCheck(t *testing.T) {
 	_, out := runIn(t, "check-only", "check", "--json", "--verbose", "--only", "slug/pattern-mismatch")
 	var report struct {
@@ -156,7 +156,7 @@ type checkSummaryAnswer struct {
 	Checks *json.RawMessage `json:"checks"`
 }
 
-// AC: AC-SPEC-006.11
+// AC: AC-SPEC-006-11
 func TestCheckSummaryCountsTheFindingsItReports(t *testing.T) {
 	for _, tc := range []struct {
 		name string
@@ -192,7 +192,7 @@ func TestCheckSummaryCountsTheFindingsItReports(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-006.12, AC-SPEC-006.13
+// AC: AC-SPEC-006-12, AC-SPEC-006-13
 func TestCheckListsChecksOnlyUnderVerboseAndKeepsItsStatus(t *testing.T) {
 	for _, tc := range []struct {
 		name string

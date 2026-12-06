@@ -11,8 +11,8 @@
 # stops building fails there rather than at release time.
 #
 # Every binary is cross-compiled on one machine from one checkout
-# (AC-SPEC-009.7). CGO_ENABLED=0 makes each a single static file with no libc
-# to find at run time (AC-SPEC-009.4); -trimpath strips the builder's paths so
+# (AC-SPEC-009-7). CGO_ENABLED=0 makes each a single static file with no libc
+# to find at run time (AC-SPEC-009-4); -trimpath strips the builder's paths so
 # the same source gives the same bytes from any checkout directory.
 set -euo pipefail
 

@@ -38,7 +38,7 @@ eliminates most candidates:
   direction must be schema-first rather than code-first.
 - **The toolchain must stay thin and reachable.** The repository runs on bash,
   `python3`, and (per [[adr-015]]) Go. Adopting a tool that drags in a second
-  language runtime is a real cost, and [[frd-spec-index]] AC-SPEC-009.5 rules
+  language runtime is a real cost, and [[frd-spec-index]] AC-SPEC-009-5 rules
   out fetching executable content from the network at install time.
 
 **A conflict of interest applies to this decision and is recorded here
@@ -118,7 +118,7 @@ repository remains buildable and correct if Strata is removed.
   struct. Both must be parsed to a generic model and converted to JSON first.
   That's the two-step path that [[module-document-core]]'s Frontmatter component
   already describes, and the component independently needs it anyway to retain
-  each property's raw text for AC-SPEC-003.2.
+  each property's raw text for AC-SPEC-003-2.
 - **No compatibility tooling exists.** Strata documents its own
   breaking-change rules precisely but enforces none of them, so
   "did this schema change break a consumer?" stays a human judgment.
@@ -133,7 +133,7 @@ repository remains buildable and correct if Strata is removed.
 - [[adr-015]] — Go as the CLI's implementation language, which fixes the
   Go-struct requirement this decision serves
 - [[frd-spec-index]] — the feature these models exist for;
-  AC-SPEC-009.5 constrains install-time network access
+  AC-SPEC-009-5 constrains install-time network access
 - [[contract-specs-configuration]] — the `specs.toml` surface modeled in
   `schemas/config.strata`
 - [[module-document-core]] — the Frontmatter component that owns the

@@ -36,7 +36,7 @@ the profile extension point, which this feature widens for the second time. No
 
 Two forms of source produce one shape of record. A second pass beside the corpus
 walk discovers a `.feature` file instead of admitting it as a corpus member
-(AC-SPEC-001.6 stands unamended). A fenced block is found inside a member the
+(AC-SPEC-001-6 stands unamended). A fenced block is found inside a member the
 walk already read.
 
 The delta blocks in dependency order: **MODEL** (feature, criterion and
@@ -73,7 +73,7 @@ Gherkin defect self-contained. The first act of this block is to compile
 - `finding.strata` gains `FindingDetail` variants, each carrying enough
   to act on without reopening the document: a Gherkin grammar error with
   the parser's expectation; an untagged or malformed identifier with the
-  offending text and the pattern it must match (AC-GHK-006.5); a
+  offending text and the pattern it must match (AC-GHK-006-5); a
   duplicate identifier with the other occurrence's path and span; a
   partially tagged outline with the untagged blocks' spans; and an
   owning-document defect with the tag's slug and the containing
@@ -86,11 +86,11 @@ Gherkin defect self-contained. The first act of this block is to compile
   is the recorded no-bump, not an omission.
 - Behavior: `features` SHALL be a list whose order the emitter fixes —
   by the path a feature occurs in, then by its position within that
-  file — so AC-SPEC-009.7's byte-identical output is a property of how
+  file — so AC-SPEC-009-7's byte-identical output is a property of how
   one list is filled rather than of a directory walk.
 - Behavior: a `Criterion`'s `content_hash` SHALL be `sha256:` followed
   by the lowercase hexadecimal digest of the criterion's name and text
-  and nothing else (AC-GHK-005.5).
+  and nothing else (AC-GHK-005-5).
 
 **Anchors:** `schemas/feature.strata`, `schemas/index.strata`,
 `schemas/finding.strata`; `scripts/generate-schemas.sh`, which regenerates
@@ -114,13 +114,13 @@ can.
   registration: the pattern a feature identifier tag matches, the
   pattern a criterion identifier tag matches, the prefix an
   owning-document tag carries, and the qualifier tags the profile
-  assigns meaning to together with what each one means (AC-GHK-002.1).
+  assigns meaning to together with what each one means (AC-GHK-002-1).
 - The registration SHALL state how a criterion identifier derives from
   its feature's, so that the host can check the derivation without
-  knowing either pattern's internal structure (AC-GHK-003.6).
+  knowing either pattern's internal structure (AC-GHK-003-6).
 - A tag matching no registered pattern, carrying no owning-document
   prefix and named by no qualifier SHALL be carried on the record with
-  no meaning (AC-GHK-002.8); the check reports it as a warning.
+  no meaning (AC-GHK-002-8); the check reports it as a warning.
 - Document Core SHALL NOT contain the literal `AC`, `FEAT`, `frd`,
   `negative`, `manual`, or any registered level name. The existing
   boundary test — no non-test source in `cli/core/corpus` carries a
@@ -149,7 +149,7 @@ The heading tree and the comment-block location stay unbuilt and belong to
 **Behavior:**
 
 - The component SHALL locate every fenced block in a document body whose
-  info string matches a registered tag (AC-GHK-001.1).
+  info string matches a registered tag (AC-GHK-001-1).
 - For each such block, the component SHALL return the content between the
   fences, an `Outer` span covering the whole construct including both
   fence lines, and an `Inner` span covering the content alone.
@@ -163,7 +163,7 @@ The heading tree and the comment-block location stay unbuilt and belong to
   deciding where to look.
 - The component SHALL report an offset within a block's content as an
   offset within the containing document, by adding the content's start
-  (AC-GHK-004.2, AC-GHK-006.1).
+  (AC-GHK-004-2, AC-GHK-006-1).
 - An unterminated fence SHALL yield no block, matching the Spans
   scanner's refusal to guess at a dangling delimiter.
 
@@ -186,26 +186,26 @@ nothing to do with C4 could use it, and a vault with `.feature` files can.
   [[adr-021]] measured.
 - The component SHALL produce one feature record per `Feature`, with its
   criteria nested beneath it in the order they are written
-  (AC-GHK-005.4).
+  (AC-GHK-005-4).
 - A feature record SHALL carry its name, its description, its tags as
   written, and its span; a criterion record SHALL carry its name, its
   body as text, its own description, the name of the `Rule` it sits
   beneath where it sits beneath one, its tags, and its span
-  (AC-GHK-005.1, AC-GHK-005.2).
+  (AC-GHK-005-1, AC-GHK-005-2).
 - A criterion's text SHALL be its steps and any example table verbatim,
-  with the block's common indentation removed (AC-GHK-005.3).
+  with the block's common indentation removed (AC-GHK-005-3).
 - A criterion's text SHALL NOT be decomposed into typed steps or keyed
   example rows.
 - The component SHALL emit one criterion record per `Examples` block
   that carries an identifier tag, and one criterion record for a
   `Scenario Outline` whose `Examples` blocks carry none — in the latter
-  case the record's text covers every block (AC-GHK-002.6,
-  AC-GHK-002.9).
+  case the record's text covers every block (AC-GHK-002-6,
+  AC-GHK-002-9).
 - WHERE a source's content begins with a keyword other than `Feature`,
   the component SHALL prepend a synthetic `Feature` header before parsing
-  (AC-GHK-001.4).
+  (AC-GHK-001-4).
 - The component SHALL NOT report any position the synthetic header
-  occupies (AC-GHK-001.5).
+  occupies (AC-GHK-001-5).
 - The component SHALL report every position as its line in the containing
   document, computed as the source's start line plus the parser's line
   minus the number of lines the synthetic header added.
@@ -213,17 +213,17 @@ nothing to do with C4 could use it, and a vault with `.feature` files can.
   and its text alone, excluding every span and every parser node
   identifier — node identifiers are positional counters that shift
   whenever anything above them is edited, so a criterion that moved has
-  not changed (AC-GHK-005.6, AC-GHK-005.7).
+  not changed (AC-GHK-005-6, AC-GHK-005-7).
 - The text a hash is taken over SHALL be normalized to LF line endings
   with the block's common indentation removed and trailing whitespace
   stripped from each line, so that a criterion reindented by a
   containing document's edit, or read from a CRLF checkout, hashes the
   same.
 - A parse failure SHALL be returned as a located error carrying the
-  parser's own expectation (AC-GHK-006.1).
+  parser's own expectation (AC-GHK-006-1).
 - A parse failure SHALL NOT panic or abort a walk.
 - Both source forms SHALL produce equal records but for their source
-  location and their source form (AC-GHK-001.3).
+  location and their source form (AC-GHK-001-3).
 
 **Anchors:** a new `cli/core/gherkin` package;
 `github.com/cucumber/gherkin/go/v42` and
@@ -243,21 +243,21 @@ is the one fact the two forms establish differently.
 
 - The component SHALL treat a regular file whose name ends in `.feature`,
   matched without regard to letter case, as a feature source beneath the
-  spec root (AC-GHK-001.2).
+  spec root (AC-GHK-001-2).
 - The component SHALL read a feature source through the same `os.Root`
   handle and the same CRLF normalization every other read passes
   through.
 - A feature source SHALL produce neither an `IndexEntry` nor an
-  `IndexExclusion`. It is not a `.md` candidate, so AC-SPEC-001.6's
+  `IndexExclusion`. It is not a `.md` candidate, so AC-SPEC-001-6's
   silent pass-over stands and no exception to corpus membership is
   introduced.
 - The component SHALL attribute a feature written in a fenced block to
   the document the block is written in, requiring no tag to say so
-  (AC-GHK-001.7), and a feature written in a feature source to the
-  document its owning-document tag names (AC-GHK-001.2).
+  (AC-GHK-001-7), and a feature written in a feature source to the
+  document its owning-document tag names (AC-GHK-001-2).
 - The component SHALL record every extracted feature in `SpecIndex`'s
   `features` collection with its path, its source form, and the block's
-  outer span where it was written as one (AC-GHK-005.8).
+  outer span where it was written as one (AC-GHK-005-8).
 - `Fingerprint` SHALL fold every feature source's repository-relative
   path and content digest into the input hash, on the same walk, so that
   editing a `.feature` file invalidates a persisted index. A hash that
@@ -268,10 +268,10 @@ is the one fact the two forms establish differently.
   pattern changes the index while the files stand still.
 - A source that fails to parse SHALL be recorded as a failure against
   its own file and the walk SHALL continue, so indexing never fails as a
-  whole (AC-SPEC-002.4).
+  whole (AC-SPEC-002-4).
 - A feature source SHALL sit in the directory its owning document sits
   in; discovery searches the spec root and needs no location of its own
-  (AC-GHK-001.6).
+  (AC-GHK-001-6).
 
 **Anchors:** `cli/core/corpus` (`Build`, `Fingerprint`, `Open`,
 `Write`); `cli/core/markdown` from MDS and `cli/core/gherkin` from GHK.
@@ -279,7 +279,7 @@ is the one fact the two forms establish differently.
 ### Tag registrations in [[module-spec-profile]] (modified) — PREG
 
 **Intent:** Populate the extension point XPT widened with this framework's
-vocabulary: the tag table that [[frd-gherkin-adoption]]'s AC-GHK-002.1 fixes,
+vocabulary: the tag table that [[frd-gherkin-adoption]]'s AC-GHK-002-1 fixes,
 and nothing beyond it. As with every other registration here, the rules are
 registered as data, not implemented as code, so that a reviewer can check a
 pattern against the guide it mirrors.
@@ -288,13 +288,13 @@ pattern against the guide it mirrors.
 
 - The module SHALL register the feature identifier pattern
   `^[A-Z]+-[A-Z0-9]+-[0-9]{3}$`, the criterion identifier pattern
-  `^AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`, and the owning-document tag prefix
-  `frd-` (AC-GHK-002.1, AC-GHK-002.3).
+  `^AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`, and the owning-document tag prefix
+  `frd-` (AC-GHK-002-1, AC-GHK-002-3).
 - The module SHALL register the derivation rule that a criterion
-  identifier's code and number are its feature's (AC-GHK-003.6).
+  identifier's code and number are its feature's (AC-GHK-003-6).
 - The module SHALL register `negative`, `manual` and the `level-`
   prefixed vocabulary — `unit`, `integration`, `e2e` — as the qualifiers
-  it assigns meaning to, and nothing else (AC-GHK-002.1).
+  it assigns meaning to, and nothing else (AC-GHK-002-1).
 - The registration SHALL be checkable against the generated
   `CriterionId` and `FeatureId` patterns rather than transcribed
   independently, so that the model and the registration cannot drift.
@@ -314,29 +314,29 @@ addressing scheme instead of a convention.
 
 - The component SHALL report `gherkin/criterion-untagged` for a
   `Scenario` carrying no identifier tag, and `gherkin/feature-untagged`
-  for a `Feature` carrying none, each at severity `error` (AC-GHK-002.2,
-  AC-GHK-006.2).
+  for a `Feature` carrying none, each at severity `error` (AC-GHK-002-2,
+  AC-GHK-006-2).
 - The component SHALL report `gherkin/identifier-malformed` for an
   identifier tag not matching its registered pattern, quoting both the
-  identifier as written and the pattern (AC-GHK-002.3, AC-GHK-006.5).
+  identifier as written and the pattern (AC-GHK-002-3, AC-GHK-006-5).
 - The component SHALL report `gherkin/identifier-multiple` for an
   element carrying more than one tag matching an identifier pattern,
-  naming both (AC-GHK-002.5).
+  naming both (AC-GHK-002-5).
 - The component SHALL report `gherkin/identifier-duplicate` against each
   of two records in the corpus declaring the same identifier, naming the
   other's location, for criterion identifiers and for feature
-  identifiers alike (AC-GHK-002.4, AC-GHK-003.4).
+  identifiers alike (AC-GHK-002-4, AC-GHK-003-4).
 - The component SHALL NOT report anything for several features declaring
   the same code with different numbers: a code groups and does not
-  identify (AC-GHK-003.5).
+  identify (AC-GHK-003-5).
 - The component SHALL report `gherkin/criterion-code-mismatch` for a
   criterion whose identifier's code and number are not its feature's
-  (AC-GHK-003.6).
+  (AC-GHK-003-6).
 - The component SHALL report `gherkin/owner-missing` for a feature in a
-  feature source carrying no owning-document tag (AC-GHK-002.10), and
+  feature source carrying no owning-document tag (AC-GHK-002-10), and
   `gherkin/owner-mismatch` for a feature in a fenced block carrying an
   owning-document tag that names a document other than the one it is
-  written in, naming both (AC-GHK-002.11).
+  written in, naming both (AC-GHK-002-11).
 - The component SHALL report `gherkin/owner-unresolved` for an
   owning-document tag whose slug names no corpus member. The FRD
   requires ownership to be recorded and a tag that names nothing cannot
@@ -346,7 +346,7 @@ addressing scheme instead of a convention.
 - The component SHALL report `gherkin/tag-unregistered`, at severity
   warning, for a tag matching no registered pattern, carrying no
   owning-document prefix and named by no qualifier, naming the tag and
-  the registered qualifiers (AC-GHK-002.8).
+  the registered qualifiers (AC-GHK-002-8).
 
 **Anchors:** `cli/core/corpus` (`Check`, `CheckFor`);
 `cli/core/finding` constructors; the registered patterns from PREG.
@@ -363,28 +363,28 @@ actionable by an agent that never opens the standard.
 
 - Every finding this feature raises SHALL carry a rule identifier in the
   `gherkin/` namespace, a severity, a path, a span and a message stating
-  the violated constraint and the offending value (AC-GHK-006.3).
+  the violated constraint and the offending value (AC-GHK-006-3).
 - The component SHALL report `gherkin/parse` for a grammar error, at the
   line and column of the offending text in the containing document, with
-  the parser's own expectation in the message (AC-GHK-006.1).
+  the parser's own expectation in the message (AC-GHK-006-1).
 - The component SHALL report `gherkin/criterion-empty` for a criterion
-  with no steps (AC-GHK-006.2).
+  with no steps (AC-GHK-006-2).
 - The component SHALL report `gherkin/scenario-prose` for a non-empty
   `Scenario` description, as a probable untagged criterion.
 - The component SHALL NOT report a `Feature` description, which carries
-  the user story and is exempt (AC-GHK-006.4).
+  the user story and is exempt (AC-GHK-006-4).
 - The component SHALL report `gherkin/examples-partially-tagged` for a
   `Scenario Outline` where some `Examples` blocks carry an identifier
   and others do not, naming the untagged blocks — the check is partial
   tagging, which is unambiguous, and not the multi-block case itself,
-  which is equally a single criterion in named groups (AC-GHK-002.7,
-  AC-GHK-006.2).
+  which is equally a single criterion in named groups (AC-GHK-002-7,
+  AC-GHK-006-2).
 - Severity SHALL be `error` for an untagged criterion, a duplicated
   identifier and a criterion with no steps, and `warning` for an absent
   `Feature` description and a criterion carrying no verification level
-  (AC-GHK-006.6).
+  (AC-GHK-006-6).
 - WHEN one document is checked, the component SHALL report that
-  document's findings (AC-GHK-006.7).
+  document's findings (AC-GHK-006-7).
 - WHEN one document is checked, the component SHALL resolve identifier
   uniqueness against the whole corpus, reporting a duplicate wherever its
   counterpart sits. This follows the exception `reference/unresolved`
@@ -409,10 +409,10 @@ extraction to feature sources.
 - The component SHALL NOT mask a fenced block whose info string names a
   registered Gherkin tag, so a wikilink written in a feature
   description, a scenario name, a step, a rule name or an examples cell
-  is extracted like any other (AC-GHK-004.1). Every other fenced block
+  is extracted like any other (AC-GHK-004-1). Every other fenced block
   and every inline code span stays masked.
 - A reference extracted from a fenced block SHALL carry the span of the
-  wikilink in the containing document (AC-GHK-004.2).
+  wikilink in the containing document (AC-GHK-004-2).
 - The component SHALL extract references from a feature source and
   record them against that source's path, even though the file is not a
   corpus member. An edge's endpoints are paths, and the referring file
@@ -420,12 +420,12 @@ extraction to feature sources.
 - A reference from a Gherkin source SHALL resolve exactly as one written
   in prose, and an unresolved one SHALL be reported by the existing
   `reference/unresolved` rule rather than by a rule of its own
-  (AC-GHK-004.3).
+  (AC-GHK-004-3).
 - The component SHALL split a reference on its first `#` as it does
   elsewhere.
 - The component SHALL NOT resolve the anchor half against a `Feature`,
   `Rule` or `Scenario` name — a scenario name is not a heading, and
-  anchors resolve against headings (AC-GHK-004.4).
+  anchors resolve against headings (AC-GHK-004-4).
 
 **Anchors:** `cli/core/references` (`Extract`, the `goldmark` code-region
 mask); `cli/core/markdown` from MDS for the fence info string.
@@ -443,28 +443,28 @@ latency budget of their own.
   taking an identifier argument and each opening the corpus warm as
   `check`, `slug-exists`, `next-id` and `refs` already do.
 - `specs feature <id>` SHALL return that feature's record including its
-  criteria (AC-GHK-007.1); `specs criterion <id>` SHALL return that
-  criterion's record (AC-GHK-007.2).
+  criteria (AC-GHK-007-1); `specs criterion <id>` SHALL return that
+  criterion's record (AC-GHK-007-2).
 - `specs feature --code <CODE>` SHALL return every feature grouped under
   that code, `specs feature` with no argument every feature in the
   corpus, `specs criterion --of <feature-id>` every criterion beneath one
   feature, and `specs criterion --tag <qualifier>` every criterion
-  carrying one qualifier (AC-GHK-003.3, AC-GHK-007.3).
+  carrying one qualifier (AC-GHK-003-3, AC-GHK-007-3).
 - WHEN an identifier, a `--code` or an `--of` feature names no record,
   the command SHALL answer the empty list with `declared: false` and exit
   zero; `declared` is what distinguishes an unknown name from an empty
-  selection (AC-GHK-007.4).
+  selection (AC-GHK-007-4).
 - WHEN `--tag` names a qualifier the profile does not register, the
   command SHALL write the value and every registered qualifier to
-  standard error, nothing to standard output, and exit 2 (AC-GHK-007.8);
+  standard error, nothing to standard output, and exit 2 (AC-GHK-007-8);
   a qualifier written with a leading `@` SHALL match as the bare name
-  does (AC-GHK-007.9).
+  does (AC-GHK-007-9).
 - `--json` SHALL write the matching records as the generated JSON to
-  standard output (AC-GHK-007.5).
+  standard output (AC-GHK-007-5).
 - WHERE the index's inputs are unchanged, both commands SHALL answer from
-  the persisted index without re-walking the corpus (AC-GHK-007.6).
+  the persisted index without re-walking the corpus (AC-GHK-007-6).
 - Both commands SHALL return a feature by identifier regardless of which
-  file it now sits in (AC-GHK-003.1).
+  file it now sits in (AC-GHK-003-1).
 - Their `--help` text SHALL be cobra's rendering of the same
   declarations that define them, as every other subcommand's is.
 
@@ -483,14 +483,14 @@ product and quality tooling needs no second authoring format.
 - `specs feature <id> --emit` SHALL write a valid Gherkin feature file
   carrying that feature's tags, description and criteria, to standard
   output by default and to a named path where `--out` gives one
-  (AC-GHK-009.1). One feature yields one file, as [[adr-021]]'s
+  (AC-GHK-009-1). One feature yields one file, as [[adr-021]]'s
   constraint 8 requires.
 - An emitted file SHALL carry the owning-document tag, which the source
   fenced block does not: the emitted file is a feature source, and a
   feature source names its owner.
 - Parsing an emitted file SHALL yield records equal to those extracted
   from the source but for their source location and their source form
-  (AC-GHK-009.2).
+  (AC-GHK-009-2).
 
 **Anchors:** `cli/cmd`; `cli/core/gherkin` from GHK, which owns the
 rendering as it owns the parsing.
@@ -505,13 +505,13 @@ lowest-priority requirement in the document, so it's the last delta.
 **Behavior:**
 
 - `specs criterion --changed` SHALL compare the current corpus against the
-  persisted index (AC-GHK-008.1).
+  persisted index (AC-GHK-008-1).
 - `specs criterion --changed` SHALL list every criterion whose content
   hash differs, classifying each as changed, added or removed by whether
   its identifier is present in both, only now, or only before
-  (AC-GHK-008.3).
+  (AC-GHK-008-3).
 - A criterion whose content is unchanged and whose position moved SHALL
-  NOT be listed (AC-GHK-008.2).
+  NOT be listed (AC-GHK-008-2).
 - WHERE no persisted index exists, the command SHALL say so rather than
   reporting every criterion as added.
 
@@ -573,7 +573,7 @@ sides of the comparison.
   emitting `UnmarshalJSON` on every generated model. MODEL adds `Feature` and
   `Criterion` to that same generator, and DISC puts them on the read path. So
   landing this feature first would compound a known regression underneath
-  AC-GHK-007.6's answer-from-the-index requirement and make the cause harder to
+  AC-GHK-007-6's answer-from-the-index requirement and make the cause harder to
   isolate.
 - **Out-of-scope** (sequenced follow-on): "migrate acceptance criteria in the
   three FRDs to Gherkin." Nothing here reads a prose criterion ([[adr-021]]
@@ -683,63 +683,63 @@ Surface (change detection).
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-GHK-001.1 | **MDS (proves)**, DISC | unit |
-| AC-GHK-001.2 | **DISC (proves)**, GHK | unit |
-| AC-GHK-001.3 | **GHK (proves)**, DISC | unit |
-| AC-GHK-001.4 | **GHK (proves)** | unit |
-| AC-GHK-001.5 | **GHK (proves)**, MDS | unit |
-| AC-GHK-001.6 | **DISC (proves)** | unit ‡ |
-| AC-GHK-001.7 | **DISC (proves)** | unit |
-| AC-GHK-002.1 | **PREG (proves)**, XPT, GHK | unit |
-| AC-GHK-002.2 | **VTAG (proves)**, PREG | unit |
-| AC-GHK-002.3 | **VTAG (proves)**, PREG | unit |
-| AC-GHK-002.4 | **VTAG (proves)**, DISC | unit |
-| AC-GHK-002.5 | **VTAG (proves)** | unit |
-| AC-GHK-002.6 | **GHK (proves)** | unit |
-| AC-GHK-002.7 | **VCON (proves)**, GHK | unit |
-| AC-GHK-002.8 | **VTAG (proves)**, XPT | unit |
-| AC-GHK-002.9 | **GHK (proves)** | unit |
-| AC-GHK-002.10 | **VTAG (proves)**, DISC | unit |
-| AC-GHK-002.11 | **VTAG (proves)**, DISC | unit |
-| AC-GHK-003.1 | **QRY (proves)**, DISC | integration |
-| AC-GHK-003.2 | **GHK (proves)**, MODEL | unit |
-| AC-GHK-003.3 | **QRY (proves)**, DISC | integration |
-| AC-GHK-003.4 | **VTAG (proves)**, DISC | unit |
-| AC-GHK-003.5 | **VTAG (proves)** | unit |
-| AC-GHK-003.6 | **VTAG (proves)**, PREG, XPT | unit |
-| AC-GHK-004.1 | **GREF (proves)**, MDS | unit |
-| AC-GHK-004.2 | **GREF (proves)**, MDS | unit |
-| AC-GHK-004.3 | **GREF (proves)** | case + unit |
-| AC-GHK-004.4 | **GREF (proves)** | unit |
-| AC-GHK-005.1 | **GHK (proves)**, MODEL, DISC | unit |
-| AC-GHK-005.2 | **GHK (proves)**, MODEL | unit |
-| AC-GHK-005.3 | **MODEL (proves)**, GHK | unit |
-| AC-GHK-005.4 | **MODEL (proves)**, GHK | unit |
-| AC-GHK-005.5 | **GHK (proves)**, MODEL | unit |
-| AC-GHK-005.6 | **GHK (proves)** | unit |
-| AC-GHK-005.7 | **GHK (proves)** | unit |
-| AC-GHK-005.8 | **DISC (proves)**, MODEL | integration |
-| AC-GHK-006.1 | **VCON (proves)**, GHK, MDS | unit |
-| AC-GHK-006.2 | **VCON (proves)**, VTAG | case + unit |
-| AC-GHK-006.3 | **VCON (proves)**, MODEL | case |
-| AC-GHK-006.4 | **VCON (proves)** | unit |
-| AC-GHK-006.5 | **VCON (proves)**, PREG | unit |
-| AC-GHK-006.6 | **VCON (proves)** | unit |
-| AC-GHK-006.7 | **VCON (proves)**, DISC | unit |
-| AC-GHK-007.1 | **QRY (proves)**, DISC | integration |
-| AC-GHK-007.2 | **QRY (proves)**, DISC | integration |
-| AC-GHK-007.3 | **QRY (proves)** | integration |
-| AC-GHK-007.4 | **QRY (proves)** | case |
-| AC-GHK-007.5 | **QRY (proves)**, MODEL | case |
-| AC-GHK-007.6 | **QRY (proves)**, DISC | unit † |
-| AC-GHK-008.1 | **CHG (proves)**, GHK | integration |
-| AC-GHK-008.2 | **CHG (proves)**, GHK | integration |
-| AC-GHK-008.3 | **CHG (proves)** | integration |
-| AC-GHK-009.1 | **EMIT (proves)**, GHK | integration |
-| AC-GHK-009.2 | **EMIT (proves)**, GHK | unit |
-| AC-GHK-009.4 | **GHK (proves)**, MODEL | unit |
+| AC-GHK-001-1 | **MDS (proves)**, DISC | unit |
+| AC-GHK-001-2 | **DISC (proves)**, GHK | unit |
+| AC-GHK-001-3 | **GHK (proves)**, DISC | unit |
+| AC-GHK-001-4 | **GHK (proves)** | unit |
+| AC-GHK-001-5 | **GHK (proves)**, MDS | unit |
+| AC-GHK-001-6 | **DISC (proves)** | unit ‡ |
+| AC-GHK-001-7 | **DISC (proves)** | unit |
+| AC-GHK-002-1 | **PREG (proves)**, XPT, GHK | unit |
+| AC-GHK-002-2 | **VTAG (proves)**, PREG | unit |
+| AC-GHK-002-3 | **VTAG (proves)**, PREG | unit |
+| AC-GHK-002-4 | **VTAG (proves)**, DISC | unit |
+| AC-GHK-002-5 | **VTAG (proves)** | unit |
+| AC-GHK-002-6 | **GHK (proves)** | unit |
+| AC-GHK-002-7 | **VCON (proves)**, GHK | unit |
+| AC-GHK-002-8 | **VTAG (proves)**, XPT | unit |
+| AC-GHK-002-9 | **GHK (proves)** | unit |
+| AC-GHK-002-10 | **VTAG (proves)**, DISC | unit |
+| AC-GHK-002-11 | **VTAG (proves)**, DISC | unit |
+| AC-GHK-003-1 | **QRY (proves)**, DISC | integration |
+| AC-GHK-003-2 | **GHK (proves)**, MODEL | unit |
+| AC-GHK-003-3 | **QRY (proves)**, DISC | integration |
+| AC-GHK-003-4 | **VTAG (proves)**, DISC | unit |
+| AC-GHK-003-5 | **VTAG (proves)** | unit |
+| AC-GHK-003-6 | **VTAG (proves)**, PREG, XPT | unit |
+| AC-GHK-004-1 | **GREF (proves)**, MDS | unit |
+| AC-GHK-004-2 | **GREF (proves)**, MDS | unit |
+| AC-GHK-004-3 | **GREF (proves)** | case + unit |
+| AC-GHK-004-4 | **GREF (proves)** | unit |
+| AC-GHK-005-1 | **GHK (proves)**, MODEL, DISC | unit |
+| AC-GHK-005-2 | **GHK (proves)**, MODEL | unit |
+| AC-GHK-005-3 | **MODEL (proves)**, GHK | unit |
+| AC-GHK-005-4 | **MODEL (proves)**, GHK | unit |
+| AC-GHK-005-5 | **GHK (proves)**, MODEL | unit |
+| AC-GHK-005-6 | **GHK (proves)** | unit |
+| AC-GHK-005-7 | **GHK (proves)** | unit |
+| AC-GHK-005-8 | **DISC (proves)**, MODEL | integration |
+| AC-GHK-006-1 | **VCON (proves)**, GHK, MDS | unit |
+| AC-GHK-006-2 | **VCON (proves)**, VTAG | case + unit |
+| AC-GHK-006-3 | **VCON (proves)**, MODEL | case |
+| AC-GHK-006-4 | **VCON (proves)** | unit |
+| AC-GHK-006-5 | **VCON (proves)**, PREG | unit |
+| AC-GHK-006-6 | **VCON (proves)** | unit |
+| AC-GHK-006-7 | **VCON (proves)**, DISC | unit |
+| AC-GHK-007-1 | **QRY (proves)**, DISC | integration |
+| AC-GHK-007-2 | **QRY (proves)**, DISC | integration |
+| AC-GHK-007-3 | **QRY (proves)** | integration |
+| AC-GHK-007-4 | **QRY (proves)** | case |
+| AC-GHK-007-5 | **QRY (proves)**, MODEL | case |
+| AC-GHK-007-6 | **QRY (proves)**, DISC | unit † |
+| AC-GHK-008-1 | **CHG (proves)**, GHK | integration |
+| AC-GHK-008-2 | **CHG (proves)**, GHK | integration |
+| AC-GHK-008-3 | **CHG (proves)** | integration |
+| AC-GHK-009-1 | **EMIT (proves)**, GHK | integration |
+| AC-GHK-009-2 | **EMIT (proves)**, GHK | unit |
+| AC-GHK-009-4 | **GHK (proves)**, MODEL | unit |
 
-‡ AC-GHK-001.6 states an authoring convention: a feature source sits beside the
+‡ AC-GHK-001-6 states an authoring convention: a feature source sits beside the
 documents of its feature, and nothing in the tool places it there. DISC is its
 proving delta, because discovery over the spec root is what makes the convention
 sufficient. Its level is `unit`, not `manual`:
@@ -747,10 +747,10 @@ sufficient. Its level is `unit`, not `manual`:
 discovery, so the criterion is verified automatically and nothing about it is
 left to a human to check.
 
-† AC-GHK-007.6 is verified by a Go test instead of a snapshot case. The state
+† AC-GHK-007-6 is verified by a Go test instead of a snapshot case. The state
 it's about (an index served warm, with nothing re-walked) can't be staged from a
 case's input corpus, and a snapshot case is pure data by [[testing-standards]]'s
-harness-independence rule. AC-SPECREF-003.4, which is warm-path behavior, is
+harness-independence rule. AC-SPECREF-003-4, which is warm-path behavior, is
 verified the same way for the same reason.
 
 ## Key decisions

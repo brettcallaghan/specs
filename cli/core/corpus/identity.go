@@ -98,7 +98,7 @@ func candidateTags(pattern *regexp.Regexp, prefix string, tags []string) []strin
 
 // untaggedOrMalformedFindings reports gherkin/feature-untagged,
 // gherkin/criterion-untagged and gherkin/identifier-malformed
-// (AC-GHK-002.2, AC-GHK-002.3, AC-GHK-006.2, AC-GHK-006.5) — the three
+// (AC-GHK-002-2, AC-GHK-002-3, AC-GHK-006-2, AC-GHK-006-5) — the three
 // rules that all turn on the same first question, "did this element
 // resolve an identifier", and so are decided together rather than by
 // three independent walks that could each answer differently for one
@@ -164,7 +164,7 @@ func matchedAll(pattern *regexp.Regexp, tags []string) []string {
 
 // multipleFindings reports gherkin/identifier-multiple: an element
 // carrying more than one tag matching its identifier pattern, naming all
-// of them (AC-GHK-002.5).
+// of them (AC-GHK-002-5).
 func multipleFindings(vocab vocabulary, rules FeatureTagRules, features []*gherkin.Feature) []specmodel.Finding {
 	var findings []specmodel.Finding
 	for _, feature := range features {
@@ -195,7 +195,7 @@ type identifierOccurrence struct {
 // duplicateIdentifierFindings reports gherkin/identifier-duplicate for
 // every pair of feature identifiers, and every pair of criterion
 // identifiers, declared identically elsewhere in the recomputed corpus
-// (AC-GHK-002.4, AC-GHK-003.4). Features and criteria are grouped
+// (AC-GHK-002-4, AC-GHK-003-4). Features and criteria are grouped
 // separately — the two vocabularies practically never collide, since
 // they are shaped differently, but nothing here assumes it.
 func duplicateIdentifierFindings(features []*gherkin.Feature) []specmodel.Finding {
@@ -277,9 +277,9 @@ func captureValues(pattern *regexp.Regexp, id string) map[string]string {
 
 // codeMismatchFindings reports gherkin/criterion-code-mismatch: a
 // criterion whose identifier's code and number are not its feature's
-// (AC-GHK-003.6), read from the named captures the profile registers as
+// (AC-GHK-003-6), read from the named captures the profile registers as
 // shared between the two patterns — never from [specmodel.Feature.Code],
-// which groups several features under one code by design (AC-GHK-003.5)
+// which groups several features under one code by design (AC-GHK-003-5)
 // and is therefore the wrong value to require a criterion agree with.
 func codeMismatchFindings(vocab vocabulary, rules FeatureTagRules, features []*gherkin.Feature) []specmodel.Finding {
 	if len(rules.SharedCaptures) == 0 {
@@ -316,14 +316,14 @@ func codeMismatchFindings(vocab vocabulary, rules FeatureTagRules, features []*g
 }
 
 // ownershipFindings reports gherkin/owner-missing, gherkin/owner-mismatch
-// and gherkin/owner-unresolved (AC-GHK-002.10, AC-GHK-002.11): whether a
+// and gherkin/owner-unresolved (AC-GHK-002-10, AC-GHK-002-11): whether a
 // feature's owning document is stated, whether — for a fenced block —
 // it agrees with the document it is written in, and whether the slug it
 // names resolves to a corpus member at all.
 //
 // vocab.owningSlug is asked of feature.Tags directly rather than trusted
 // from feature.Record.DocumentSlug: for a fenced block that value is
-// always the containing document's own slug (AC-GHK-001.7), which is
+// always the containing document's own slug (AC-GHK-001-7), which is
 // what lets a contradicting tag be detected in the first place.
 func ownershipFindings(c *Corpus, vocab vocabulary, features []*gherkin.Feature) []specmodel.Finding {
 	if vocab.owner == "" {
@@ -359,7 +359,7 @@ func ownershipFindings(c *Corpus, vocab vocabulary, features []*gherkin.Feature)
 
 // unregisteredTagFindings reports gherkin/tag-unregistered, a warning, for
 // every Feature and criterion tag the vocabulary assigns no meaning
-// (AC-GHK-002.8): one matching neither identifier pattern in full, not
+// (AC-GHK-002-8): one matching neither identifier pattern in full, not
 // carrying the owning-document prefix, and naming no registered
 // qualifier. Which element a registered tag sits on is not judged.
 //

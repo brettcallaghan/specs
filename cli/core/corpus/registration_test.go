@@ -54,7 +54,7 @@ func registeringProfile() stubProfile {
 func registeredFeatureTags() corpus.FeatureTagRules {
 	return corpus.FeatureTagRules{
 		FeaturePattern:   `^F-(?P<group>[A-Z]+)-(?P<number>[0-9]+)$`,
-		CriterionPattern: `^C-(?P<group>[A-Z]+)-(?P<number>[0-9]+)\.[0-9]+$`,
+		CriterionPattern: `^C-(?P<group>[A-Z]+)-(?P<number>[0-9]+)-[0-9]+$`,
 		OwnerPrefix:      "belongs-to",
 		SharedCaptures:   []string{"group", "number"},
 		Qualifiers: []corpus.QualifierTag{
@@ -69,7 +69,7 @@ func registeredFeatureTags() corpus.FeatureTagRules {
 	}
 }
 
-// AC: AC-SPECREF-004.1
+// AC: AC-SPECREF-004-1
 func TestDocumentTypeRulesCarryTheReferenceRegistration(t *testing.T) {
 	var profile corpus.Profile = registeringProfile()
 

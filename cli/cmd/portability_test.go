@@ -1,5 +1,5 @@
 // Cross-platform reproducibility: the end-to-end evidence for
-// AC-SPEC-009.7 ("WHEN the CLI runs against identical corpus content on
+// AC-SPEC-009-7 ("WHEN the CLI runs against identical corpus content on
 // Linux, macOS, and Windows, the CLI SHALL report the same findings in
 // the same order"), including its worked example — "a corpus checked out
 // with CRLF line endings on Windows yields byte-identical JSON output to
@@ -53,7 +53,7 @@ import (
 // passed — which is the shape of the bug it now guards: a divergence
 // that a findings-only assertion would not have seen.
 //
-// AC: AC-SPEC-009.7
+// AC: AC-SPEC-009-7
 func TestCRLFCheckoutProducesIdenticalOutput(t *testing.T) {
 	entries, err := os.ReadDir(casesDir)
 	if err != nil {

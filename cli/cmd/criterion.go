@@ -18,8 +18,8 @@ import (
 // newCriterionCmd builds the `criterion` subcommand: list acceptance
 // criteria that changed against a git base (--changed, --since and
 // --exit-code, FEAT-GHK-008), and query the corpus by criterion
-// identifier, owning feature or qualifier tag (--of, --tag, AC-GHK-007.2,
-// AC-GHK-007.3). --json applies to both.
+// identifier, owning feature or qualifier tag (--of, --tag, AC-GHK-007-2,
+// AC-GHK-007-3). --json applies to both.
 //
 // --changed and the query surface are mutually exclusive: --changed takes
 // no identifier and answers a comparison against the corpus at a git
@@ -110,13 +110,13 @@ func newCriterionCmd(streams *ioStreams, configPath *string) *cobra.Command {
 //
 // The current side is corpus.Build over the working tree, so committed,
 // staged, unstaged and untracked documents beneath the spec root are all
-// part of it (AC-GHK-008.6). The base side is corpus.Build over the spec
+// part of it (AC-GHK-008-6). The base side is corpus.Build over the spec
 // root as the base commit holds it, materialized by the Revisions
 // component into a temporary directory and rebased there at the same
 // repository-relative paths, so an unmoved document reports one path on
 // both sides. Neither side reads, writes or requires specs.json: the
 // persisted index is rebuilt by any query, so it cannot stand for an
-// earlier state (AC-GHK-008.7).
+// earlier state (AC-GHK-008-7).
 func runCriterionChanged(streams *ioStreams, configPath, since string, exitCode, full, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {
@@ -202,7 +202,7 @@ func buildBaseIndex(opts corpus.Options, since string) (specmodel.SpecIndex, rev
 	baseOpts.RepoRoot = filepath.Join(tree.Root(), repoRel)
 	baseOpts.Root = filepath.Join(tree.Root(), specRel)
 	// A spec root added since the base is absent from the copy; an empty
-	// directory makes every criterion in it read as added (AC-GHK-008.3).
+	// directory makes every criterion in it read as added (AC-GHK-008-3).
 	if err := os.MkdirAll(baseOpts.Root, 0o755); err != nil {
 		return specmodel.SpecIndex{}, revisions.Base{}, environmentError("%s cannot be created: %v", baseOpts.Root, err)
 	}
@@ -228,7 +228,7 @@ func canonicalPath(path string) (string, error) {
 
 // relativeInside is path relative to the work tree's top level, or an
 // environment error naming both when path lies outside it
-// (AC-GHK-008.13).
+// (AC-GHK-008-13).
 func relativeInside(top, path string) (string, error) {
 	if abs, err := filepath.Abs(path); err == nil {
 		path = abs
@@ -263,19 +263,19 @@ func revisionError(err error) error {
 
 // runCriterionQuery converts args and the --of, --tag and --json flags
 // into one corpus lookup and renders the result — the whole of what this
-// command's query surface does (AC-GHK-007.2, AC-GHK-007.3, AC-GHK-007.5).
+// command's query surface does (AC-GHK-007-2, AC-GHK-007-3, AC-GHK-007-5).
 //
 // The corpus is opened warm (corpus.Open), the same as check, slug-exists,
 // next-id and refs, so a query answers from the persisted index without
-// re-walking the corpus when its inputs are unchanged (AC-GHK-007.6).
+// re-walking the corpus when its inputs are unchanged (AC-GHK-007-6).
 //
 // An identifier argument selects one criterion by
 // [corpus.Corpus.Criterion], --of every criterion
 // [corpus.Corpus.CriteriaOf] one feature, and --tag every criterion
 // [corpus.Corpus.CriteriaByTag] one qualifier. An identifier or feature
 // the corpus does not declare is answered with the empty selection and
-// declared false, exiting zero (AC-GHK-007.4); a qualifier the profile
-// does not register is an invocation error (AC-GHK-007.8).
+// declared false, exiting zero (AC-GHK-007-4); a qualifier the profile
+// does not register is an invocation error (AC-GHK-007-8).
 func runCriterionQuery(streams *ioStreams, configPath string, args []string, of, tag string, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {
@@ -329,7 +329,7 @@ func runCriterionQuery(streams *ioStreams, configPath string, args []string, of,
 //
 // Declared states whether the subject the invocation named — the
 // criterion identifier, or the feature --of names — is one the corpus
-// declares (AC-GHK-007.4). It is present exactly when a subject is named,
+// declares (AC-GHK-007-4). It is present exactly when a subject is named,
 // and absent under --tag, whose qualifier is a registered value rather
 // than a subject.
 type criteriaResult struct {
@@ -338,9 +338,9 @@ type criteriaResult struct {
 }
 
 // renderCriteria writes the answer as YAML, or as JSON under --json, both
-// carrying the same values in the same order (AC-GHK-007.2, AC-GHK-007.5).
+// carrying the same values in the same order (AC-GHK-007-2, AC-GHK-007-5).
 // A subject the corpus does not declare is an answer too — the empty
-// selection with declared false, exiting zero (AC-GHK-007.4).
+// selection with declared false, exiting zero (AC-GHK-007-4).
 func renderCriteria(streams *ioStreams, criteria []specmodel.Criterion, isDeclared *bool, asJSON bool) error {
 	if criteria == nil {
 		criteria = []specmodel.Criterion{}
@@ -359,7 +359,7 @@ func renderCriteria(streams *ioStreams, criteria []specmodel.Criterion, isDeclar
 }
 
 // criterionChangesResult is the change listing's answer: the base it was
-// compared against, then the criteria that differ (AC-GHK-008.11).
+// compared against, then the criteria that differ (AC-GHK-008-11).
 // Criteria is never nil, so an empty listing renders as `criteria: []`.
 type criterionChangesResult struct {
 	Base     changeBase        `json:"base"`
@@ -374,17 +374,17 @@ type changeBase struct {
 }
 
 // criterionChange is one criterion's classification against the base:
-// "changed", "added" or "removed", per AC-GHK-008.3, and the path of the
+// "changed", "added" or "removed", per AC-GHK-008-3, and the path of the
 // document holding it — in the current corpus, or in the base for a
 // removed one. A criterion present in both with an unchanged hash —
 // whatever its position in either corpus — has no criterionChange at all
-// (AC-GHK-008.2).
+// (AC-GHK-008-2).
 //
 // Name is the current name for an added or changed criterion and the
 // base's for a removed one, omitted where the criterion has none
-// (AC-GHK-008.11). Record and BaseRecord are set only under --full: Record
+// (AC-GHK-008-11). Record and BaseRecord are set only under --full: Record
 // for an added or changed criterion, BaseRecord for a changed or removed
-// one (AC-GHK-008.16).
+// one (AC-GHK-008-16).
 type criterionChange struct {
 	Id             specmodel.CriterionId `json:"id"`
 	Name           *string               `json:"name,omitempty"`
@@ -402,10 +402,10 @@ const (
 
 // changedCriteria compares base against current by criterion identifier
 // and content hash, classifying each difference by whether the identifier
-// is present in both, only in current, or only in base (AC-GHK-008.1,
-// AC-GHK-008.3). Position is never read: two criteria with the same
+// is present in both, only in current, or only in base (AC-GHK-008-1,
+// AC-GHK-008-3). Position is never read: two criteria with the same
 // identifier and the same content hash are the same criterion, wherever
-// each corpus places it (AC-GHK-008.2).
+// each corpus places it (AC-GHK-008-2).
 //
 // The result is sorted by identifier, so the listing is byte-identical
 // across runs and independent of both corpora's own entry order.

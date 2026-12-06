@@ -137,9 +137,9 @@ features attach further properties under the same `schema_version`.
 | Property | Type | Documentation |
 |----------|------|---------------|
 | path | String | The member's path, relative to the repository root and written with forward slashes on every platform. |
-| frontmatter | [TypedFrontmatter](frontmatter.md#typedfrontmatter)? | The member's parsed frontmatter: every property its document type defines, not only the envelope every type shares (AC-SPEC-002.1).<br><br>Absent exactly when `parse_error` is present: a document whose frontmatter could not be parsed is still indexed, but it has no parsed frontmatter to carry. |
+| frontmatter | [TypedFrontmatter](frontmatter.md#typedfrontmatter)? | The member's parsed frontmatter: every property its document type defines, not only the envelope every type shares (AC-SPEC-002-1).<br><br>Absent exactly when `parse_error` is present: a document whose frontmatter could not be parsed is still indexed, but it has no parsed frontmatter to carry. |
 | parse_error | [ParseError](#parseerror)? | The failure that prevented this member's frontmatter from being parsed, with its position.<br><br>Present exactly when `frontmatter` is absent. A member carrying this property does not make the index a failure; the index is still emitted and still contains every other document. |
-| recovered_slug | String? | The slug a member whose frontmatter failed to parse still states legibly (AC-SPEC-003.7), recorded as declared by this member: references to it resolve, and the slug query answers it, as for a member that parsed.<br><br>Absent when `frontmatter` is present, whose envelope carries the slug, and when no slug is legible. |
+| recovered_slug | String? | The slug a member whose frontmatter failed to parse still states legibly (AC-SPEC-003-7), recorded as declared by this member: references to it resolve, and the slug query answers it, as for a member that parsed.<br><br>Absent when `frontmatter` is present, whose envelope carries the slug, and when no slug is legible. |
 | headings | Array<[Heading](#heading)> | The document's headings, in document order.<br><br>Recorded for every member, including one whose frontmatter could not be parsed: a heading is markdown and does not depend on an envelope. |
 | record_blocks | Array<[RecordBlock](#recordblock)> | The record blocks attached to the document rather than to any heading: those written before the first heading, and those in a document that has none.<br><br>A block inside a heading's section is carried by that heading instead, so every parsed block in a document appears exactly once. |
 
@@ -304,11 +304,11 @@ What the anchor half of a reference resolved to.
 Present on a `Reference` exactly when its anchor is present and its
 target is known: the slug half reached a corpus member, or the anchor
 names no slug and resolves against the document containing the
-reference (AC-SPECANCH-002.6). Absent when the reference carries no
+reference (AC-SPECANCH-002-6). Absent when the reference carries no
 anchor, and absent when the slug half is present and did not resolve —
 the parent feature already reports that reference as broken, and an
 anchor finding on top of it would be a second finding for one mistake
-(AC-SPECANCH-002.8).
+(AC-SPECANCH-002-8).
 
 **Discriminator:** state (String)
 

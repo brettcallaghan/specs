@@ -21,7 +21,7 @@ import (
 
 var (
 	featureTag   = regexp.MustCompile(`^FEAT-([A-Z0-9]+)-[0-9]{3}$`)
-	criterionTag = regexp.MustCompile(`^AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`)
+	criterionTag = regexp.MustCompile(`^AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`)
 )
 
 // vocabulary is a stand-in for what a profile registers: the two rules
@@ -93,12 +93,12 @@ func only(t *testing.T, feature *gherkin.Feature) gherkin.Criterion {
 // the line in the document the source was read from: the source's start
 // line, plus the parser's line, less the lines the header added.
 
-// AC: AC-GHK-001.4
+// AC: AC-GHK-001-4
 func TestASourceBeginningWithAScenarioIsParsedBehindASyntheticHeader(t *testing.T) {
 	doc := "# Checkout\n" + // line 1
 		"\n" + // line 2
 		"```gherkin\n" + // line 3
-		"@AC-CHK-001.1\n" + // line 4
+		"@AC-CHK-001-1\n" + // line 4
 		"Scenario: pays with a card\n" + // line 5
 		"  Given a basket\n" + // line 6
 		"  When the card is accepted\n" + // line 7
@@ -107,7 +107,7 @@ func TestASourceBeginningWithAScenarioIsParsedBehindASyntheticHeader(t *testing.
 	feature := fenced(t, doc)
 
 	criterion := only(t, feature)
-	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001.1"); got != want {
+	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001-1"); got != want {
 		t.Errorf("Id = %q, want %q", got, want)
 	}
 	if got, want := criterion.Record.Span.StartLine, uint64(4); got != want {
@@ -116,13 +116,13 @@ func TestASourceBeginningWithAScenarioIsParsedBehindASyntheticHeader(t *testing.
 	if got, want := criterion.Record.Span.EndLine, uint64(7); got != want {
 		t.Errorf("criterion ends on line %d, want %d", got, want)
 	}
-	want := "@AC-CHK-001.1\nScenario: pays with a card\n  Given a basket\n  When the card is accepted"
+	want := "@AC-CHK-001-1\nScenario: pays with a card\n  Given a basket\n  When the card is accepted"
 	if got := string(span.Slice([]byte(doc), criterion.Record.Span)); got != want {
 		t.Errorf("criterion position slices to %q, want %q", got, want)
 	}
 }
 
-// AC: AC-GHK-001.4
+// AC: AC-GHK-001-4
 func TestEveryReportedLineIsTheLineInTheContainingDocument(t *testing.T) {
 	// The block opens on line 12, so its content opens on line 13 and the
 	// parser's line 2 — line 1 being the synthetic header — is line 13.
@@ -130,7 +130,7 @@ func TestEveryReportedLineIsTheLineInTheContainingDocument(t *testing.T) {
 		"```gherkin\n" + // line 11
 		"Rule: a card that declines returns the basket\n" + // line 12
 		"\n" + // line 13
-		"  @AC-CHK-002.1\n" + // line 14
+		"  @AC-CHK-002-1\n" + // line 14
 		"  Scenario: the card declines\n" + // line 15
 		"    Given a basket\n" + // line 16
 		"```\n" // line 17
@@ -152,7 +152,7 @@ func TestEveryReportedLineIsTheLineInTheContainingDocument(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-001.5
+// AC: AC-GHK-001-5
 func TestNoReportedPositionFallsInsideTheSyntheticHeader(t *testing.T) {
 	doc := "```gherkin\n" + // line 1
 		"Scenario: pays with a card\n" + // line 2
@@ -189,7 +189,7 @@ func TestNoReportedPositionFallsInsideTheSyntheticHeader(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-001.5
+// AC: AC-GHK-001-5
 func TestAFeatureWrittenWithNoHeaderCarriesNoSyntheticName(t *testing.T) {
 	feature := parse(t, "Scenario: pays with a card\n  Given a basket\n")
 
@@ -204,7 +204,7 @@ func TestAFeatureWrittenWithNoHeaderCarriesNoSyntheticName(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-001.4
+// AC: AC-GHK-001-4
 func TestASourceThatDeclaresAFeatureIsParsedWithoutAHeader(t *testing.T) {
 	feature := parse(t, "@FEAT-CHK-001\nFeature: Checkout\n\n  Scenario: pays\n    Given a basket\n")
 
@@ -221,9 +221,9 @@ func TestASourceThatDeclaresAFeatureIsParsedWithoutAHeader(t *testing.T) {
 // else, over text normalized so that moving, reindenting or checking out
 // with CRLF line endings leaves it unchanged.
 
-// AC: AC-GHK-005.5
+// AC: AC-GHK-005-5
 func TestACriterionCarriesAHashOverItsNameAndTextAlone(t *testing.T) {
-	criterion := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n"))
+	criterion := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n"))
 
 	want := gherkin.ContentHashOf(*criterion.Record.Name, criterion.Record.Text)
 	if criterion.Record.ContentHash != want {
@@ -237,13 +237,13 @@ func TestACriterionCarriesAHashOverItsNameAndTextAlone(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.6
+// AC: AC-GHK-005-6
 func TestACriterionThatOnlyMovedHashesIdentically(t *testing.T) {
 	before := "Feature: Checkout\n\n" +
-		"  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n"
+		"  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n"
 	after := "Feature: Checkout\n\n" +
-		"  @AC-CHK-001.2\n  Scenario: browses\n    Given a catalogue\n\n" +
-		"  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n"
+		"  @AC-CHK-001-2\n  Scenario: browses\n    Given a catalogue\n\n" +
+		"  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n"
 
 	moved := only(t, parse(t, before))
 	inserted := parse(t, after)
@@ -261,28 +261,28 @@ func TestACriterionThatOnlyMovedHashesIdentically(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.6
+// AC: AC-GHK-005-6
 func TestReindentingOrCheckingOutWithCRLFLeavesTheHashUnchanged(t *testing.T) {
-	plain := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n    When the card is accepted\n"))
+	plain := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n    When the card is accepted\n"))
 
-	reindented := only(t, fenced(t, "```gherkin\nFeature: Checkout\n\n        @AC-CHK-001.1\n        Scenario: pays\n          Given a basket\n          When the card is accepted\n```\n"))
+	reindented := only(t, fenced(t, "```gherkin\nFeature: Checkout\n\n        @AC-CHK-001-1\n        Scenario: pays\n          Given a basket\n          When the card is accepted\n```\n"))
 	if reindented.Record.ContentHash != plain.Record.ContentHash {
 		t.Errorf("reindenting changed the hash: %q then %q",
 			plain.Record.ContentHash, reindented.Record.ContentHash)
 	}
 
-	crlf := only(t, parse(t, "Feature: Checkout\r\n\r\n  @AC-CHK-001.1\r\n  Scenario: pays\r\n    Given a basket\r\n    When the card is accepted\r\n"))
+	crlf := only(t, parse(t, "Feature: Checkout\r\n\r\n  @AC-CHK-001-1\r\n  Scenario: pays\r\n    Given a basket\r\n    When the card is accepted\r\n"))
 	if crlf.Record.ContentHash != plain.Record.ContentHash {
 		t.Errorf("a CRLF checkout changed the hash: %q then %q",
 			plain.Record.ContentHash, crlf.Record.ContentHash)
 	}
 }
 
-// AC: AC-GHK-005.7
+// AC: AC-GHK-005-7
 func TestEditingACriterionChangesItsHash(t *testing.T) {
-	before := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n"))
-	text := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given an empty basket\n"))
-	name := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays by card\n    Given a basket\n"))
+	before := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n"))
+	text := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given an empty basket\n"))
+	name := only(t, parse(t, "Feature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays by card\n    Given a basket\n"))
 
 	if text.Record.ContentHash == before.Record.ContentHash {
 		t.Error("editing a criterion's text left its hash unchanged")
@@ -292,7 +292,7 @@ func TestEditingACriterionChangesItsHash(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.6
+// AC: AC-GHK-005-6
 func TestTheHashOfANamelessCriterionIsNotTheHashOfItsText(t *testing.T) {
 	// Name and text are separated in the hash, so a name that ends where a
 	// text begins cannot collide with the same characters divided the other
@@ -304,17 +304,17 @@ func TestTheHashOfANamelessCriterionIsNotTheHashOfItsText(t *testing.T) {
 
 // Outlines and their Examples blocks.
 
-// AC: AC-GHK-002.6
+// AC: AC-GHK-002-6
 func TestOneCriterionIsEmittedPerTaggedExamplesBlock(t *testing.T) {
 	feature := parse(t, "Feature: Checkout\n\n"+
 		"  Scenario Outline: pays with <method>\n"+
 		"    Given a basket\n"+
 		"    When paying with <method>\n\n"+
-		"    @AC-CHK-001.1\n"+
+		"    @AC-CHK-001-1\n"+
 		"    Examples: accepted\n"+
 		"      | method |\n"+
 		"      | card   |\n\n"+
-		"    @AC-CHK-001.2\n"+
+		"    @AC-CHK-001-2\n"+
 		"    Examples: declined\n"+
 		"      | method |\n"+
 		"      | cash   |\n")
@@ -323,10 +323,10 @@ func TestOneCriterionIsEmittedPerTaggedExamplesBlock(t *testing.T) {
 		t.Fatalf("feature carries %d criteria, want one per tagged Examples block", len(feature.Criteria))
 	}
 	first, second := feature.Criteria[0], feature.Criteria[1]
-	if got, want := first.Record.Id, specmodel.CriterionId("AC-CHK-001.1"); got != want {
+	if got, want := first.Record.Id, specmodel.CriterionId("AC-CHK-001-1"); got != want {
 		t.Errorf("first Id = %q, want %q", got, want)
 	}
-	if got, want := second.Record.Id, specmodel.CriterionId("AC-CHK-001.2"); got != want {
+	if got, want := second.Record.Id, specmodel.CriterionId("AC-CHK-001-2"); got != want {
 		t.Errorf("second Id = %q, want %q", got, want)
 	}
 	if !strings.Contains(first.Record.Text, "| card   |") {
@@ -343,10 +343,10 @@ func TestOneCriterionIsEmittedPerTaggedExamplesBlock(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.9
+// AC: AC-GHK-002-9
 func TestAnOutlineWhoseExamplesBlocksCarryNoIdentifierIsOneCriterion(t *testing.T) {
 	feature := parse(t, "Feature: Checkout\n\n"+
-		"  @AC-CHK-001.1\n"+
+		"  @AC-CHK-001-1\n"+
 		"  Scenario Outline: pays with <method>\n"+
 		"    Given a basket\n\n"+
 		"    Examples: accepted\n"+
@@ -357,7 +357,7 @@ func TestAnOutlineWhoseExamplesBlocksCarryNoIdentifierIsOneCriterion(t *testing.
 		"      | cash   |\n")
 
 	criterion := only(t, feature)
-	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001.1"); got != want {
+	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001-1"); got != want {
 		t.Errorf("Id = %q, want %q", got, want)
 	}
 	for _, row := range []string{"| card   |", "| cash   |", "Examples: accepted", "Examples: declined"} {
@@ -370,7 +370,7 @@ func TestAnOutlineWhoseExamplesBlocksCarryNoIdentifierIsOneCriterion(t *testing.
 	}
 }
 
-// AC: AC-GHK-002.6
+// AC: AC-GHK-002-6
 func TestAnUntaggedExamplesBlockBesideATaggedOneIsItsOwnCriterion(t *testing.T) {
 	// A partially tagged outline is a defect a later check reports. The
 	// records must carry the untagged block for it to report, so the block
@@ -378,7 +378,7 @@ func TestAnUntaggedExamplesBlockBesideATaggedOneIsItsOwnCriterion(t *testing.T) 
 	feature := parse(t, "Feature: Checkout\n\n"+
 		"  Scenario Outline: pays with <method>\n"+
 		"    Given a basket\n\n"+
-		"    @AC-CHK-001.1\n"+
+		"    @AC-CHK-001-1\n"+
 		"    Examples: accepted\n"+
 		"      | method |\n"+
 		"      | card   |\n\n"+
@@ -401,7 +401,7 @@ func TestAnUntaggedExamplesBlockBesideATaggedOneIsItsOwnCriterion(t *testing.T) 
 	}
 }
 
-// AC-GHK-002.9's own case must not be reported as partially tagged: an
+// AC-GHK-002-9's own case must not be reported as partially tagged: an
 // outline whose blocks are ALL untagged is one criterion in named
 // groups, and PartialOutlines exists to flag the mixture, not the
 // several-block case itself.
@@ -430,11 +430,11 @@ func TestAFullyTaggedOutlineRecordsNoPartialOutline(t *testing.T) {
 	feature := parse(t, "Feature: Checkout\n\n"+
 		"  Scenario Outline: pays with <method>\n"+
 		"    Given a basket\n\n"+
-		"    @AC-CHK-001.1\n"+
+		"    @AC-CHK-001-1\n"+
 		"    Examples: accepted\n"+
 		"      | method |\n"+
 		"      | card   |\n\n"+
-		"    @AC-CHK-001.2\n"+
+		"    @AC-CHK-001-2\n"+
 		"    Examples: declined\n"+
 		"      | method |\n"+
 		"      | cash   |\n")
@@ -447,19 +447,19 @@ func TestAFullyTaggedOutlineRecordsNoPartialOutline(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.6
+// AC: AC-GHK-002-6
 func TestACriterionFromAnExamplesBlockCarriesItsOutlinesTagsBeforeItsOwn(t *testing.T) {
 	feature := parse(t, "Feature: Checkout\n\n"+
 		"  @manual\n"+
 		"  Scenario Outline: pays with <method>\n"+
 		"    Given a basket\n\n"+
-		"    @AC-CHK-001.1\n"+
+		"    @AC-CHK-001-1\n"+
 		"    Examples: accepted\n"+
 		"      | method |\n"+
 		"      | card   |\n")
 
 	criterion := only(t, feature)
-	want := []string{"manual", "AC-CHK-001.1"}
+	want := []string{"manual", "AC-CHK-001-1"}
 	if len(criterion.Tags) != len(want) {
 		t.Fatalf("Tags = %v, want %v", criterion.Tags, want)
 	}
@@ -472,7 +472,7 @@ func TestACriterionFromAnExamplesBlockCarriesItsOutlinesTagsBeforeItsOwn(t *test
 
 // What the records carry.
 
-// AC: AC-GHK-003.2
+// AC: AC-GHK-003-2
 func TestAFeatureRecordCarriesItsIdentifierAndItsCode(t *testing.T) {
 	feature := parse(t, "@FEAT-CHK-001\nFeature: Checkout\n\n  Scenario: pays\n    Given a basket\n")
 
@@ -484,7 +484,7 @@ func TestAFeatureRecordCarriesItsIdentifierAndItsCode(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.1
+// AC: AC-GHK-005-1
 func TestAFeatureRecordCarriesItsNameDescriptionTagsAndSpan(t *testing.T) {
 	src := "@FEAT-CHK-001 @frd-checkout\n" +
 		"Feature: Checkout\n" +
@@ -512,11 +512,11 @@ func TestAFeatureRecordCarriesItsNameDescriptionTagsAndSpan(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.2
+// AC: AC-GHK-005-2
 func TestACriterionRecordCarriesItsIdentityTextAndProvenance(t *testing.T) {
 	src := "Feature: Checkout\n\n" +
 		"  Rule: a declined card returns the basket\n\n" +
-		"    @AC-CHK-001.1 @negative\n" +
+		"    @AC-CHK-001-1 @negative\n" +
 		"    Scenario: the card declines\n" +
 		"      The bank is the authority here.\n" +
 		"      Given a basket\n" +
@@ -524,7 +524,7 @@ func TestACriterionRecordCarriesItsIdentityTextAndProvenance(t *testing.T) {
 
 	criterion := only(t, parse(t, src))
 
-	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001.1"); got != want {
+	if got, want := criterion.Record.Id, specmodel.CriterionId("AC-CHK-001-1"); got != want {
 		t.Errorf("Id = %q, want %q", got, want)
 	}
 	if criterion.Record.Name == nil || *criterion.Record.Name != "the card declines" {
@@ -539,7 +539,7 @@ func TestACriterionRecordCarriesItsIdentityTextAndProvenance(t *testing.T) {
 	if criterion.Record.Rule == nil || *criterion.Record.Rule != "a declined card returns the basket" {
 		t.Errorf("Rule = %v, want the rule it sits beneath", criterion.Record.Rule)
 	}
-	if got, want := strings.Join(criterion.Tags, ","), "AC-CHK-001.1,negative"; got != want {
+	if got, want := strings.Join(criterion.Tags, ","), "AC-CHK-001-1,negative"; got != want {
 		t.Errorf("Tags = %q, want %q", got, want)
 	}
 	if got, want := criterion.Record.Span.StartLine, uint64(5); got != want {
@@ -547,7 +547,7 @@ func TestACriterionRecordCarriesItsIdentityTextAndProvenance(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-009.4
+// AC: AC-GHK-009-4
 func TestACriterionStatesTheNotationItWasWrittenIn(t *testing.T) {
 	criterion := only(t, parse(t, "Feature: Checkout\n\n  Scenario: pays\n    Given a basket\n"))
 
@@ -556,12 +556,12 @@ func TestACriterionStatesTheNotationItWasWrittenIn(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-001.3
+// AC: AC-GHK-001-3
 func TestBothSourceFormsProduceEqualRecords(t *testing.T) {
 	src := "@FEAT-CHK-001\n" +
 		"Feature: Checkout\n" +
 		"  As a shopper\n\n" +
-		"  @AC-CHK-001.1\n" +
+		"  @AC-CHK-001-1\n" +
 		"  Scenario: pays\n" +
 		"    Given a basket\n"
 
@@ -593,7 +593,7 @@ func TestBothSourceFormsProduceEqualRecords(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-005.2
+// AC: AC-GHK-005-2
 func TestCriteriaAreNestedBeneathTheirFeatureInTheOrderTheyAreWritten(t *testing.T) {
 	feature := parse(t, "Feature: Checkout\n\n"+
 		"  Scenario: browses\n    Given a catalogue\n\n"+
@@ -700,7 +700,7 @@ func TestASourceWithNoGherkinContentYieldsNoFeature(t *testing.T) {
 }
 
 func TestParsingWithNoVocabularyStillYieldsRecords(t *testing.T) {
-	feature, err := gherkin.Parse([]byte("@FEAT-CHK-001\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n"), gherkin.Options{})
+	feature, err := gherkin.Parse([]byte("@FEAT-CHK-001\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n"), gherkin.Options{})
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
 	}
@@ -714,7 +714,7 @@ func TestParsingWithNoVocabularyStillYieldsRecords(t *testing.T) {
 	if criterion.Record.Id != "" {
 		t.Errorf("criterion Id = %q, want none", criterion.Record.Id)
 	}
-	if got, want := strings.Join(criterion.Tags, ","), "AC-CHK-001.1"; got != want {
+	if got, want := strings.Join(criterion.Tags, ","), "AC-CHK-001-1"; got != want {
 		t.Errorf("Tags = %q, want %q — tags are carried whether or not they mean anything", got, want)
 	}
 }

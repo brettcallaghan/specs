@@ -74,7 +74,7 @@ func targetPath(reference specmodel.Reference) string {
 // rule that serves both a document's own ordering and byte-identical
 // output across runs.
 //
-// AC: AC-SPECREF-001.5
+// AC: AC-SPECREF-001-5
 func TestTheIndexCarriesEveryReferenceOrderedByPathThenPosition(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/zeta.md", citing("frd", "frd-zeta", "Zeta",
@@ -126,7 +126,7 @@ func TestTheIndexCarriesEveryReferenceOrderedByPathThenPosition(t *testing.T) {
 // collection the outbound ones are read from, so an edge is stored once
 // and read from either end.
 //
-// AC: AC-SPECREF-001.3
+// AC: AC-SPECREF-001-3
 func TestInboundReferencesAreDerivedFromTheSameCollection(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-003]]."))
@@ -178,7 +178,7 @@ func TestInboundReferencesAreDerivedFromTheSameCollection(t *testing.T) {
 // that document's inbound references, so that a query for what reaches
 // a heading answers with every reference that reaches it.
 //
-// AC: AC-SPECREF-001.8
+// AC: AC-SPECREF-001-8
 func TestAnAnchorOnlyReferenceIsInboundOnTheDocumentHoldingIt(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md",
@@ -223,7 +223,7 @@ func TestAnAnchorOnlyReferenceIsInboundOnTheDocumentHoldingIt(t *testing.T) {
 // heading of the document holding it reaches nothing, so it has one end
 // like any other broken edge.
 //
-// AC: AC-SPECREF-001.8
+// AC: AC-SPECREF-001-8
 func TestAnAnchorOnlyReferenceReachingNoHeadingIsInboundOnNothing(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md",
@@ -334,7 +334,7 @@ func TestARegisteredFrontmatterPropertyContributesAResolvedReference(t *testing.
 // "matches nothing" — the document is right there, and its frontmatter is
 // what is wrong.
 //
-// AC: AC-SPECREF-002.7
+// AC: AC-SPECREF-002-7
 func TestAReferenceToANonMemberRecordsTheReasonAndPath(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First",
@@ -383,7 +383,7 @@ func TestAReferenceToANonMemberRecordsTheReasonAndPath(t *testing.T) {
 // disk carries: a warm corpus that serves it cannot have derived it from
 // the files.
 //
-// AC: AC-SPECREF-003.4
+// AC: AC-SPECREF-003-4
 func TestAWarmCorpusServesTheGraphFromThePersistedIndex(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-002]]."))
@@ -483,7 +483,7 @@ func TestTheGraphIsIdenticalWarmAndCold(t *testing.T) {
 // TestTheWalkOffersEachCandidateExactlyOnce, which holds the read side
 // directly; together they are what "no document is read twice" means.
 //
-// AC: AC-SPEC-009.3, AC-SPEC-009.9
+// AC: AC-SPEC-009-3, AC-SPEC-009-9
 func TestAColdBuildWithAFullGraphMeetsTheSameBudget(t *testing.T) {
 	const (
 		documents = 1000

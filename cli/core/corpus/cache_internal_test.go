@@ -122,7 +122,7 @@ func TestRetryWhileGivesUpWithinItsBudget(t *testing.T) {
 // sharingConflict recognises the two Windows codes a contended
 // replacement produces, and nothing at all off Windows.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func TestSharingConflictRecognisesTheWindowsCodesOnly(t *testing.T) {
 	cases := []struct {
 		name string

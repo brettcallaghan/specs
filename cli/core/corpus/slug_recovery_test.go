@@ -35,7 +35,7 @@ func slugRecoveryCases() map[string]string {
 	}
 }
 
-// AC: AC-SPEC-003.7
+// AC: AC-SPEC-003-7
 func TestALegibleSlugIsRecoveredFromAMemberThatFailsToParse(t *testing.T) {
 	for name, broken := range slugRecoveryCases() {
 		t.Run(name, func(t *testing.T) {
@@ -102,7 +102,7 @@ func TestALegibleSlugIsRecoveredFromAMemberThatFailsToParse(t *testing.T) {
 // an indented slug is not a top-level property, and an unterminated block
 // has no extent to read one from.
 //
-// AC: AC-SPEC-003.7
+// AC: AC-SPEC-003-7
 func TestNoSlugIsRecoveredWhereNoneIsLegible(t *testing.T) {
 	cases := map[string]string{
 		"indented key": "---\ntitle: [unclosed\n  slug: adr-012\ntype: adr\n---\n\n# Body\n",
@@ -135,7 +135,7 @@ func TestNoSlugIsRecoveredWhereNoneIsLegible(t *testing.T) {
 // file name merely begins with when it is no numbered slug — [[adr]],
 // [[adr-012-reference]] — since it does not depend on the member's slug.
 //
-// AC: AC-SPEC-003.8, AC-SPECREF-002.7
+// AC: AC-SPEC-003-8, AC-SPECREF-002-7
 func TestACitationOfAnUnreadableMemberIsAttributedToItsParseFailure(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-012-reference-conventions.md",
@@ -211,7 +211,7 @@ func recoveredDuplicateCases() map[string]struct {
 // a shared slug the parsed member answers lookups even though the broken
 // one sorts first in path order.
 //
-// AC: AC-SPEC-003.3, AC-SPEC-003.4, AC-SPEC-003.7
+// AC: AC-SPEC-003-3, AC-SPEC-003-4, AC-SPEC-003-7
 func TestARecoveredSlugCollidesWithAParsedMemberDeclaringIt(t *testing.T) {
 	const (
 		broken = "specs/adrs/a-broken.md"

@@ -18,9 +18,9 @@ status: ready-for-review
 The Spec CLI persists its index of the corpus in `specs.json` and answers
 a query from it instead of rebuilding it. [[frd-spec-index]] sets a
 95th-percentile target of 50 milliseconds for a query against a warm index
-of 1,000 documents (AC-SPEC-009.1), requires a warm index to answer without
-a rebuild (AC-SPEC-010.5), and requires any changed input to rebuild it
-(AC-SPEC-010.6). So the CLI needs a cache key that tells whether a persisted
+of 1,000 documents (AC-SPEC-009-1), requires a warm index to answer without
+a rebuild (AC-SPEC-010-5), and requires any changed input to rebuild it
+(AC-SPEC-010-6). So the CLI needs a cache key that tells whether a persisted
 index was built from the inputs as they stand now.
 
 A file's modification time is not a reliable stand-in for its content. A
@@ -48,10 +48,10 @@ out of the key, so changing one of them doesn't rebuild the index.
 
 | Option | Pros | Cons | Why rejected |
 |--------|------|------|--------------|
-| Modification time, with or without file size | A `stat` per file and no reads<br>Common in build tools | A fresh clone or checkout rebuilds over identical bytes<br>An edit that keeps time and size serves a stale index | Can serve a stale index, which AC-SPEC-010.6 rules out |
+| Modification time, with or without file size | A `stat` per file and no reads<br>Common in build tools | A fresh clone or checkout rebuilds over identical bytes<br>An edit that keeps time and size serves a stale index | Can serve a stale index, which AC-SPEC-010-6 rules out |
 | Modification time and size first, content hash only when they differ | Skips reading unchanged files on a developer machine, where most queries run | An edit that keeps time and size is still served stale<br>Two paths that must agree on every input | Keeps the stale-index case of the first option; the saving is in reading, not parsing |
-| Git object ids of the spec root's files | Git has already hashed committed files | Needs a repository and the `git` executable on every query, though the CLI also runs outside one (AC-SPEC-008.9)<br>Uncommitted and untracked edits need hashing anyway | Fails outside a repository and still hashes uncommitted edits, so it adds a dependency without removing the reads |
-| Per-file hashes, rebuilding only changed entries | A one-file edit rebuilds less | Cross-document findings depend on other files, so a partial rebuild must track every dependency<br>A new way to serve a subtly wrong index | A full rebuild already has a one-second target with nothing cached (AC-SPEC-009.3); the saving doesn't pay for the risk |
+| Git object ids of the spec root's files | Git has already hashed committed files | Needs a repository and the `git` executable on every query, though the CLI also runs outside one (AC-SPEC-008-9)<br>Uncommitted and untracked edits need hashing anyway | Fails outside a repository and still hashes uncommitted edits, so it adds a dependency without removing the reads |
+| Per-file hashes, rebuilding only changed entries | A one-file edit rebuilds less | Cross-document findings depend on other files, so a partial rebuild must track every dependency<br>A new way to serve a subtly wrong index | A full rebuild already has a one-second target with nothing cached (AC-SPEC-009-3); the saving doesn't pay for the risk |
 | Content hash of every input, rebuilding the whole index | Same key on every machine and checkout<br>Any byte change rebuilds | Every warm query reads every source file | N/A — selected |
 
 ## Consequences
@@ -79,5 +79,5 @@ out of the key, so changing one of them doesn't rebuild the index.
 
 - [[component-corpus]]: the component that computes the hash and decides
   whether to serve a persisted index
-- [[frd-spec-index]]: AC-SPEC-009.1, AC-SPEC-009.3, AC-SPEC-010.5 and
-  AC-SPEC-010.6
+- [[frd-spec-index]]: AC-SPEC-009-1, AC-SPEC-009-3, AC-SPEC-010-5 and
+  AC-SPEC-010-6
