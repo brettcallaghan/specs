@@ -461,7 +461,7 @@ An anchor that names no heading of its target document.
 Recorded once the target's slug has resolved and its headings are
 known — a reference whose slug does not resolve at all is the parent
 feature's own unresolved-reference finding, and this variant adds
-nothing to it (AC-SPECANCH-002.1, AC-SPECANCH-002.8). The anchor is
+nothing to it (AC-SPECANCH-002-1, AC-SPECANCH-002-8). The anchor is
 carried as authored, matching how the index records it, so the finding
 needs no further lookup to quote the text a fix has to edit.
 """
@@ -483,7 +483,7 @@ its target document.
 Every matching heading is carried, not merely the count: the reader's
 next step is to open one of them and rename it, and a finding naming
 only "two matches" would send them back to the document to find what
-this check already found (AC-SPECANCH-002.5).
+this check already found (AC-SPECANCH-002-5).
 """
 struct FindingAmbiguousAnchor {
   """The anchor as authored, without normalization."""

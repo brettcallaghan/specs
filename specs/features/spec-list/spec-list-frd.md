@@ -80,54 +80,54 @@ Feature: Corpus Summary
   action is opening a document, and a summary that forced a second
   command to resolve a slug to a path would have answered half a question.
 
-  @AC-SPECLIST-001.1
+  @AC-SPECLIST-001-1
   Scenario: Every corpus member is summarized
     Given a corpus whose members all declare parsable frontmatter
     When the caller runs the list command with no filters
     Then the answer carries one entry per member at a status other than retired
 
-  @AC-SPECLIST-001.2
+  @AC-SPECLIST-001-2
   Scenario: An entry carries the fields needed to act on it
     When the list command reports a member
     Then that member's entry carries its path, slug, type, status, title and description, in that order
 
-  @AC-SPECLIST-001.3
+  @AC-SPECLIST-001-3
   Scenario: A description is reported in full whatever its length
     Given a member whose description is the longest in the corpus
     When the list command reports that member
     Then the entry carries that description exactly as authored, neither truncated nor elided
 
-  @AC-SPECLIST-001.4
+  @AC-SPECLIST-001-4
   Scenario: A path is reported relative to the repository root
     When the list command reports a member
     Then that member's path is written relative to the repository root with forward slashes on every platform
 
-  @AC-SPECLIST-001.5
+  @AC-SPECLIST-001-5
   Scenario: An undescribable member is reported rather than omitted
     Given a member the index recorded with a parse error
     When the caller runs the list command with no filters
     Then the answer carries an entry naming that member's path and the parse failure, with no slug, type, status, title or description
 
-  @AC-SPECLIST-001.6 @negative
+  @AC-SPECLIST-001-6 @negative
   Scenario: A file that is not a corpus member is not reported
     Given a markdown file beneath the spec root that the index recorded as an exclusion
     When the caller runs the list command
     Then the answer carries no entry for that file
 
-  @AC-SPECLIST-001.7
+  @AC-SPECLIST-001-7
   Scenario: An empty corpus answers with an empty collection
     Given a corpus with no members
     When the caller runs the list command
     Then the answer carries an empty collection and the command exits zero
 ```
 
-The exclusion in AC-SPECLIST-001.6 is a scope boundary rather than a silence. A
+The exclusion in AC-SPECLIST-001-6 is a scope boundary rather than a silence. A
 file beneath the spec root that declares no frontmatter, or declares a type the
 profile doesn't define, isn't a member and has no summary to give. Reporting it
 here would put a conformance judgment in a query. `specs check` owns that
 judgment and reports it as a finding.
 
-An undescribable member is different, and AC-SPECLIST-001.5 treats it
+An undescribable member is different, and AC-SPECLIST-001-5 treats it
 differently: the index recorded it *as a member*, so omitting it would make the
 answer disagree with the corpus. An agent reading a list that silently skipped
 it would conclude that the document doesn't exist.
@@ -154,13 +154,13 @@ Feature: Filtering by Type
   with the corpus, so a large corpus is served by asking a narrower
   question rather than by the command shortening its reply.
 
-  @AC-SPECLIST-002.1
+  @AC-SPECLIST-002-1
   Scenario: A single type narrows the answer to that type
     Given a corpus containing members of several types
     When the caller filters by one registered type
     Then the answer carries every member of that type and no other member
 
-  @AC-SPECLIST-002.2
+  @AC-SPECLIST-002-2
   Scenario Outline: Several types are named in either accepted form
     Given a corpus containing members of several types
     When the caller names three registered types "<form>"
@@ -171,25 +171,25 @@ Feature: Filtering by Type
       | as three separate occurrences of the type filter            |
       | as one occurrence whose value is the three names comma-separated |
 
-  @AC-SPECLIST-002.3
+  @AC-SPECLIST-002-3
   Scenario: A type matching no member answers with an empty collection
     Given a corpus containing no member of a registered type
     When the caller filters by that type
     Then the answer carries an empty collection and the command exits zero
 
-  @AC-SPECLIST-002.4 @negative
+  @AC-SPECLIST-002-4 @negative
   Scenario: A type the profile does not define is rejected
     When the caller filters by a type the active profile does not register
     Then the command reports the unregistered value and the names of every registered type, and exits non-zero
 
-  @AC-SPECLIST-002.5 @negative
+  @AC-SPECLIST-002-5 @negative
   Scenario: An undescribable member is not reported under any type filter
     Given a member the index recorded with a parse error
     When the caller filters by any registered type
     Then the answer carries no entry for that member
 ```
 
-AC-SPECLIST-002.4 is the one place in this feature where a rule of
+AC-SPECLIST-002-4 is the one place in this feature where a rule of
 [[cli-output-standards]] doesn't apply: the rule that a query matching nothing
 is an answer. That rule is about the *world*: a corpus with no contracts in it
 is a fact, and reporting it as a failure would make a caller branch on the shape
@@ -199,7 +199,7 @@ a typo indistinguishable from an empty category. The active profile already
 reports an unregistered `[profile].name` by naming the registered alternatives
 rather than by failing the lookup bare. This is that behavior, one level down.
 
-AC-SPECLIST-002.5 follows from what a filter means rather than from a policy
+AC-SPECLIST-002-5 follows from what a filter means rather than from a policy
 about parse failures. An undescribable member declares no type, so no type names
 it. It's visible in the unfiltered listing, which is where a caller looking for
 holes in the corpus finds it.
@@ -226,25 +226,25 @@ Feature: Retired Documents
   force, and an agent is entitled to see them and to read the status
   reported beside each.
 
-  @AC-SPECLIST-003.1
+  @AC-SPECLIST-003-1
   Scenario: Retired documents are left out by default
     Given a corpus containing members at status retired and members at other statuses
     When the caller runs the list command without asking for retired documents
     Then the answer carries every member at a status other than retired and no retired member
 
-  @AC-SPECLIST-003.2
+  @AC-SPECLIST-003-2
   Scenario: Retired documents are included on request
     Given a corpus containing members at status retired
     When the caller runs the list command asking for documents at every status
     Then the answer carries every member, retired members included
 
-  @AC-SPECLIST-003.3
+  @AC-SPECLIST-003-3
   Scenario: Every other status is reported by default
     Given a corpus containing members at draft, ready-for-review, approved, in-progress and active
     When the caller runs the list command without asking for retired documents
     Then the answer carries every one of those members
 
-  @AC-SPECLIST-003.4
+  @AC-SPECLIST-003-4
   Scenario: Asking for every status composes with a type filter
     Given a corpus containing retired and active members of one registered type
     When the caller filters by that type and asks for documents at every status
@@ -268,35 +268,35 @@ Feature: Rendering
   the rules that already govern every subcommand rather than by a format
   of its own.
 
-  @AC-SPECLIST-004.1
+  @AC-SPECLIST-004-1
   Scenario: The answer is rendered as YAML by default
     When the caller runs the list command without asking for JSON
     Then the answer is rendered as YAML
 
-  @AC-SPECLIST-004.2
+  @AC-SPECLIST-004-2
   Scenario: The answer is rendered as JSON on request
     When the caller runs the list command asking for JSON
     Then the answer is rendered as JSON carrying the same values in the same order as the YAML rendering
 
-  @AC-SPECLIST-004.3
+  @AC-SPECLIST-004-3
   Scenario: Members are reported in the order the index holds them
     Given a corpus whose members are indexed in a fixed order
     When the caller runs the list command twice against an unchanged corpus
     Then both runs report the members in the index's own order and produce byte-identical output
 
-  @AC-SPECLIST-004.4
+  @AC-SPECLIST-004-4
   Scenario: A title carrying a colon and a space is quoted
     Given a member whose title contains a colon followed by a space
     When the answer is rendered as YAML
     Then that title is rendered double-quoted so that it reads back as written
 
-  @AC-SPECLIST-004.5 @negative
+  @AC-SPECLIST-004-5 @negative
   Scenario: The answer carries nothing but the members
     When the caller runs the list command
     Then the answer carries no count of the members, no heading naming the command and no summary of what was reported
 ```
 
-AC-SPECLIST-004.4 is called out rather than left to the general rule because
+AC-SPECLIST-004-4 is called out rather than left to the general rule because
 it's a common case, not an edge: every ADR title in this repository contains a
 colon followed by a space, which is exactly the sequence that stops a plain
 scalar reading back as written.
@@ -323,12 +323,12 @@ Feature: Descriptions as a Consumed Interface
   check can make, and a length rule would pass a useless description of
   the right size.
 
-  @AC-SPECLIST-005.1 @manual
+  @AC-SPECLIST-005-1 @manual
   Scenario: The frontmatter standards state the second audience
     Given the standards document governing frontmatter properties
     Then its guidance on the description property states that the listing command reports it and that it is written to be triaged from
 
-  @AC-SPECLIST-005.2 @manual
+  @AC-SPECLIST-005-2 @manual
   Scenario: The CLI reference documents the command
     Given the guide documenting the CLI's command surface
     Then it documents the listing command, its filters, and the fields an entry carries

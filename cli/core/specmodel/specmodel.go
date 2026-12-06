@@ -1445,7 +1445,7 @@ type FeatureId string
 // value, and the tag is only how it is written down.
 //
 // The middle segments are the owning feature's code and number:
-// `AC-GHK-001.1` belongs to the feature coded `GHK` numbered `001`. A
+// `AC-GHK-001-1` belongs to the feature coded `GHK` numbered `001`. A
 // criterion record carries its feature's identifier as a property of its
 // own besides, so a lookup of one criterion locates it without deriving
 // anything.
@@ -3024,7 +3024,7 @@ func (v *FindingOwningDocument) UnmarshalJSON(data []byte) error {
 // Recorded once the target's slug has resolved and its headings are
 // known — a reference whose slug does not resolve at all is the parent
 // feature's own unresolved-reference finding, and this variant adds
-// nothing to it (AC-SPECANCH-002.1, AC-SPECANCH-002.8). The anchor is
+// nothing to it (AC-SPECANCH-002-1, AC-SPECANCH-002-8). The anchor is
 // carried as authored, matching how the index records it, so the finding
 // needs no further lookup to quote the text a fix has to edit.
 type FindingUnresolvedAnchor struct {
@@ -3072,7 +3072,7 @@ func (v *FindingUnresolvedAnchor) UnmarshalJSON(data []byte) error {
 // Every matching heading is carried, not merely the count: the reader's
 // next step is to open one of them and rename it, and a finding naming
 // only "two matches" would send them back to the document to find what
-// this check already found (AC-SPECANCH-002.5).
+// this check already found (AC-SPECANCH-002-5).
 type FindingAmbiguousAnchor struct {
 	// The anchor as authored, without normalization.
 	Anchor string `json:"anchor"`
@@ -6478,7 +6478,7 @@ type IndexEntry struct {
 	// forward slashes on every platform.
 	Path string `json:"path"`
 	// The member's parsed frontmatter: every property its document type
-	// defines, not only the envelope every type shares (AC-SPEC-002.1).
+	// defines, not only the envelope every type shares (AC-SPEC-002-1).
 	//
 	// Absent exactly when `parse_error` is present: a document whose
 	// frontmatter could not be parsed is still indexed, but it has no parsed
@@ -6492,7 +6492,7 @@ type IndexEntry struct {
 	// and still contains every other document.
 	ParseError *ParseError `json:"parse_error,omitempty"`
 	// The slug a member whose frontmatter failed to parse still states
-	// legibly (AC-SPEC-003.7), recorded as declared by this member: references
+	// legibly (AC-SPEC-003-7), recorded as declared by this member: references
 	// to it resolve, and the slug query answers it, as for a member that
 	// parsed.
 	//
@@ -7146,11 +7146,11 @@ type AnchorResolutionVariant interface{ isAnchorResolutionVariant() }
 // Present on a `Reference` exactly when its anchor is present and its
 // target is known: the slug half reached a corpus member, or the anchor
 // names no slug and resolves against the document containing the
-// reference (AC-SPECANCH-002.6). Absent when the reference carries no
+// reference (AC-SPECANCH-002-6). Absent when the reference carries no
 // anchor, and absent when the slug half is present and did not resolve —
 // the parent feature already reports that reference as broken, and an
 // anchor finding on top of it would be a second finding for one mistake
-// (AC-SPECANCH-002.8).
+// (AC-SPECANCH-002-8).
 type AnchorResolution struct {
 	Value AnchorResolutionVariant
 }

@@ -312,7 +312,7 @@ func isEmptyEnum(v reflect.Value) bool {
 
 // DeclaredSlug returns the slug an index entry declares: its envelope's
 // slug where its frontmatter parsed, the slug recovered from a block that
-// did not parse where one was legible (AC-SPEC-003.7), and the empty
+// did not parse where one was legible (AC-SPEC-003-7), and the empty
 // string otherwise. Every slug lookup reads an entry's slug through this
 // one function, so a member whose frontmatter failed is found by its
 // slug wherever a member that parsed would be.
@@ -329,7 +329,7 @@ func DeclaredSlug(entry specmodel.IndexEntry) string {
 // HoldsSlugOver reports whether candidate, rather than held, should answer
 // a slug lookup where both declare the same slug. A member whose
 // frontmatter parsed beats one whose slug was only recovered from a block
-// that did not (AC-SPEC-003.7), whatever their paths: its slug is the
+// that did not (AC-SPEC-003-7), whatever their paths: its slug is the
 // validated one, and the checks run against a reference's target read
 // that target's frontmatter. Between two of the same kind the one first
 // in path order holds the slug. Every site that picks one entry per slug

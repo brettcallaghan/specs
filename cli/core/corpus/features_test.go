@@ -23,7 +23,7 @@ import (
 func featureTags() corpus.FeatureTagRules {
 	return corpus.FeatureTagRules{
 		FeaturePattern:   `^FEAT-(?P<code>[A-Z0-9]+)-(?P<number>[0-9]{3})$`,
-		CriterionPattern: `^AC-(?P<code>[A-Z0-9]+)-(?P<number>[0-9]{3})\.[0-9]+$`,
+		CriterionPattern: `^AC-(?P<code>[A-Z0-9]+)-(?P<number>[0-9]{3})-[0-9]+$`,
 		OwnerPrefix:      "frd-",
 		SharedCaptures:   []string{"code", "number"},
 		Qualifiers: []corpus.QualifierTag{
@@ -79,7 +79,7 @@ Feature: Checkout
 
   A fixture feature.
 
-  @AC-CHK-001.1 @negative @level-unit
+  @AC-CHK-001-1 @negative @level-unit
   Scenario: A basket with nothing in it cannot be paid for
     Given an empty basket
     Then payment is refused
@@ -115,7 +115,7 @@ func featurePaths(index specmodel.SpecIndex) []string {
 // A `.feature` file beneath the spec root is discovered, parsed whole,
 // and attributed to the document its owning-document tag names.
 //
-// AC: AC-GHK-001.2
+// AC: AC-GHK-001-2
 func TestAFeatureFileBeneathTheSpecRootIsAFeatureSource(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -139,8 +139,8 @@ func TestAFeatureFileBeneathTheSpecRootIsAFeatureSource(t *testing.T) {
 	if len(feature.Criteria) != 1 {
 		t.Fatalf("Criteria has %d entries, want 1", len(feature.Criteria))
 	}
-	if feature.Criteria[0].Id != "AC-CHK-001.1" {
-		t.Errorf("criterion Id = %q, want %q", feature.Criteria[0].Id, "AC-CHK-001.1")
+	if feature.Criteria[0].Id != "AC-CHK-001-1" {
+		t.Errorf("criterion Id = %q, want %q", feature.Criteria[0].Id, "AC-CHK-001-1")
 	}
 }
 
@@ -148,7 +148,7 @@ func TestAFeatureFileBeneathTheSpecRootIsAFeatureSource(t *testing.T) {
 // location of its own: it sits with the documents of its feature and is
 // found there.
 //
-// AC: AC-GHK-001.6
+// AC: AC-GHK-001-6
 func TestAFeatureSourceIsFoundWhereverBeneathTheSpecRootItSits(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -165,7 +165,7 @@ func TestAFeatureSourceIsFoundWhereverBeneathTheSpecRootItSits(t *testing.T) {
 // A fenced block is owned by the document it is written in, and needs no
 // tag to say so.
 //
-// AC: AC-GHK-001.7
+// AC: AC-GHK-001-7
 func TestAFencedBlockIsOwnedByTheDocumentItIsWrittenIn(t *testing.T) {
 	repo := t.TempDir()
 	untagged := strings.Replace(gherkinSource, " @frd-checkout", "", 1)
@@ -189,10 +189,10 @@ func TestAFencedBlockIsOwnedByTheDocumentItIsWrittenIn(t *testing.T) {
 }
 
 // A feature source is no corpus candidate: it produces neither an entry
-// nor an exclusion, so AC-SPEC-001.6's silent pass-over of a non-`.md`
+// nor an exclusion, so AC-SPEC-001-6's silent pass-over of a non-`.md`
 // file stands.
 //
-// AC: AC-GHK-001.2
+// AC: AC-GHK-001-2
 func TestAFeatureSourceIsNeitherAnEntryNorAnExclusion(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -212,7 +212,7 @@ func TestAFeatureSourceIsNeitherAnEntryNorAnExclusion(t *testing.T) {
 // The qualifier tags a profile registers reach the criterion properties
 // they mean, and a tag it registers nothing for reaches none.
 //
-// AC: AC-GHK-005.8
+// AC: AC-GHK-005-8
 func TestRegisteredQualifiersReachTheCriterionRecord(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -237,7 +237,7 @@ func TestRegisteredQualifiersReachTheCriterionRecord(t *testing.T) {
 // their source form, which is what makes the choice between them an
 // authoring one.
 //
-// AC: AC-GHK-001.3
+// AC: AC-GHK-001-3
 func TestBothFormsProduceEqualRecords(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md",
@@ -269,7 +269,7 @@ func TestBothFormsProduceEqualRecords(t *testing.T) {
 // position within that file, so the emitted index is a function of corpus
 // content rather than of the filesystem's iteration order.
 //
-// AC: AC-SPEC-009.7
+// AC: AC-SPEC-009-7
 func TestFeaturesAreOrderedByPathThenPosition(t *testing.T) {
 	repo := t.TempDir()
 	second := strings.NewReplacer("CHK-001", "CHK-002", "Checkout", "Refunds").Replace(gherkinSource)
@@ -298,12 +298,12 @@ func TestFeaturesAreOrderedByPathThenPosition(t *testing.T) {
 // A source that will not parse is recorded against its own file and the
 // walk continues: indexing never fails as a whole.
 //
-// AC: AC-SPEC-002.4
+// AC: AC-SPEC-002-4
 func TestASourceThatWillNotParseDoesNotStopTheWalk(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/broken.feature",
-		"@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002.1\n")
+		"@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002-1\n")
 	write(t, repo, "specs/features/checkout.feature", gherkinSource)
 
 	built := featureCorpusAt(t, repo)
@@ -335,7 +335,7 @@ func TestASourceThatWillNotParseDoesNotStopTheWalk(t *testing.T) {
 // before the edit, which is a silent wrong answer to every query over
 // features rather than a visible failure.
 //
-// AC: AC-SPEC-010.6
+// AC: AC-SPEC-010-6
 func TestEditingAFeatureSourceChangesTheInputHash(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -358,7 +358,7 @@ func TestEditingAFeatureSourceChangesTheInputHash(t *testing.T) {
 // build records is the one Fingerprint computes — both are fed by the one
 // walk.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestTheBuildRecordsTheHashFingerprintComputesOverBothKindsOfSource(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -386,7 +386,7 @@ func TestTheBuildRecordsTheHashFingerprintComputesOverBothKindsOfSource(t *testi
 // the same reason a changed reference-bearing property does: the index's
 // content moves while every file on disk stands still.
 //
-// AC: AC-SPEC-010.6
+// AC: AC-SPEC-010-6
 func TestChangingTheRegisteredFeatureTagsChangesTheInputHash(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/checkout.feature", gherkinSource)
@@ -445,7 +445,7 @@ Feature: Located criteria
 
   A fixture feature.
 
-  @AC-CHK-002.1 @negative @wip
+  @AC-CHK-002-1 @negative @wip
   Scenario: A criterion says where it lives
     Given a criterion
     Then its record names its file and feature
@@ -455,7 +455,7 @@ Feature: Located criteria
     Given a "<thing>"
     Then it is refused
 
-    @AC-CHK-002.2 @level-unit
+    @AC-CHK-002-2 @level-unit
     Examples: First block
       | thing |
       | a     |
@@ -466,19 +466,19 @@ Feature: Located criteria
 // its "@" — an unregistered one included, and for an Examples-derived
 // criterion its scenario's tags before its own — in both admissible forms.
 //
-// AC: AC-GHK-005.2
+// AC: AC-GHK-005-2
 func TestACriterionRecordCarriesItsPathFeatureAndTags(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md",
 		blockDocument("frd", "frd-checkout", "Checkout", locatedSource))
 	write(t, repo, "specs/other/checkout.feature",
-		strings.NewReplacer("FEAT-CHK-002", "FEAT-CHK-003", "AC-CHK-002.", "AC-CHK-003.").Replace(locatedSource))
+		strings.NewReplacer("FEAT-CHK-002", "FEAT-CHK-003", "AC-CHK-002-", "AC-CHK-003-").Replace(locatedSource))
 
 	index := featureCorpusAt(t, repo).Index()
 
 	for _, tc := range []struct{ path, feature, prefix string }{
-		{"specs/features/frd-checkout.md", "FEAT-CHK-002", "AC-CHK-002."},
-		{"specs/other/checkout.feature", "FEAT-CHK-003", "AC-CHK-003."},
+		{"specs/features/frd-checkout.md", "FEAT-CHK-002", "AC-CHK-002-"},
+		{"specs/other/checkout.feature", "FEAT-CHK-003", "AC-CHK-003-"},
 	} {
 		t.Run(tc.path, func(t *testing.T) {
 			feature := featureNamed(t, index, tc.path)
@@ -513,7 +513,7 @@ func TestACriterionRecordCarriesItsPathFeatureAndTags(t *testing.T) {
 // answering with records that lack them. The same index with them intact
 // is served warm, so it is the missing properties that decide it.
 //
-// AC: AC-GHK-005.2, AC-SPEC-010.5
+// AC: AC-GHK-005-2, AC-SPEC-010-5
 func TestAnIndexWhoseCriteriaLackTheirLocationIsNotServedWarm(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md",

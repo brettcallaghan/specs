@@ -138,7 +138,7 @@ func discriminatedVariants(schema []byte) map[string]string {
 // for documentType, reporting every violation found — a violated
 // constraint as a schema-violation Finding located at its JSON Pointer,
 // an absent required property as a missing-property Finding — rather
-// than stopping at the first (AC-SPEC-003.1).
+// than stopping at the first (AC-SPEC-003-1).
 //
 // documentType is the value the document declares in its type property.
 // This package never names one: it only transforms the string it is
@@ -149,7 +149,7 @@ func discriminatedVariants(schema []byte) map[string]string {
 // YAML-coerced value, so that a value a YAML parser silently
 // reinterpreted — a bare date widened to a timestamp, an unquoted
 // version number narrowed to a float — is checked as the author wrote
-// it (AC-SPEC-003.2).
+// it (AC-SPEC-003-2).
 //
 // path identifies the document in every returned Finding. An error is
 // returned only when the union schema declares no branch for
@@ -295,7 +295,7 @@ func pascalCase(kebab string) string {
 // selected branch constrains with a format keyword is then overwritten
 // with its raw source text instead — quotes resolved, but no further
 // reinterpretation — so a format check runs against what the author
-// wrote (AC-SPEC-003.2).
+// wrote (AC-SPEC-003-2).
 func instanceValue(branch *jsonschema.Schema, doc *frontmatter.Document) map[string]any {
 	instance := make(map[string]any, len(doc.Properties))
 	for _, property := range doc.Properties {
@@ -378,7 +378,7 @@ func rawText(raw string) string {
 // Basic output because that output reports a property constrained through
 // $ref as a failure of $ref: the constraint actually violated — a pattern,
 // an enum — sits in the cause beneath it, and only the leaf can name it
-// (AC-SPEC-006.1).
+// (AC-SPEC-006-1).
 func findingsFor(path string, doc *frontmatter.Document, verr *jsonschema.ValidationError) []specmodel.Finding {
 	var findings []specmodel.Finding
 	var walk func(e *jsonschema.ValidationError)
@@ -423,7 +423,7 @@ func findingsForLeaf(path string, doc *frontmatter.Document, leaf *jsonschema.Va
 	// gets its own finding here instead, addressed by its own pointer and
 	// span exactly as a document that declares it would be for any other
 	// constraint, and naming its raw text as the value — self-contained
-	// per AC-SPEC-006.1, the same bar every other schema-violation
+	// per AC-SPEC-006-1, the same bar every other schema-violation
 	// finding meets.
 	if additional, ok := leaf.ErrorKind.(*kind.AdditionalProperties); ok {
 		findings := make([]specmodel.Finding, 0, len(additional.Properties))
@@ -546,7 +546,7 @@ func escapePointerToken(token string) string {
 // CheckSlugPattern reports whether slug matches pattern — the regular
 // expression the active profile supplies for the document's declared
 // type — returning a slug-pattern Finding naming both when it does not
-// (AC-SPEC-003.5).
+// (AC-SPEC-003-5).
 //
 // The pattern comes from the profile's per-type table
 // ([[corpus.DocumentTypeRules]]) rather than from the union schema: the

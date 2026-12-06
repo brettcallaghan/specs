@@ -2,7 +2,7 @@
 // cli/testdata/cases/ cannot express: the harness in
 // cli/cmd/snapshot_test.go compares standard output, standard error and
 // exit status, but has no notion of "no file on disk changed" —
-// AC-SPECMD-005.3's own guarantee.
+// AC-SPECMD-005-3's own guarantee.
 package cmd_test
 
 import (
@@ -108,14 +108,14 @@ func treeDigest(t *testing.T, dir string) map[string]string {
 	return digest
 }
 
-// AC: AC-SPECMD-005.3
+// AC: AC-SPECMD-005-3
 //
 // links opens the corpus warm exactly as check, refs, slug-exists and
 // next-id do (this bead's own Design), but unlike them it may not
 // persist a freshly built index: those four subcommands' shared
 // openCorpus helper writes the index back to disk on a cold cache
 // (specs.json, spec-cli-container.md's "Data" section), and doing that
-// here would create a file on a run that AC-SPECMD-005.3 requires create
+// here would create a file on a run that AC-SPECMD-005-3 requires create
 // none. This test runs on a cold cache specifically, so it would catch a
 // regression back onto the shared helper.
 func TestLinksCreatesModifiesAndDeletesNoFile(t *testing.T) {

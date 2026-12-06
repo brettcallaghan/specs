@@ -12,7 +12,7 @@ import (
 )
 
 // newIndexCmd builds the `index` subcommand: build the corpus index and
-// write it, per FEAT-SPEC-010 (AC-SPEC-011.1).
+// write it, per FEAT-SPEC-010 (AC-SPEC-011-1).
 func newIndexCmd(streams *ioStreams, configPath *string) *cobra.Command {
 	var out string
 
@@ -33,8 +33,8 @@ func newIndexCmd(streams *ioStreams, configPath *string) *cobra.Command {
 }
 
 // runIndex builds the corpus index and writes it to dest, per
-// AC-SPEC-011.1 and the output-path option AC-SPEC-010.1 through
-// AC-SPEC-010.3 define.
+// AC-SPEC-011-1 and the output-path option AC-SPEC-010-1 through
+// AC-SPEC-010-3 define.
 //
 // It always builds fresh — corpus.Build, not corpus.Open — because
 // building the index is the whole point of this subcommand: serving a
@@ -42,7 +42,7 @@ func newIndexCmd(streams *ioStreams, configPath *string) *cobra.Command {
 // which is what corpus.Open exists to avoid for a query, not for a
 // build.
 //
-// AC-SPEC-002.5 ("exit zero after building an index that contains parse
+// AC-SPEC-002-5 ("exit zero after building an index that contains parse
 // failures") holds without special-casing anything here: [corpus.Build]
 // itself never fails for a member with a parse error — it records the
 // failure against that member and indexes the rest — so the only path
@@ -82,15 +82,15 @@ func runIndex(streams *ioStreams, configPath, out string) error {
 	}
 
 	// A file was written: name it, so a human running this interactively
-	// sees where the artifact landed (AC-SPEC-010.1's "the CLI prints that
+	// sees where the artifact landed (AC-SPEC-010-1's "the CLI prints that
 	// relative path"). Streaming to stdout already delivered the whole
 	// index there; printing the path too would corrupt that stream for a
-	// caller piping it into another tool (AC-SPEC-010.3).
+	// caller piping it into another tool (AC-SPEC-010-3).
 	// Forward slashes, always. dest comes back from IndexPath in the
 	// host's own separator, so printing it verbatim emits docs\\specs.json
 	// on Windows and docs/specs.json everywhere else — which breaks
-	// AC-SPEC-009.7's byte-identical-output guarantee on the one line this
-	// command writes, and contradicts AC-SPEC-009.8's rule for every path
+	// AC-SPEC-009-7's byte-identical-output guarantee on the one line this
+	// command writes, and contradicts AC-SPEC-009-8's rule for every path
 	// the CLI emits. ToSlash is a no-op on POSIX, so no committed golden
 	// moves.
 	if dest != corpus.StdoutTarget {

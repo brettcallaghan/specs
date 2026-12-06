@@ -20,7 +20,7 @@ A new **Markdown Links** component in [[module-document-core]] takes a
 document's bytes and the references the existing References component already
 extracted from them. It emits the same bytes with each targetable wikilink
 replaced by a Markdown link. It reuses extraction rather than rescanning, which
-makes the code-region exclusion that AC-SPECMD-001.4 requires a property of the
+makes the code-region exclusion that AC-SPECMD-001-4 requires a property of the
 input rather than a rule this component has to get right a second time.
 
 Two things sit on either side of it. Deciding *where a link points* is a
@@ -40,7 +40,7 @@ input), **CMD** (the `links` subcommand).
 ### Findings in [[module-document-core]] (modified — variants) — FND
 
 **Intent:** The two ways a citation fails to reach its target are
-distinct defects with distinct fixes, and AC-SPECMD-002.4 requires a
+distinct defects with distinct fixes, and AC-SPECMD-002-4 requires a
 consumer to tell them apart. `FindingDetail` is a closed union generated
 from `schemas/finding.strata`, so each gets its own variant rather than
 borrowing one that nearly fits. Borrowing is the existing defect where a
@@ -87,7 +87,7 @@ across the rewrite.
 **Behavior:**
 - IF the caller supplies a link map AND a reference's slug appears in it,
   THEN the component SHALL resolve that reference's target to the mapped
-  path exactly as the map holds it (AC-SPECMD-005.5).
+  path exactly as the map holds it (AC-SPECMD-005-5).
 - IF the caller supplies a link map AND a reference's slug names a
   corpus document the map does not cover, THEN the component SHALL
   report a finding of severity `error` under the rule id
@@ -97,7 +97,7 @@ across the rewrite.
   taken relative to the directory of the citing document's own
   repository-relative path, with no other normalization.
 - IF the caller supplies a link map, THEN the component SHALL NOT
-  derive a target for any slug (AC-SPECMD-006.3).
+  derive a target for any slug (AC-SPECMD-006-3).
 - IF a reference's slug names no corpus document AND no link map entry
   covers it, THEN the component SHALL report a finding of severity
   `warning` under the rule id `links/unresolved`.
@@ -105,7 +105,7 @@ across the rewrite.
   covers it, THEN the component SHALL resolve no target for it.
 - The component SHALL resolve every reference in one pass and report
   every finding it raised, rather than returning at the first
-  (AC-SPECMD-002.5).
+  (AC-SPECMD-002-5).
 - WHEN a reference carries an anchor, the component SHALL derive the
   target fragment by lowercasing the anchor text, removing every
   character that is not a letter, digit, space, hyphen or underscore,
@@ -127,7 +127,7 @@ raises findings through.
 **Intent:** This delta produces the rewritten bytes. Every guarantee here
 concerns what is *not* touched: substitution replaces the exact extent each
 reference occupies and copies everything else through. That makes
-AC-SPECMD-001.5's "alters nothing else" and AC-SPECMD-004.1's idempotence one
+AC-SPECMD-001-5's "alters nothing else" and AC-SPECMD-004-1's idempotence one
 property rather than two.
 
 **Behavior:**
@@ -135,14 +135,14 @@ property rather than two.
   the whole `[[…]]` construct with a markdown link whose text is the
   reference's text as written and whose target is the resolved path.
 - WHEN a reference carries an anchor, the component SHALL keep that
-  anchor in the emitted link's text (AC-SPECMD-001.2) and append the
-  derived fragment to the emitted target (AC-SPECMD-001.3).
+  anchor in the emitted link's text (AC-SPECMD-001-2) and append the
+  derived fragment to the emitted target (AC-SPECMD-001-3).
 - The component SHALL copy through every byte no reference's span
   covers, unchanged.
 - WHEN a reference has no resolved target, the component SHALL copy its
-  `[[…]]` construct through unchanged (AC-SPECMD-002.7).
+  `[[…]]` construct through unchanged (AC-SPECMD-002-7).
 - WHEN no reference resolves a target, the component SHALL emit the
-  document byte-identical to its input (AC-SPECMD-001.6).
+  document byte-identical to its input (AC-SPECMD-001-6).
 - The component SHALL report the number of references it replaced.
 - The component SHALL NOT read or write any file.
 
@@ -161,14 +161,14 @@ malformed map reads like every other configuration defect.
 **Behavior:**
 - WHEN the caller names a link map, the command surface SHALL read it as
   YAML: a mapping whose keys are slugs and whose value per slug is a
-  mapping carrying a `path` string (AC-SPECMD-005.4).
+  mapping carrying a `path` string (AC-SPECMD-005-4).
 - The command surface SHALL ignore every property of a record other than
-  `path` (AC-SPECMD-005.6).
+  `path` (AC-SPECMD-005-6).
 - The command surface SHALL decode the file with a YAML parser, so a
-  map written in JSON is accepted unchanged (AC-SPECMD-005.7).
+  map written in JSON is accepted unchanged (AC-SPECMD-005-7).
 - IF the named file cannot be read or parsed, or a record declares no
   `path`, THEN the command surface SHALL report a finding of severity
-  `error` naming the file and the fault (AC-SPECMD-005.8).
+  `error` naming the file and the fault (AC-SPECMD-005-8).
 - IF the named file cannot be read or parsed, or a record declares no
   `path`, THEN the command surface SHALL resolve no map.
 - IF a slug appears twice as a key, THEN the command surface SHALL
@@ -190,33 +190,33 @@ exit status.
 **Behavior:**
 - The command surface SHALL expose a `links` subcommand taking exactly
   one operand, the repository-relative path of the markdown document to
-  rewrite (AC-SPECMD-005.1).
+  rewrite (AC-SPECMD-005-1).
 - The `links` subcommand SHALL accept an optional `--map` option naming
   a link map file.
 - The `links` subcommand SHALL run without a `--map` option
-  (AC-SPECMD-005.10).
+  (AC-SPECMD-005-10).
 - The `links` subcommand SHALL write the rewritten document to standard
-  output (AC-SPECMD-005.2) and every finding and the replacement count
-  to standard error (AC-SPECMD-003.2).
+  output (AC-SPECMD-005-2) and every finding and the replacement count
+  to standard error (AC-SPECMD-003-2).
 - The `links` subcommand SHALL report the replacement count as the
-  number of citations rewritten in that document (AC-SPECMD-003.1).
+  number of citations rewritten in that document (AC-SPECMD-003-1).
 - IF any finding of severity `error` was reported, THEN the `links`
-  subcommand SHALL write no rewritten document (AC-SPECMD-002.2,
-  AC-SPECMD-005.9).
+  subcommand SHALL write no rewritten document (AC-SPECMD-002-2,
+  AC-SPECMD-005-9).
 - IF any finding of severity `error` was reported, THEN the `links`
   subcommand SHALL exit 1.
 - IF every finding reported is of severity `warning`, THEN the `links`
-  subcommand SHALL write the rewritten document (AC-SPECMD-002.6).
+  subcommand SHALL write the rewritten document (AC-SPECMD-002-6).
 - IF every finding reported is of severity `warning`, THEN the `links`
-  subcommand SHALL exit 0 (AC-SPECMD-002.8).
+  subcommand SHALL exit 0 (AC-SPECMD-002-8).
 - The `links` subcommand SHALL create, modify and delete no file
-  (AC-SPECMD-005.3).
+  (AC-SPECMD-005-3).
 - IF the named document cannot be read, THEN the `links` subcommand
   SHALL report an error finding and write no rewritten document.
 - The `links` subcommand SHALL open the corpus warm, as `check`,
   `refs`, `slug-exists` and `next-id` do.
 - The `links` subcommand SHALL accept no `--strict` option: warnings
-  exit zero unconditionally under AC-SPECMD-002.8, so an option that
+  exit zero unconditionally under AC-SPECMD-002-8, so an option that
   reversed it would contradict the criterion rather than narrow it.
 - The `links` subcommand's `--help` text SHALL be derived from the same
   declaration that defines it, per [[container-spec-cli]]'s Change
@@ -233,7 +233,7 @@ exit status.
 
 - [[module-document-core]] References — supplies every reference with its span,
   its slug and anchor halves, and its resolution, and excludes code regions.
-  Relying on it satisfies AC-SPECMD-001.4 entirely.
+  Relying on it satisfies AC-SPECMD-001-4 entirely.
 - [[module-document-core]] Corpus — supplies the warm index the
   resolution state is read from, and each member's repository-relative
   path.
@@ -297,37 +297,37 @@ delta (map); CMD = Command Surface delta (links).
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPECMD-001.1 | TGT, **MDL (proves)** | unit |
-| AC-SPECMD-001.2 | **MDL (proves)** | unit |
-| AC-SPECMD-001.3 | **TGT (proves)**, MDL | unit |
-| AC-SPECMD-001.4 | **MDL (proves)** — via relied-upon References | unit |
-| AC-SPECMD-001.5 | **MDL (proves)** | unit |
-| AC-SPECMD-001.6 | **MDL (proves)** | unit |
-| AC-SPECMD-002.1 | FND, **TGT (proves)** | unit |
-| AC-SPECMD-002.2 | TGT, **CMD (proves)** | integration |
-| AC-SPECMD-002.3 | **FND (proves)**, TGT | unit |
-| AC-SPECMD-002.4 | **FND (proves)**, TGT | unit |
-| AC-SPECMD-002.5 | **TGT (proves)** | unit |
-| AC-SPECMD-002.6 | TGT, **CMD (proves)** | integration |
-| AC-SPECMD-002.7 | TGT, **MDL (proves)** | unit |
-| AC-SPECMD-002.8 | **CMD (proves)** | integration |
-| AC-SPECMD-003.1 | MDL, **CMD (proves)** | integration |
-| AC-SPECMD-003.2 | **CMD (proves)** | integration |
-| AC-SPECMD-004.1 | **MDL (proves)** | unit |
-| AC-SPECMD-004.2 | **MDL (proves)** | unit |
-| AC-SPECMD-005.1 | **CMD (proves)** | integration |
-| AC-SPECMD-005.2 | **CMD (proves)** | integration |
-| AC-SPECMD-005.3 | **CMD (proves)** | integration |
-| AC-SPECMD-005.4 | **MAP (proves)** | unit |
-| AC-SPECMD-005.5 | **TGT (proves)** | unit |
-| AC-SPECMD-005.6 | **MAP (proves)** | unit |
-| AC-SPECMD-005.7 | **MAP (proves)** | unit |
-| AC-SPECMD-005.8 | FND, **MAP (proves)** | unit |
-| AC-SPECMD-005.9 | MAP, **CMD (proves)** | integration |
-| AC-SPECMD-005.10 | **CMD (proves)** | integration |
-| AC-SPECMD-006.1 | **TGT (proves)** | unit |
-| AC-SPECMD-006.2 | **TGT (proves)** | unit |
-| AC-SPECMD-006.3 | **TGT (proves)** | unit |
+| AC-SPECMD-001-1 | TGT, **MDL (proves)** | unit |
+| AC-SPECMD-001-2 | **MDL (proves)** | unit |
+| AC-SPECMD-001-3 | **TGT (proves)**, MDL | unit |
+| AC-SPECMD-001-4 | **MDL (proves)** — via relied-upon References | unit |
+| AC-SPECMD-001-5 | **MDL (proves)** | unit |
+| AC-SPECMD-001-6 | **MDL (proves)** | unit |
+| AC-SPECMD-002-1 | FND, **TGT (proves)** | unit |
+| AC-SPECMD-002-2 | TGT, **CMD (proves)** | integration |
+| AC-SPECMD-002-3 | **FND (proves)**, TGT | unit |
+| AC-SPECMD-002-4 | **FND (proves)**, TGT | unit |
+| AC-SPECMD-002-5 | **TGT (proves)** | unit |
+| AC-SPECMD-002-6 | TGT, **CMD (proves)** | integration |
+| AC-SPECMD-002-7 | TGT, **MDL (proves)** | unit |
+| AC-SPECMD-002-8 | **CMD (proves)** | integration |
+| AC-SPECMD-003-1 | MDL, **CMD (proves)** | integration |
+| AC-SPECMD-003-2 | **CMD (proves)** | integration |
+| AC-SPECMD-004-1 | **MDL (proves)** | unit |
+| AC-SPECMD-004-2 | **MDL (proves)** | unit |
+| AC-SPECMD-005-1 | **CMD (proves)** | integration |
+| AC-SPECMD-005-2 | **CMD (proves)** | integration |
+| AC-SPECMD-005-3 | **CMD (proves)** | integration |
+| AC-SPECMD-005-4 | **MAP (proves)** | unit |
+| AC-SPECMD-005-5 | **TGT (proves)** | unit |
+| AC-SPECMD-005-6 | **MAP (proves)** | unit |
+| AC-SPECMD-005-7 | **MAP (proves)** | unit |
+| AC-SPECMD-005-8 | FND, **MAP (proves)** | unit |
+| AC-SPECMD-005-9 | MAP, **CMD (proves)** | integration |
+| AC-SPECMD-005-10 | **CMD (proves)** | integration |
+| AC-SPECMD-006-1 | **TGT (proves)** | unit |
+| AC-SPECMD-006-2 | **TGT (proves)** | unit |
+| AC-SPECMD-006-3 | **TGT (proves)** | unit |
 
 ## Key decisions
 
@@ -347,12 +347,12 @@ Change guidance rather than making a new decision.
   - [x] [[container-spec-cli]] — the Command Surface component's
     command-tree paragraph names `links` as a sixth subcommand, and the
     Container context's read-only statement is re-affirmed against
-    AC-SPECMD-005.3
+    AC-SPECMD-005-3
 - [x] Every AC in the coverage table is verified at its declared level and cited
   from its tests per [[ac-traceability-standards]]. All 31 carry a citation: 22
   from a `// AC:` comment on a unit test, and 9 from a snapshot case manifest's
   `cites`, which [[testing-standards]] Acceptance-criteria traceability accepts
-  equally. One exception: AC-SPECMD-005.3 is declared `integration` and is cited
+  equally. One exception: AC-SPECMD-005-3 is declared `integration` and is cited
   by `cli/cmd/links_test.go`'s `TestLinksCreatesModifiesAndDeletesNoFile` rather
   than by a snapshot case, because a case is pure data and can't assert that no
   file appeared.

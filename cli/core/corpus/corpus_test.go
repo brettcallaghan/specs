@@ -126,7 +126,7 @@ func exclusionFor(t *testing.T, index specmodel.SpecIndex, path string) specmode
 	return specmodel.IndexExclusion{}
 }
 
-// AC: AC-SPEC-001.1
+// AC: AC-SPEC-001-1
 func TestBuildAdmitsMarkdownDeclaringAKnownType(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -148,7 +148,7 @@ func TestBuildAdmitsMarkdownDeclaringAKnownType(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-001.3
+// AC: AC-SPEC-001-3
 func TestBuildExcludesMarkdownWithNoFrontmatter(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -168,7 +168,7 @@ func TestBuildExcludesMarkdownWithNoFrontmatter(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-001.4
+// AC: AC-SPEC-001-4
 func TestBuildExcludesAnUnknownTypeAndReportsTheDeclaredValue(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/cookbook/recipe.md", document("cookbook", "recipe-001", "Recipe"))
@@ -210,7 +210,7 @@ func TestBuildExcludesFrontmatterDeclaringNoTypeWithoutInventingAValue(t *testin
 	}
 }
 
-// AC: AC-SPEC-001.5
+// AC: AC-SPEC-001-5
 func TestBuildReadsNothingOutsideTheSpecRoot(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "Inside"))
@@ -265,7 +265,7 @@ func TestBuildDoesNotFollowASymlinkOutOfTheSpecRoot(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-001.6
+// AC: AC-SPEC-001-6
 func TestBuildPassesOverNonMarkdownFilesWithoutExcludingThem(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -284,7 +284,7 @@ func TestBuildPassesOverNonMarkdownFilesWithoutExcludingThem(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-002.1
+// AC: AC-SPEC-002-1
 func TestIndexCarriesEachMembersFrontmatterAndRepositoryRelativePath(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-011.md", document("adr", "adr-011", "Targeted verification gates"))
@@ -319,7 +319,7 @@ func TestIndexCarriesEachMembersFrontmatterAndRepositoryRelativePath(t *testing.
 	}
 }
 
-// AC: AC-SPEC-002.3
+// AC: AC-SPEC-002-3
 func TestIndexDeclaresTheConfiguredWorkspaceAndSchemaVersion(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -359,7 +359,7 @@ func TestAnEmptyCorpusStillDeclaresItsWorkspace(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-002.4
+// AC: AC-SPEC-002-4
 func TestAMemberThatFailsToParseIsRecordedAndTheRestStillIndexed(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -423,7 +423,7 @@ func TestAMemberThatDoesNotFitTheEnvelopeIsRecordedAgainstItself(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-003.3, AC-SPEC-003.4
+// AC: AC-SPEC-003-3, AC-SPEC-003-4
 func TestDuplicateSlugsAreReportedAgainstEachDocumentNamingTheOther(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -496,7 +496,7 @@ func TestDistinctSlugsRaiseNoFindings(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-001.2
+// AC: AC-SPEC-001-2
 func TestASingleCheckedFileResolvesAgainstTheFullCorpus(t *testing.T) {
 	repo := t.TempDir()
 	checked := write(t, repo, "specs/features/frd-checkout.md",
@@ -537,7 +537,7 @@ func TestASingleCheckedFileResolvesAgainstTheFullCorpus(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-007.2
+// AC: AC-SPEC-007-2
 func TestSlugQueryReportsWhetherAMemberDeclaresItAndItsPath(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-004.md", document("adr", "adr-004", "Module blueprint"))
@@ -565,7 +565,7 @@ func TestSlugQueryReportsWhetherAMemberDeclaresItAndItsPath(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-009.8
+// AC: AC-SPEC-009-8
 func TestPathsAreForwardSlashedAndRepositoryRelative(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/nested/deeper/adr-001.md", document("adr", "adr-001", "First"))
@@ -675,7 +675,7 @@ func equal(got, want []string) bool {
 	return true
 }
 
-// AC: AC-SPEC-009.3, AC-SPEC-009.9
+// AC: AC-SPEC-009-3, AC-SPEC-009-9
 func TestAColdThousandDocumentBuildMeetsTheBudget(t *testing.T) {
 	const (
 		documents = 1000

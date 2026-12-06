@@ -5,10 +5,10 @@ Feature: Checkout
   I want to pay for a basket
   So that the goods are mine
 
-  @AC-CHK-003.1
+  @AC-CHK-003-1
   Scenario: A basket total is calculated silently
 
-  @AC-CHK-003.2
+  @AC-CHK-003-2
   Scenario: An empty basket cannot be paid for
 
     The system SHALL refuse payment when the basket is empty.
@@ -22,7 +22,7 @@ Feature: Checkout
     When the CLI performs "<operation>"
     Then the CLI completes within "<budget>"
 
-    @AC-CHK-003.3
+    @AC-CHK-003-3
     Examples: an agent asking one question
       | operation      | budget          |
       | a corpus query | 50 milliseconds |

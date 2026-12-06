@@ -82,7 +82,7 @@ author to fix documents that may not be broken.
 The CLI SHALL exit with the same status for the same corpus content,
 configuration and invocation, on every platform.
 
-**Rationale:** This extends AC-SPEC-009.7's determinism from findings to
+**Rationale:** This extends AC-SPEC-009-7's determinism from findings to
 the status, so a gate that passes locally passes in CI. A status that
 depends on whether the cache was warm is a defect.
 
@@ -126,7 +126,7 @@ subject is not declared.
 WHEN a query names a subject that the corpus could hold but does not, the
 CLI SHALL exit `0`.
 
-**Rationale:** Whether `AC-SPEC-099.1` exists is a fact about this
+**Rationale:** Whether `AC-SPEC-099-1` exists is a fact about this
 corpus today. It will exist once someone writes it. That's the same kind
 of fact as an empty search, and it gets the same status.
 
@@ -204,7 +204,7 @@ IF a producer cannot encode its artifact from the corpus it read, THEN
 the CLI SHALL exit `4`.
 
 **Rationale:** An index of a corpus with broken links is a correct
-index, and AC-SPEC-002.5 already requires it to exit zero. Judging the
+index, and AC-SPEC-002-5 already requires it to exit zero. Judging the
 corpus is the gate's job. Failing to encode, by contrast, is never the
 corpus's fault: a corpus missing a required property is a finding for
 `check`, and an encoder that refuses it is a bug in this tool.
@@ -310,5 +310,5 @@ writes nothing to standard error.
   only the status beside it
 - [[container-spec-cli]] — the container whose command surface these
   standards govern
-- [[frd-spec-index]] — AC-SPEC-002.5, AC-SPEC-006.7 and AC-SPEC-009.7,
+- [[frd-spec-index]] — AC-SPEC-002-5, AC-SPEC-006-7 and AC-SPEC-009-7,
   which these standards generalize

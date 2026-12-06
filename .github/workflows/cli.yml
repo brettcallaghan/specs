@@ -44,7 +44,7 @@ env:
   GO_VERSION: "1.24"
 
 jobs:
-  # The cross-platform half of AC-SPEC-009.7. The expected artifacts
+  # The cross-platform half of AC-SPEC-009-7. The expected artifacts
   # under cli/testdata/cases/**/expected/ are one committed set of bytes;
   # this job holds all three operating systems to them. The other half —
   # a CRLF working tree — is reproduced synthetically inside the suite by
@@ -157,7 +157,7 @@ jobs:
             build/coverage/coverage.out
           if-no-files-found: warn
 
-  # AC-SPEC-009.7's "produced by cross-compilation from a single source":
+  # AC-SPEC-009-7's "produced by cross-compilation from a single source":
   # every platform in the release matrix is built here, on one Linux
   # runner, from the same checkout. A target that stops cross-compiling
   # fails this job on the pull request that broke it rather than on the
@@ -183,7 +183,7 @@ jobs:
         working-directory: .
         run: scripts/build-release.sh v0.0.0-ci "$RUNNER_TEMP/dist"
 
-  # AC-SPEC-009.4's worked example, run rather than asserted: the binary
+  # AC-SPEC-009-4's worked example, run rather than asserted: the binary
   # is executed in an image holding a shell, busybox's coreutils and
   # nothing else — no Go toolchain, no libc beyond musl, no package
   # manager. A binary that acquired a dynamic dependency fails here.

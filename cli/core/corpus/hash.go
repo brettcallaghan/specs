@@ -23,7 +23,7 @@ const hashAlgorithm = "sha256"
 // That is the pinned decision behind the whole warm-cache path: a fresh
 // CI checkout gives every file a new mtime and identical bytes, and it
 // must still be served warm, because the warm-index latency budget of
-// FEAT-SPEC-009.1 is claimed in exactly that environment. An mtime-based
+// AC-SPEC-009-1 is claimed in exactly that environment. An mtime-based
 // cache is cheaper and would be cold on every CI run.
 //
 // Two properties make the result comparable across machines:
@@ -197,8 +197,8 @@ func field(h hash.Hash, name string, value []byte) {
 // walk — and does none of the frontmatter parsing, Gherkin parsing,
 // envelope decoding, classification or checking that dominate a build. A caller
 // compares the result against the hash recorded on a persisted index to
-// decide whether that index may be served (AC-SPEC-010.5) or must be
-// rebuilt (AC-SPEC-010.6).
+// decide whether that index may be served (AC-SPEC-010-5) or must be
+// rebuilt (AC-SPEC-010-6).
 //
 // The result is identical to the hash [Build] records on the index it
 // returns, for the same options over the same corpus — both are fed by

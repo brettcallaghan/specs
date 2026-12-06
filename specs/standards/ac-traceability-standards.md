@@ -22,7 +22,7 @@ FRDs and Feature Blueprints.
 
 An acceptance criterion is a tagged Gherkin `Scenario` or `Scenario
 Outline` inside an FRD ([[adr-021]], [[gherkin-guide]]). Its identifier
-is the `@AC-<CODE>-NNN.N` tag it carries, and that tag is what every
+is the `@AC-<CODE>-NNN-N` tag it carries, and that tag is what every
 citation below names. Nothing else in this document depends on the
 notation: the identifier format, the append-only rule, and the citation
 marker are independent of it.
@@ -44,13 +44,25 @@ Architecture blueprints carry no AC lists ([[adr-033]]).
 
 ---
 
+An AC identifier SHALL have the form `AC-<CODE>-<NNN>-<N>`: the owning
+feature's code and three-digit number, then the criterion's sequence
+number, joined by hyphens. It SHALL contain only uppercase ASCII
+letters, digits, and hyphens.
+
+**Rationale:** The identifier then has the shape of a slug
+([[spec-authoring-standards]]) apart from case, so it can stand
+unescaped wherever a slug can, such as a URL fragment or a file name.
+`specs check` reports any other form as `gherkin/identifier-malformed`.
+
+---
+
 AC identifiers SHALL be append-only: an FRD SHALL NOT renumber an
 existing acceptance criterion's identifier. WHEN a new criterion is
 inserted conceptually between two existing identifiers, the FRD SHALL
 assign it the next unused number in that AC's sequence rather than
-shifting the surrounding identifiers (inserting between AC-SPEC-006.4
-and .5 assigns the new criterion the next unused number; it does not
-renumber .5 onward).
+shifting the surrounding identifiers (inserting between AC-SPEC-006-4
+and AC-SPEC-006-5 assigns the new criterion the next unused number; it
+does not renumber AC-SPEC-006-5 onward).
 
 **Rationale:** A renumbered identifier silently retargets every existing
 test citation and Work Order source that pointed at it to different
@@ -74,18 +86,18 @@ comma-separated AC identifiers, in the host language's line-comment
 syntax:
 
 ```python
-# AC: AC-CHK-003.2
+# AC: AC-CHK-003-2
 def test_declined_card_returns_user_to_payment_form():
     ...
 ```
 
 ```typescript
-// AC: AC-CHK-003.1, AC-CHK-003.3
+// AC: AC-CHK-003-1, AC-CHK-003-3
 it("shows order number and delivery date after payment", () => {
 ```
 
 **Rationale:** A fixed marker makes citations machine-greppable:
-`AC:\s*AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+`. Free-form mentions can't be
+`AC:\s*AC-[A-Z0-9]+-[0-9]{3}-[0-9]+`. Free-form mentions can't be
 verified.
 
 ---

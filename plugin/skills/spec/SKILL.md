@@ -207,7 +207,7 @@ specs.
      one fenced ` ```gherkin ` block per requirement, the requirement on
      `Feature:`, its user story in that Feature's description, each
      criterion a `Scenario` or `Scenario Outline` carrying an
-     `@AC-<CODE>-NNN.N` tag. The FRD template holds the tag vocabulary,
+     `@AC-<CODE>-NNN-N` tag. The FRD template holds the tag vocabulary,
      and the Gherkin guide in its load list holds what belongs in each
      description slot and the constructs that parse cleanly while losing
      meaning. Prefer a

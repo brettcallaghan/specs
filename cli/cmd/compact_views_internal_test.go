@@ -63,7 +63,7 @@ func listed(t *testing.T, result any, key, field string) []any {
 	return values
 }
 
-// AC: AC-SPECSTR-003.16, AC-SPECSTR-003.1
+// AC: AC-SPECSTR-003-16, AC-SPECSTR-003-1
 func TestHeadingsCompactAndFullListTheSameMatchesInTheSameOrder(t *testing.T) {
 	index := repoCorpus(t).Index()
 	for _, operand := range []string{"", "module-document-core", "#open-questions", "#nonexistent"} {
@@ -86,7 +86,7 @@ func TestHeadingsCompactAndFullListTheSameMatchesInTheSameOrder(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-007.10, AC-GHK-007.11
+// AC: AC-GHK-007-10, AC-GHK-007-11
 func TestFeatureCompactAndFullListTheSameFeaturesInTheSameOrder(t *testing.T) {
 	c := repoCorpus(t)
 	all := c.Features()

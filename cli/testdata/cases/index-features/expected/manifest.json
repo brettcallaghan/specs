@@ -68,11 +68,11 @@
       },
       "criteria": [
         {
-          "id": "AC-CHK-001.1",
+          "id": "AC-CHK-001-1",
           "path": "docs/features/frd-checkout.md",
           "feature_id": "FEAT-CHK-001",
           "tags": [
-            "AC-CHK-001.1",
+            "AC-CHK-001-1",
             "level-unit"
           ],
           "name": "A basket with something in it can be paid for",
@@ -92,11 +92,11 @@
           }
         },
         {
-          "id": "AC-CHK-001.2",
+          "id": "AC-CHK-001-2",
           "path": "docs/features/frd-checkout.md",
           "feature_id": "FEAT-CHK-001",
           "tags": [
-            "AC-CHK-001.2",
+            "AC-CHK-001-2",
             "negative",
             "level-unit"
           ],
@@ -138,11 +138,11 @@
       },
       "criteria": [
         {
-          "id": "AC-CHK-002.1",
+          "id": "AC-CHK-002-1",
           "path": "docs/features/refunds.feature",
           "feature_id": "FEAT-CHK-002",
           "tags": [
-            "AC-CHK-002.1",
+            "AC-CHK-002-1",
             "manual"
           ],
           "name": "A placed order is refunded",
@@ -163,5 +163,5 @@
       ]
     }
   ],
-  "input_hash": "sha256:657581e389240f79aed13bb8b950be8cbafd5f523319bf41619e115105869e0c"
+  "input_hash": "sha256:155840a50c94cbf96c7fcfcf77bc7fb6d05a26f1b4f84b53b78cfa316b939b44"
 }

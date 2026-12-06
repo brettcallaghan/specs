@@ -168,7 +168,7 @@ drift.
 
 - [[cli-output-standards]] — the rendering rules the CMD delta conforms to
   rather than restates. `renderYAML` in `cli/cmd/yaml.go` already implements the
-  YAML style rules, including the double-quoting that AC-SPECLIST-004.4 depends
+  YAML style rules, including the double-quoting that AC-SPECLIST-004-4 depends
   on.
 - [[frd-spec-index]] — the index this feature reads. This feature relies on its
   entry order, its repository-relative forward-slash paths, and its recording of
@@ -228,29 +228,29 @@ DOC = documentation guidance delta.
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPECLIST-001.1 | **CORE (proves)** | unit |
-| AC-SPECLIST-001.2 | CORE, **CMD (proves)** | e2e |
-| AC-SPECLIST-001.3 | CORE, **CMD (proves)** | e2e |
-| AC-SPECLIST-001.4 | **CORE (proves)** | unit |
-| AC-SPECLIST-001.5 | **CORE (proves)** | unit |
-| AC-SPECLIST-001.6 | **CORE (proves)** | unit |
-| AC-SPECLIST-001.7 | CORE, **CMD (proves)** | e2e |
-| AC-SPECLIST-002.1 | **FILT (proves)** | unit |
-| AC-SPECLIST-002.2 | FILT, **CMD (proves)** | e2e |
-| AC-SPECLIST-002.3 | **FILT (proves)** | unit |
-| AC-SPECLIST-002.4 | FILT, **CMD (proves)** | e2e |
-| AC-SPECLIST-002.5 | **FILT (proves)** | unit |
-| AC-SPECLIST-003.1 | **FILT (proves)** | unit |
-| AC-SPECLIST-003.2 | FILT, **CMD (proves)** | e2e |
-| AC-SPECLIST-003.3 | **FILT (proves)** | unit |
-| AC-SPECLIST-003.4 | **FILT (proves)** | unit |
-| AC-SPECLIST-004.1 | **CMD (proves)** | e2e |
-| AC-SPECLIST-004.2 | **CMD (proves)** | e2e |
-| AC-SPECLIST-004.3 | CORE, **CMD (proves)** | e2e |
-| AC-SPECLIST-004.4 | **CMD (proves)** — via relied-upon `renderYAML` | e2e |
-| AC-SPECLIST-004.5 | **CMD (proves)** | e2e |
-| AC-SPECLIST-005.1 | **DOC (proves)** | manual |
-| AC-SPECLIST-005.2 | **DOC (proves)** | manual |
+| AC-SPECLIST-001-1 | **CORE (proves)** | unit |
+| AC-SPECLIST-001-2 | CORE, **CMD (proves)** | e2e |
+| AC-SPECLIST-001-3 | CORE, **CMD (proves)** | e2e |
+| AC-SPECLIST-001-4 | **CORE (proves)** | unit |
+| AC-SPECLIST-001-5 | **CORE (proves)** | unit |
+| AC-SPECLIST-001-6 | **CORE (proves)** | unit |
+| AC-SPECLIST-001-7 | CORE, **CMD (proves)** | e2e |
+| AC-SPECLIST-002-1 | **FILT (proves)** | unit |
+| AC-SPECLIST-002-2 | FILT, **CMD (proves)** | e2e |
+| AC-SPECLIST-002-3 | **FILT (proves)** | unit |
+| AC-SPECLIST-002-4 | FILT, **CMD (proves)** | e2e |
+| AC-SPECLIST-002-5 | **FILT (proves)** | unit |
+| AC-SPECLIST-003-1 | **FILT (proves)** | unit |
+| AC-SPECLIST-003-2 | FILT, **CMD (proves)** | e2e |
+| AC-SPECLIST-003-3 | **FILT (proves)** | unit |
+| AC-SPECLIST-003-4 | **FILT (proves)** | unit |
+| AC-SPECLIST-004-1 | **CMD (proves)** | e2e |
+| AC-SPECLIST-004-2 | **CMD (proves)** | e2e |
+| AC-SPECLIST-004-3 | CORE, **CMD (proves)** | e2e |
+| AC-SPECLIST-004-4 | **CMD (proves)** — via relied-upon `renderYAML` | e2e |
+| AC-SPECLIST-004-5 | **CMD (proves)** | e2e |
+| AC-SPECLIST-005-1 | **DOC (proves)** | manual |
+| AC-SPECLIST-005-2 | **DOC (proves)** | manual |
 
 ## Key decisions
 
@@ -283,7 +283,7 @@ its own.
 - [x] This blueprint's status → retired
 
 **Verification note (recorded at retirement).** Every entry above was verified,
-with one declared-level deviation. AC-SPECLIST-004.3 is declared `e2e` in the AC
+with one declared-level deviation. AC-SPECLIST-004-3 is declared `e2e` in the AC
 coverage table, but the snapshot harness replays each case once and can't
 express a two-run comparison. A Go test in `cli/cmd/list_test.go` verifies it
 instead. Citation is satisfied, and the level obligation is a SHOULD in

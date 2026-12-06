@@ -77,7 +77,7 @@ func nonMemberRef(t *testing.T, citingPath, slug, matchedPath string) specmodel.
 	}
 }
 
-// AC: AC-SPECMD-005.5
+// AC: AC-SPECMD-005-5
 func TestAMappedSlugIsUsedExactlyAsHeld(t *testing.T) {
 	ref := resolvedRef(t, "specs/adrs/adr-011.md", "template-authoring-standards",
 		"specs/standards/template-authoring-standards.md", nil)
@@ -113,7 +113,7 @@ func TestAMappedSlugWinsOverAnUnresolvedSlug(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-006.1, AC-SPECMD-006.2
+// AC: AC-SPECMD-006-1, AC-SPECMD-006-2
 func TestWithNoMapATargetIsDerivedRelativeToTheCitingDirectory(t *testing.T) {
 	cases := []struct {
 		name       string
@@ -157,7 +157,7 @@ func TestWithNoMapATargetIsDerivedRelativeToTheCitingDirectory(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-006.3
+// AC: AC-SPECMD-006-3
 func TestAGivenMapDerivesNothingForAnOmittedSlug(t *testing.T) {
 	ref := resolvedRef(t, "specs/adrs/adr-011.md", "adr-012", "specs/adrs/adr-012.md", nil)
 
@@ -177,7 +177,7 @@ func TestAGivenMapDerivesNothingForAnOmittedSlug(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-002.1
+// AC: AC-SPECMD-002-1
 func TestAnUnmappedCorpusDocumentRaisesAnErrorFinding(t *testing.T) {
 	ref := resolvedRef(t, "specs/adrs/adr-011.md", "adr-012", "specs/adrs/adr-012.md", nil)
 
@@ -245,7 +245,7 @@ func TestASlugNamingNoCorpusDocumentRaisesAWarningFinding(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-002.5
+// AC: AC-SPECMD-002-5
 func TestEveryFindingInARunIsReportedNotJustTheFirst(t *testing.T) {
 	refs := []specmodel.Reference{
 		resolvedRef(t, "specs/adrs/adr-011.md", "adr-012", "specs/adrs/adr-012.md", nil),  // unmapped
@@ -275,7 +275,7 @@ func TestEveryFindingInARunIsReportedNotJustTheFirst(t *testing.T) {
 // the copy names the section the source named rather than naming
 // nothing at all.
 //
-// AC: AC-SPECMD-001.7
+// AC: AC-SPECMD-001-7
 func TestAnAnchorReachingNoHeadingYieldsAFragmentFromTheAnchorAsAuthored(t *testing.T) {
 	cases := []struct {
 		anchor string
@@ -321,7 +321,7 @@ func TestAnAnchorReachingNoHeadingYieldsAFragmentFromTheAnchorAsAuthored(t *test
 // requirement code, or a heading named in part — cannot silently start
 // emitting fragments that reach nothing.
 //
-// AC: AC-SPECMD-001.3, AC-SPECANCH-002.10
+// AC: AC-SPECMD-001-3, AC-SPECANCH-002-10
 func TestAResolvedAnchorTakesItsFragmentFromTheResolvedHeading(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -348,7 +348,7 @@ func TestAResolvedAnchorTakesItsFragmentFromTheResolvedHeading(t *testing.T) {
 			want:    "feat-specref-002-reference-integrity-checks",
 		},
 		{
-			// AC-SPECANCH-002.10: a nested anchor resolves to its last
+			// AC-SPECANCH-002-10: a nested anchor resolves to its last
 			// heading, and a markdown link can address only that one.
 			name:    "the anchor is a path of headings",
 			anchor:  "Components#References",
@@ -382,7 +382,7 @@ func TestAResolvedAnchorTakesItsFragmentFromTheResolvedHeading(t *testing.T) {
 // never recorded alike. None of the three names a heading to derive
 // from, so none can supply one.
 //
-// AC: AC-SPECMD-001.7
+// AC: AC-SPECMD-001-7
 func TestAnAnchorResolutionThatNamesNoHeadingFallsBackToTheAnchor(t *testing.T) {
 	unresolved := specmodel.NewAnchorResolutionUnresolved(specmodel.AnchorUnresolved{})
 	ambiguous := specmodel.NewAnchorResolutionAmbiguous(specmodel.AnchorAmbiguous{
@@ -431,7 +431,7 @@ func TestAnAnchorResolutionThatNamesNoHeadingFallsBackToTheAnchor(t *testing.T) 
 // fragment is a property of the reference's anchor rather than of how
 // its path was settled.
 //
-// AC: AC-SPECMD-001.3
+// AC: AC-SPECMD-001-3
 func TestAMappedTargetCarriesTheResolvedHeadingsFragmentToo(t *testing.T) {
 	anchor := "Request Router"
 	ref := resolvedRef(t, "specs/adrs/adr-011.md", "container-api", "specs/containers/container-api.md", &anchor)
@@ -490,7 +490,7 @@ func selfAnchorRef(t *testing.T, citingPath, anchor, heading string) specmodel.R
 // so its target is that heading's fragment and nothing in front of it:
 // there is no path to a document the reader is already in.
 //
-// AC: AC-SPECMD-001.8
+// AC: AC-SPECMD-001-8
 func TestAnAnchorOnlyCitationTargetsAFragmentOfTheDocumentItself(t *testing.T) {
 	ref := selfAnchorRef(t, "specs/adrs/adr-012.md", "Terminology", "The `Terminology` Section")
 
@@ -500,7 +500,7 @@ func TestAnAnchorOnlyCitationTargetsAFragmentOfTheDocumentItself(t *testing.T) {
 		t.Fatalf("findings = %v, want none", findings)
 	}
 	// The fragment comes from the resolved heading rather than from the
-	// anchor as authored, the same rule AC-SPECMD-001.3 states for every
+	// anchor as authored, the same rule AC-SPECMD-001-3 states for every
 	// other anchor.
 	const want = "#the-terminology-section"
 	if targets[0] == nil || *targets[0] != want {
@@ -513,7 +513,7 @@ func TestAnAnchorOnlyCitationTargetsAFragmentOfTheDocumentItself(t *testing.T) {
 // rewritten either way, so a map neither covers this citation nor
 // withholds it.
 //
-// AC: AC-SPECMD-001.8
+// AC: AC-SPECMD-001-8
 func TestAnAnchorOnlyCitationTargetsItsOwnFragmentWithAMapGiven(t *testing.T) {
 	ref := selfAnchorRef(t, "specs/adrs/adr-012.md", "Terminology", "Terminology")
 
@@ -536,7 +536,7 @@ func TestAnAnchorOnlyCitationTargetsItsOwnFragmentWithAMapGiven(t *testing.T) {
 // document holding it reaches nothing, so it settles no target and is
 // reported like any other slug naming no corpus document.
 //
-// AC: AC-SPECMD-001.8
+// AC: AC-SPECMD-001-8
 func TestAnAnchorOnlyCitationReachingNoHeadingSettlesNoTarget(t *testing.T) {
 	anchor := "Nowhere"
 	ref := specmodel.Reference{

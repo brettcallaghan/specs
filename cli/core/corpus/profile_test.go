@@ -3,8 +3,8 @@
 // No test here carries an `AC:` citation. The extension point is a
 // foundational sliver lifted out of the CO delta by the Sequencing
 // Constraints of specs/features/spec-index/spec-index-blueprint.md, and
-// no acceptance criterion names it: AC-SPEC-008.6 is proven by the
-// profile that implements this interface, and AC-SPEC-003.1 by the
+// no acceptance criterion names it: AC-SPEC-008-6 is proven by the
+// profile that implements this interface, and AC-SPEC-003-1 by the
 // registry that consumes its schema. What is verified here is that the
 // interface is satisfiable and that the host stays framework-agnostic.
 package corpus_test

@@ -22,7 +22,7 @@ func writeLinkMap(t *testing.T, dir, name, content string) string {
 	return path
 }
 
-// AC: AC-SPECMD-005.4
+// AC: AC-SPECMD-005-4
 func TestLoadLinkMapResolvesEachSlugToItsRecordsPath(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -50,7 +50,7 @@ ac-traceability-standards:
 	}
 }
 
-// AC: AC-SPECMD-005.4
+// AC: AC-SPECMD-005-4
 func TestLoadLinkMapPassesAPathThroughUninterpretedAndUnnormalized(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -67,7 +67,7 @@ template-authoring-standards:
 	}
 }
 
-// AC: AC-SPECMD-005.6
+// AC: AC-SPECMD-005-6
 func TestLoadLinkMapIgnoresAnyPropertyOtherThanPath(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -87,7 +87,7 @@ template-authoring-standards:
 	}
 }
 
-// AC: AC-SPECMD-005.7
+// AC: AC-SPECMD-005-7
 func TestLoadLinkMapAcceptsAMapWrittenInJSON(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.json", `{"template-authoring-standards": {"path": "template-authoring-standards.md"}}`)
@@ -101,7 +101,7 @@ func TestLoadLinkMapAcceptsAMapWrittenInJSON(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-005.8
+// AC: AC-SPECMD-005-8
 func TestLoadLinkMapReportsAnUnreadableFileAndResolvesNoMap(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "does-not-exist.yaml")
@@ -121,7 +121,7 @@ func TestLoadLinkMapReportsAnUnreadableFileAndResolvesNoMap(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-005.8
+// AC: AC-SPECMD-005-8
 func TestLoadLinkMapReportsInvalidYAMLAndResolvesNoMap(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", "template-authoring-standards: [unterminated\n")
@@ -137,13 +137,13 @@ func TestLoadLinkMapReportsInvalidYAMLAndResolvesNoMap(t *testing.T) {
 		t.Errorf("Rule = %q, want %q", findings[0].Rule, cmd.RuleLinkMapInvalid)
 	}
 	// A syntax fault stays a syntax fault, told apart from a map of the
-	// wrong shape (AC-SPECMD-005.13).
+	// wrong shape (AC-SPECMD-005-13).
 	if v, ok := findings[0].Detail.AsSchemaViolation(); !ok || v.Constraint != "yaml-syntax" {
 		t.Errorf("detail = %+v, want constraint yaml-syntax", findings[0].Detail)
 	}
 }
 
-// AC: AC-SPECMD-005.8
+// AC: AC-SPECMD-005-8
 func TestLoadLinkMapReportsADuplicateSlugAsAParseFaultRatherThanOneWinning(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -165,7 +165,7 @@ template-authoring-standards:
 	}
 }
 
-// AC: AC-SPECMD-005.8
+// AC: AC-SPECMD-005-8
 func TestLoadLinkMapReportsARecordWithNoPathAndResolvesNoMap(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -189,7 +189,7 @@ template-authoring-standards:
 	}
 }
 
-// AC: AC-SPECMD-005.8
+// AC: AC-SPECMD-005-8
 func TestLoadLinkMapReportsEveryMissingPathRecordInOneRun(t *testing.T) {
 	dir := t.TempDir()
 	path := writeLinkMap(t, dir, "links.yaml", `
@@ -242,7 +242,7 @@ func shapeViolations(t *testing.T, findings []specmodel.Finding) []specmodel.Fin
 // A map whose top level is not a mapping is reported with the shape it
 // should have, not with the parser's account of the mismatch.
 //
-// AC: AC-SPECMD-005.13
+// AC: AC-SPECMD-005-13
 func TestLoadLinkMapReportsATopLevelListWithTheExpectedShape(t *testing.T) {
 	path := writeLinkMap(t, t.TempDir(), "links.yaml", "- adr-012\n- adr-013\n")
 
@@ -266,7 +266,7 @@ func TestLoadLinkMapReportsATopLevelListWithTheExpectedShape(t *testing.T) {
 // reported per slug with what was found and the expected shape, every one
 // in one run.
 //
-// AC: AC-SPECMD-005.13, AC-SPECMD-005.8
+// AC: AC-SPECMD-005-13, AC-SPECMD-005-8
 func TestLoadLinkMapReportsEveryEntryOfTheWrongShape(t *testing.T) {
 	path := writeLinkMap(t, t.TempDir(), "links.yaml", `
 adr-013:

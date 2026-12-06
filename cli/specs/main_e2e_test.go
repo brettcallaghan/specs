@@ -7,7 +7,7 @@
 // is the only place os.Exit is wired — so nothing verified that the
 // status cmd.Execute decides on is the status the process reports.
 //
-// The distinction is not academic. AC-SPEC-006.6 ("at least one error
+// The distinction is not academic. AC-SPEC-006-6 ("at least one error
 // exits non-zero") is a claim about a process, and a CI job asserting it
 // runs the binary, not a Go function. A main.go that dropped the return
 // value, exited zero unconditionally, or wrote to the wrong stream would
@@ -200,9 +200,9 @@ func asExitError(err error, target **exec.ExitError) bool {
 
 // TestBinaryExitsNonZeroOnAnErrorFinding runs the real process against a
 // corpus with one error finding and asserts the process exit status,
-// which is the observable AC-SPEC-006.6 actually constrains.
+// which is the observable AC-SPEC-006-6 actually constrains.
 //
-// AC: AC-SPEC-006.6
+// AC: AC-SPEC-006-6
 func TestBinaryExitsNonZeroOnAnErrorFinding(t *testing.T) {
 	bin := buildSpec(t)
 	dir := corpusFrom(t, "check-error")
@@ -226,7 +226,7 @@ func TestBinaryExitsNonZeroOnAnErrorFinding(t *testing.T) {
 // above: without it, a binary that exited non-zero unconditionally would
 // satisfy the error case and nothing would notice.
 //
-// AC: AC-SPEC-006.6
+// AC: AC-SPEC-006-6
 func TestBinaryExitsZeroOnACleanCorpus(t *testing.T) {
 	bin := buildSpec(t)
 	dir := corpusFrom(t, "slug-exists-found")
@@ -244,7 +244,7 @@ func TestBinaryExitsZeroOnACleanCorpus(t *testing.T) {
 // committed artifact the in-process snapshot case uses, so the two cannot
 // drift.
 //
-// AC: AC-SPEC-010.3, AC-SPEC-011.1
+// AC: AC-SPEC-010-3, AC-SPEC-011-1
 func TestBinaryWritesTheIndexToStandardOutput(t *testing.T) {
 	bin := buildSpec(t)
 	dir := corpusFrom(t, "index-out-stdout")
@@ -269,7 +269,7 @@ func TestBinaryWritesTheIndexToStandardOutput(t *testing.T) {
 // somewhere with no specs.toml. The status matters as much as the
 // message, because this is the shape a CI job sees.
 //
-// AC: AC-SPEC-008.3
+// AC: AC-SPEC-008-3
 func TestBinaryReportsAMissingConfigurationAndExitsThree(t *testing.T) {
 	bin := buildSpec(t)
 	dir := t.TempDir() // deliberately empty: no specs.toml anywhere
@@ -291,7 +291,7 @@ func TestBinaryReportsAMissingConfigurationAndExitsThree(t *testing.T) {
 		t.Errorf("process exit status = %d, want 3 (environment error)", exit.ExitCode())
 	}
 	if !containsPath(string(out), "specs.toml") {
-		t.Errorf("the failure does not name the file it looked for, which AC-SPEC-008.3 requires:\n%s", out)
+		t.Errorf("the failure does not name the file it looked for, which AC-SPEC-008-3 requires:\n%s", out)
 	}
 	// Every directory searched, from the working directory up: dir has no
 	// .git above it, so the search reaches the filesystem root. The

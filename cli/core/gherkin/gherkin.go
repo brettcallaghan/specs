@@ -127,7 +127,7 @@ type Feature struct {
 // The defect is the inconsistency, not the several blocks — an outline
 // whose blocks are all tagged is several criteria, and one whose blocks
 // are all untagged is a single criterion written in named groups
-// (AC-GHK-002.9). Both are admissible, which is why this is populated
+// (AC-GHK-002-9). Both are admissible, which is why this is populated
 // only when at least one block matched an identifier and at least one
 // did not; a caller checking for it needs nothing but len > 0.
 type PartialOutline struct {
@@ -509,7 +509,7 @@ type lineRange struct{ from, to int }
 // `Examples` block where any block is identified, and otherwise one for
 // the scenario, its text covering every block it carries. The second
 // return is non-nil exactly when the outline's blocks are inconsistently
-// tagged (AC-GHK-002.7) — see [PartialOutline].
+// tagged (AC-GHK-002-7) — see [PartialOutline].
 func (s *source) criteria(parsed *messages.Scenario, rule string, opts Options) ([]Criterion, *PartialOutline) {
 	anchor := s.anchor(parsed.Tags, parsed.Location)
 	tags := tagNames(parsed.Tags)

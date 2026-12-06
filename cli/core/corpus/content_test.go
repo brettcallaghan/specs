@@ -11,11 +11,11 @@ import (
 	"github.com/brettcallaghan/specs/cli/core/specmodel"
 )
 
-// AC: AC-GHK-006.1
+// AC: AC-GHK-006-1
 func TestReportsAGherkinSourceThatWillNotParse(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
-	write(t, repo, "specs/features/checkout.feature", "@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002.1\n")
+	write(t, repo, "specs/features/checkout.feature", "@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002-1\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -42,7 +42,7 @@ func TestReportsAGherkinSourceThatWillNotParse(t *testing.T) {
 func TestAParseFailureProducesNoFeatureRecordButStillReportsGherkinParse(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
-	write(t, repo, "specs/features/broken.feature", "@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002.1\n")
+	write(t, repo, "specs/features/broken.feature", "@FEAT-CHK-002\nFeature: Broken\n\n  @AC-CHK-002-1\n")
 
 	built := identityCorpusAt(t, repo)
 	if contains(featurePaths(built.Index()), "specs/features/broken.feature") {
@@ -58,12 +58,12 @@ func TestAParseFailureProducesNoFeatureRecordButStillReportsGherkinParse(t *test
 	}
 }
 
-// AC: AC-GHK-006.2
+// AC: AC-GHK-006-2
 func TestReportsACriterionWithNoSteps(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -82,7 +82,7 @@ func TestNoCriterionEmptyFindingForACriterionCarryingSteps(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -91,14 +91,14 @@ func TestNoCriterionEmptyFindingForACriterionCarryingSteps(t *testing.T) {
 	}
 }
 
-// AC-GHK-006.2's "content" table, and the rule's own framing as a
+// AC-GHK-006-2's "content" table, and the rule's own framing as a
 // probable defect.
 func TestReportsANormativeScenarioDescriptionAsProse(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
-			"  @AC-CHK-001.1\n  Scenario: pays\n\n    The system SHALL refuse an empty basket.\n\n"+
+			"  @AC-CHK-001-1\n  Scenario: pays\n\n    The system SHALL refuse an empty basket.\n\n"+
 			"    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
@@ -112,7 +112,7 @@ func TestReportsANormativeScenarioDescriptionAsProse(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-006.4
+// AC: AC-GHK-006-4
 //
 // A Feature description carries the user story and is exempt: writing
 // one — even a long, normative-sounding one — must never be reported as
@@ -124,7 +124,7 @@ func TestNoScenarioProseFindingForAFeatureDescription(t *testing.T) {
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
 			"  As a shopper\n  I want to pay for a basket\n  So that the goods are mine\n\n"+
 			"  The system SHALL refuse an empty basket.\n\n"+
-			"  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+			"  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -139,7 +139,7 @@ func TestNoScenarioProseFindingWhenTheScenarioCarriesNoDescription(t *testing.T)
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -148,7 +148,7 @@ func TestNoScenarioProseFindingWhenTheScenarioCarriesNoDescription(t *testing.T)
 	}
 }
 
-// AC: AC-GHK-002.7, AC-GHK-006.2
+// AC: AC-GHK-002-7, AC-GHK-006-2
 func TestReportsAPartiallyTaggedScenarioOutline(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -156,7 +156,7 @@ func TestReportsAPartiallyTaggedScenarioOutline(t *testing.T) {
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
 			"  Scenario Outline: pays with <method>\n"+
 			"    Given a basket\n\n"+
-			"    @AC-CHK-001.1\n"+
+			"    @AC-CHK-001-1\n"+
 			"    Examples: accepted\n"+
 			"      | method |\n"+
 			"      | card   |\n\n"+
@@ -182,7 +182,7 @@ func TestReportsAPartiallyTaggedScenarioOutline(t *testing.T) {
 	}
 }
 
-// AC-GHK-002.9's negative case, at the corpus-check level rather than the
+// AC-GHK-002-9's negative case, at the corpus-check level rather than the
 // gherkin package's own unit test: an outline whose blocks are ALL
 // untagged is one criterion in named groups, not a defect.
 func TestNoPartiallyTaggedFindingForAnOutlineWithAllUntaggedBlocks(t *testing.T) {
@@ -190,7 +190,7 @@ func TestNoPartiallyTaggedFindingForAnOutlineWithAllUntaggedBlocks(t *testing.T)
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
-			"  @AC-CHK-001.1\n"+
+			"  @AC-CHK-001-1\n"+
 			"  Scenario Outline: pays with <method>\n"+
 			"    Given a basket\n\n"+
 			"    Examples: accepted\n"+
@@ -215,11 +215,11 @@ func TestNoPartiallyTaggedFindingForAFullyTaggedOutline(t *testing.T) {
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
 			"  Scenario Outline: pays with <method>\n"+
 			"    Given a basket\n\n"+
-			"    @AC-CHK-001.1\n"+
+			"    @AC-CHK-001-1\n"+
 			"    Examples: accepted\n"+
 			"      | method |\n"+
 			"      | card   |\n\n"+
-			"    @AC-CHK-001.2\n"+
+			"    @AC-CHK-001-2\n"+
 			"    Examples: declined\n"+
 			"      | method |\n"+
 			"      | cash   |\n")
@@ -231,7 +231,7 @@ func TestNoPartiallyTaggedFindingForAFullyTaggedOutline(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-006.7
+// AC: AC-GHK-006-7
 //
 // Checking one document reports that document's own Gherkin content
 // findings.
@@ -239,9 +239,9 @@ func TestCheckForReportsOneDocumentsOwnContentFindings(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md",
 		blockDocument("frd", "frd-checkout", "Checkout",
-			"@FEAT-CHK-001\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n"))
+			"@FEAT-CHK-001\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n"))
 	write(t, repo, "specs/features/refunds.feature",
-		"@FEAT-CHK-002 @frd-checkout\nFeature: Refunds\n\n  @AC-CHK-002.1\n  Scenario: refunds\n")
+		"@FEAT-CHK-002 @frd-checkout\nFeature: Refunds\n\n  @AC-CHK-002-1\n  Scenario: refunds\n")
 
 	built := identityCorpusAt(t, repo)
 	findings, err := built.CheckFor("specs/features/frd-checkout.md")

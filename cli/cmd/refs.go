@@ -15,9 +15,9 @@ import (
 
 // newRefsCmd builds the `refs` subcommand: report which corpus members
 // reference a given slug, or which documents that slug itself
-// references, per AC-SPECREF-003.1 through AC-SPECREF-003.5 — and, for
+// references, per AC-SPECREF-003-1 through AC-SPECREF-003-5 — and, for
 // an argument qualified by an anchor, which references reach one heading
-// of that document (AC-SPECANCH-003.1).
+// of that document (AC-SPECANCH-003-1).
 //
 // This is the fifth subcommand FEAT-SPEC-011 anticipated growing into
 // (spec-cli-container.md's Change guidance); it neither renames nor
@@ -73,7 +73,7 @@ var errNoAnchorWithOutbound = errors.New("--outbound takes a slug, not a slug qu
 // Declared is what makes "no corpus member declares this slug" and "the
 // slug is declared but has no references in the asked direction"
 // distinguishable — two different facts about the corpus, both exiting
-// zero (AC-SPECREF-003.5 and the Design section's undeclared-slug
+// zero (AC-SPECREF-003-5 and the Design section's undeclared-slug
 // bullet) — rather than an empty References list meaning either one.
 //
 // Anchor is present exactly when the argument carried one, so an
@@ -86,7 +86,7 @@ type refsResult struct {
 	Declared  bool   `json:"declared"`
 	// AnchorDeclared states whether the asked anchor names a heading of
 	// the declared document, by the rule an anchor reference resolves by
-	// (AC-SPECANCH-003.6); false where it names none, and false where the
+	// (AC-SPECANCH-003-6); false where it names none, and false where the
 	// slug itself is undeclared. Present exactly when the argument
 	// carries an anchor, as Anchor is.
 	AnchorDeclared *bool       `json:"anchor_declared,omitempty"`
@@ -106,7 +106,7 @@ type refsMatch struct {
 	specmodel.Reference
 
 	// AmbiguousAnchor marks a reference whose anchor matched more than
-	// one heading of its target (AC-SPECANCH-003.4). It is read off the
+	// one heading of its target (AC-SPECANCH-003-4). It is read off the
 	// reference's own anchor resolution rather than decided a second
 	// time here, and is written only where it is true: a reference
 	// carrying no anchor, or one that matched exactly one heading, has
@@ -124,11 +124,11 @@ type refsMatch struct {
 //
 // It always exits zero: like slug-exists, what refs answers is a fact
 // about the corpus, never a failure of the command that asked it
-// (AC-SPECREF-003.5, AC-SPECANCH-003.3, and the undeclared-slug case
-// matching the slug-exists contract per AC-SPEC-007.2). The corpus is
+// (AC-SPECREF-003-5, AC-SPECANCH-003-3, and the undeclared-slug case
+// matching the slug-exists contract per AC-SPEC-007-2). The corpus is
 // opened warm (corpus.Open), the same as check, slug-exists and next-id,
-// because this is exactly the corpus query FEAT-SPEC-009.1's latency
-// budget is measured against (AC-SPECREF-003.4).
+// because this is exactly the corpus query AC-SPEC-009-1's latency
+// budget is measured against (AC-SPECREF-003-4).
 func runRefs(streams *ioStreams, configPath string, asked selection, outbound, full, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
 	if err != nil {
@@ -202,7 +202,7 @@ func runRefs(streams *ioStreams, configPath string, asked selection, outbound, f
 // the asked anchor selects — headings, that document's own.
 //
 // The asked anchor is a heading path query like any anchor
-// (AC-SPECANCH-002.10), so it is matched against the document's headings
+// (AC-SPECANCH-002-10), so it is matched against the document's headings
 // by the same rule, and a reference is compared with what it selected by
 // the position of the heading line rather than by text: two headings of
 // one name are two headings.
@@ -233,8 +233,8 @@ func matches(found []specmodel.Reference, anchor string, headings []specmodel.He
 
 // anchorDeclared reports whether anchor names some heading of the
 // queried document — headings, its own — selected by the same heading
-// path rule an anchor reference resolves by (AC-SPECANCH-002.2,
-// AC-SPECANCH-002.10). An undeclared document has no headings to name.
+// path rule an anchor reference resolves by (AC-SPECANCH-002-2,
+// AC-SPECANCH-002-10). An undeclared document has no headings to name.
 func anchorDeclared(documentDeclared bool, anchor string, headings []specmodel.Heading) *bool {
 	found := false
 	if documentDeclared {
@@ -253,7 +253,7 @@ func anchorDeclared(documentDeclared bool, anchor string, headings []specmodel.H
 // second derivation here would be free to disagree with it. An ambiguous
 // anchor reaches every heading it matched — it resolves to none of them,
 // and the author renaming one of them is exactly the reader who has to
-// see the reference (AC-SPECANCH-003.4).
+// see the reference (AC-SPECANCH-003-4).
 func reachesHeading(reference specmodel.Reference, selected map[uint64]bool) bool {
 	if reference.AnchorResolution == nil {
 		return false
@@ -284,9 +284,9 @@ func ambiguousAnchor(reference specmodel.Reference) bool {
 // renderRefs writes result to streams.out as YAML, or as JSON under
 // --json, both carrying the same values in the same order per
 // [[cli-output-standards]]. Each reference carries its file path and span
-// in either rendering under --full (AC-SPECREF-003.3, AC-SPECANCH-003.1);
+// in either rendering under --full (AC-SPECREF-003-3, AC-SPECANCH-003-1);
 // the compact view is rendered the same way, so --json changes the syntax
-// of whichever view was chosen and never the view (AC-SPECREF-003.7).
+// of whichever view was chosen and never the view (AC-SPECREF-003-7).
 func renderRefs(streams *ioStreams, result any, asJSON bool) error {
 	if asJSON {
 		data, err := json.Marshal(result)
@@ -302,7 +302,7 @@ func renderRefs(streams *ioStreams, result any, asJSON bool) error {
 
 // refsCompactResult is the default answer: the query-level properties
 // exactly as [refsResult] carries them, and the references grouped into
-// one entry per referring document (AC-SPECREF-003.6), per
+// one entry per referring document (AC-SPECREF-003-6), per
 // [[cli-output-standards]]'s "refs: the compact view and --full".
 type refsCompactResult struct {
 	Slug           string         `json:"slug"`
@@ -326,7 +326,7 @@ type refsDocument struct {
 //
 // Origin is written only for a reference in frontmatter, Resolution only
 // for one whose slug did not resolve, and AmbiguousAnchor only where it is
-// true (AC-SPECANCH-003.4).
+// true (AC-SPECANCH-003-4).
 type refsCompactReference struct {
 	Line            uint64                     `json:"line"`
 	Text            string                     `json:"text"`
@@ -342,7 +342,7 @@ type refsResolutionState struct {
 
 // compactRefs derives the compact view from the full answer, so the two
 // views cover exactly the same references by construction
-// (AC-SPECREF-003.8). A document's entry is placed by its first reference
+// (AC-SPECREF-003-8). A document's entry is placed by its first reference
 // and its references keep the corpus's order inside it, so two runs over
 // an unchanged corpus print identical bytes.
 func compactRefs(result refsResult) (refsCompactResult, error) {
@@ -412,7 +412,7 @@ func resolutionState(resolution specmodel.ReferenceResolution) (string, error) {
 
 // refsOutboundCompactResult is the default answer to an outbound query:
 // the query-level properties as [refsResult] carries them, and the
-// references grouped into one entry per cited slug (AC-SPECREF-003.9),
+// references grouped into one entry per cited slug (AC-SPECREF-003-9),
 // per [[cli-output-standards]]'s "refs --outbound".
 type refsOutboundCompactResult struct {
 	Slug           string               `json:"slug"`
@@ -436,7 +436,7 @@ type refsCitedReference struct {
 
 // compactOutboundRefs derives the outbound compact view from the same
 // full answer [compactRefs] reads, so both views cover the same
-// references (AC-SPECREF-003.8). An entry is placed by the first
+// references (AC-SPECREF-003-8). An entry is placed by the first
 // reference to its slug and its lines keep the corpus's order. Slugs
 // resolve case-insensitively, so case variants of one slug share an
 // entry, which carries the spelling of its first citation.

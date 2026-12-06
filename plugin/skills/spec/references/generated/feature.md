@@ -68,7 +68,7 @@ the leading `@` that makes it a Gherkin tag — the identifier is the
 value, and the tag is only how it is written down.
 
 The middle segments are the owning feature's code and number:
-`AC-GHK-001.1` belongs to the feature coded `GHK` numbered `001`. A
+`AC-GHK-001-1` belongs to the feature coded `GHK` numbered `001`. A
 criterion record carries its feature's identifier as a property of its
 own besides, so a lookup of one criterion locates it without deriving
 anything.
@@ -76,7 +76,7 @@ anything.
 **Definition:**
 
 ```strata
-alias CriterionId: String ~= `/^AC-[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-[0-9]{3}\.[0-9]+$/`
+alias CriterionId: String ~= `/^AC-[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-[0-9]{3}-[0-9]+$/`
 ```
 
 

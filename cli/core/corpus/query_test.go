@@ -115,7 +115,7 @@ func summaryPaths(summaries []corpus.DocumentSummary) []string {
 	return out
 }
 
-// AC: AC-SPECLIST-001.1
+// AC: AC-SPECLIST-001-1
 func TestEveryCorpusMemberIsSummarizedOnce(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -168,7 +168,7 @@ func TestASummaryCarriesItsFieldsInTheContractsOrder(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECLIST-001.4
+// AC: AC-SPECLIST-001-4
 func TestASummarysPathIsRepositoryRelativeWithForwardSlashes(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/nested/adr-001.md", document("adr", "adr-001", "Nested"))
@@ -190,7 +190,7 @@ func TestASummarysPathIsRepositoryRelativeWithForwardSlashes(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECLIST-001.5
+// AC: AC-SPECLIST-001-5
 func TestAMemberRecordedWithAParseErrorIsSummarizedWithThatFailureAndNoEnvelope(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -225,7 +225,7 @@ func TestAMemberRecordedWithAParseErrorIsSummarizedWithThatFailureAndNoEnvelope(
 	}
 }
 
-// AC: AC-SPECLIST-001.6
+// AC: AC-SPECLIST-001-6
 func TestAFileRecordedAsAnExclusionIsNotSummarized(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -246,7 +246,7 @@ func TestAFileRecordedAsAnExclusionIsNotSummarized(t *testing.T) {
 
 // A corpus with no members answers with an empty collection rather than a
 // nil one, so the answer renders as an empty sequence and not as null
-// (AC-SPECLIST-001.7, proved end to end by the list subcommand).
+// (AC-SPECLIST-001-7, proved end to end by the list subcommand).
 func TestAnEmptyCorpusSummarizesToAnEmptyCollection(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/.keep", "")
@@ -294,7 +294,7 @@ func listingFixture(t *testing.T) string {
 	return repo
 }
 
-// AC: AC-SPECLIST-002.1
+// AC: AC-SPECLIST-002-1
 func TestFilteringByOneRegisteredTypeReturnsEveryMemberOfItAndNoOther(t *testing.T) {
 	built := listingCorpusAt(t, listingFixture(t), specmodel.StatusRetired)
 
@@ -309,7 +309,7 @@ func TestFilteringByOneRegisteredTypeReturnsEveryMemberOfItAndNoOther(t *testing
 	}
 }
 
-// AC: AC-SPECLIST-002.3
+// AC: AC-SPECLIST-002-3
 func TestARegisteredTypeMatchingNoMemberYieldsAnEmptyCollection(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", documentAt("adr", "adr-001", "First", specmodel.StatusActive))
@@ -329,7 +329,7 @@ func TestARegisteredTypeMatchingNoMemberYieldsAnEmptyCollection(t *testing.T) {
 
 // An unregistered type is a malformed question rather than an empty
 // category, so it is reported with the registered names and answered with
-// no summaries at all (AC-SPECLIST-002.4, proved end to end by the list
+// no summaries at all (AC-SPECLIST-002-4, proved end to end by the list
 // subcommand).
 func TestAnUnregisteredTypeIsReportedWithTheRegisteredNamesAndNoSummaries(t *testing.T) {
 	built := listingCorpusAt(t, listingFixture(t), specmodel.StatusRetired)
@@ -355,7 +355,7 @@ func TestAnUnregisteredTypeIsReportedWithTheRegisteredNamesAndNoSummaries(t *tes
 	}
 }
 
-// AC: AC-SPECLIST-002.5
+// AC: AC-SPECLIST-002-5
 func TestAMemberRecordedWithAParseErrorIsReturnedUnderNoTypeFilter(t *testing.T) {
 	repo := listingFixture(t)
 	write(t, repo, "specs/templates/broken.md", "---\ntitle: [unclosed\n---\n\n# Broken\n")
@@ -377,7 +377,7 @@ func TestAMemberRecordedWithAParseErrorIsReturnedUnderNoTypeFilter(t *testing.T)
 	}
 }
 
-// AC: AC-SPECLIST-003.1, AC-SPECLIST-003.3
+// AC: AC-SPECLIST-003-1, AC-SPECLIST-003-3
 func TestByDefaultRetiredSummariesAreOmittedAndEveryOtherStatusIsReturned(t *testing.T) {
 	built := listingCorpusAt(t, listingFixture(t), specmodel.StatusRetired)
 
@@ -393,7 +393,7 @@ func TestByDefaultRetiredSummariesAreOmittedAndEveryOtherStatusIsReturned(t *tes
 	}
 }
 
-// Asking for every status returns the withheld ones too (AC-SPECLIST-003.2,
+// Asking for every status returns the withheld ones too (AC-SPECLIST-003-2,
 // proved end to end by the list subcommand).
 func TestAskingForEveryStatusReturnsTheWithheldOnesToo(t *testing.T) {
 	built := listingCorpusAt(t, listingFixture(t), specmodel.StatusRetired)
@@ -444,7 +444,7 @@ func TestAProfileRegisteringNoRetiredStatusesWithholdsNothing(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECLIST-003.4
+// AC: AC-SPECLIST-003-4
 func TestTheTypeAndStatusFiltersCompose(t *testing.T) {
 	repo := listingFixture(t)
 	write(t, repo, "specs/contracts/contract-new.md",
@@ -475,7 +475,7 @@ func TestAnEmptyTypeSelectionAppliesNoFilter(t *testing.T) {
 }
 
 // identifierCorpus builds a corpus declaring gherkinSource's one feature,
-// FEAT-CHK-001 with criterion AC-CHK-001.1, under the CHK code.
+// FEAT-CHK-001 with criterion AC-CHK-001-1, under the CHK code.
 func identifierCorpus(t *testing.T) *corpus.Corpus {
 	t.Helper()
 
@@ -488,7 +488,7 @@ func identifierCorpus(t *testing.T) *corpus.Corpus {
 // A feature identifier matches regardless of case, and the record comes
 // back with the identifier as declared, never as the caller spelled it.
 //
-// AC: AC-GHK-007.7
+// AC: AC-GHK-007-7
 func TestAFeatureIdentifierMatchesRegardlessOfCase(t *testing.T) {
 	built := identifierCorpus(t)
 
@@ -507,18 +507,18 @@ func TestAFeatureIdentifierMatchesRegardlessOfCase(t *testing.T) {
 // A criterion identifier matches regardless of case, returning the
 // declared spelling.
 //
-// AC: AC-GHK-007.7
+// AC: AC-GHK-007-7
 func TestACriterionIdentifierMatchesRegardlessOfCase(t *testing.T) {
 	built := identifierCorpus(t)
 
-	for _, named := range []specmodel.CriterionId{"AC-CHK-001.1", "ac-chk-001.1"} {
+	for _, named := range []specmodel.CriterionId{"AC-CHK-001-1", "ac-chk-001-1"} {
 		criterion, found := built.Criterion(named)
 		if !found {
-			t.Errorf("Criterion(%q) found nothing, want AC-CHK-001.1", named)
+			t.Errorf("Criterion(%q) found nothing, want AC-CHK-001-1", named)
 			continue
 		}
-		if criterion.Id != "AC-CHK-001.1" {
-			t.Errorf("Criterion(%q).Id = %q, want the declared AC-CHK-001.1", named, criterion.Id)
+		if criterion.Id != "AC-CHK-001-1" {
+			t.Errorf("Criterion(%q).Id = %q, want the declared AC-CHK-001-1", named, criterion.Id)
 		}
 	}
 }
@@ -526,7 +526,7 @@ func TestACriterionIdentifierMatchesRegardlessOfCase(t *testing.T) {
 // A feature code matches regardless of case, returning the features with
 // their codes as declared.
 //
-// AC: AC-GHK-007.7
+// AC: AC-GHK-007-7
 func TestAFeatureCodeMatchesRegardlessOfCase(t *testing.T) {
 	built := identifierCorpus(t)
 
@@ -546,13 +546,13 @@ func TestAFeatureCodeMatchesRegardlessOfCase(t *testing.T) {
 // --of reaches its feature through the same lookup, so a lower-case
 // feature identifier selects that feature's criteria.
 //
-// AC: AC-GHK-007.7
+// AC: AC-GHK-007-7
 func TestCriteriaOfALowerCaseFeatureIdentifierAreThatFeaturesCriteria(t *testing.T) {
 	built := identifierCorpus(t)
 
 	criteria := built.CriteriaOf("feat-chk-001")
-	if len(criteria) != 1 || criteria[0].Id != "AC-CHK-001.1" {
-		t.Errorf("CriteriaOf(feat-chk-001) = %v, want the one criterion AC-CHK-001.1", criteria)
+	if len(criteria) != 1 || criteria[0].Id != "AC-CHK-001-1" {
+		t.Errorf("CriteriaOf(feat-chk-001) = %v, want the one criterion AC-CHK-001-1", criteria)
 	}
 }
 
@@ -561,7 +561,7 @@ func TestCriteriaOfALowerCaseFeatureIdentifierAreThatFeaturesCriteria(t *testing
 // register is a malformed question: an error naming it and every
 // registered qualifier, never an empty selection.
 //
-// AC: AC-GHK-007.8, AC-GHK-007.9
+// AC: AC-GHK-007-8, AC-GHK-007-9
 func TestCriteriaByTagAcceptsALeadingAtAndRefusesAnUnregisteredQualifier(t *testing.T) {
 	built := identifierCorpus(t)
 
@@ -570,8 +570,8 @@ func TestCriteriaByTagAcceptsALeadingAtAndRefusesAnUnregisteredQualifier(t *test
 		if err != nil {
 			t.Fatalf("CriteriaByTag(%q): %v", tag, err)
 		}
-		if len(criteria) != 1 || criteria[0].Id != "AC-CHK-001.1" {
-			t.Errorf("CriteriaByTag(%q) = %v, want the one criterion AC-CHK-001.1", tag, criteria)
+		if len(criteria) != 1 || criteria[0].Id != "AC-CHK-001-1" {
+			t.Errorf("CriteriaByTag(%q) = %v, want the one criterion AC-CHK-001-1", tag, criteria)
 		}
 	}
 

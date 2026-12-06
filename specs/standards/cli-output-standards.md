@@ -214,7 +214,7 @@ The CLI SHALL render a collection in the order the command reports it.
 
 **Rationale:** There's one ordering, chosen by the command, so two runs
 over unchanged state produce byte-identical output, and a diff of two
-runs is a diff of what changed. This extends AC-SPEC-009.7's determinism
+runs is a diff of what changed. This extends AC-SPEC-009-7's determinism
 from the index to everything the surface prints.
 
 ---
@@ -483,7 +483,7 @@ specifications require and that binary doesn't have yet. Each row reads
 |---|---|---|
 | `check [path]` | a YAML mapping of `summary` (`errors`, `warnings`, `unverified`) and then `findings`, with `checks` (only the checks the run was asked for) after them only under `--verbose`; `--json` the same values in the same order | conforms |
 | `list` | a YAML mapping whose one key is the sequence of documents; `--json` the same values in the same order | conforms |
-| `feature` | a YAML mapping whose key `features` holds a list of feature records in the compact view (`id`, `code`, `name`, `path`, `criteria_count`) by default and every field under `--full`, whatever the arguments select, one identifier included, preceded by `declared` where the arguments name a subject; `--json` the same values in the same order | conforms (AC-GHK-007.10 to AC-GHK-007.12) |
+| `feature` | a YAML mapping whose key `features` holds a list of feature records in the compact view (`id`, `code`, `name`, `path`, `criteria_count`) by default and every field under `--full`, whatever the arguments select, one identifier included, preceded by `declared` where the arguments name a subject; `--json` the same values in the same order | conforms (AC-GHK-007-10 to AC-GHK-007-12) |
 | `next-id <type>` | a YAML mapping carrying `number` and then `slug`, `number: 32` and `slug: adr-032`; `--json` the same values in the same order | conforms |
 | `criterion` | a YAML mapping whose key `criteria` holds a list of records whatever the arguments select, one identifier included, preceded by `declared` where the arguments name a subject; under `--changed`, `base` then `criteria` carrying `id`, `name`, `classification` and `path`, plus `record` and `base_record` under `--full`; `--json` the same values in the same order | conforms |
 | `links <path>` | the rewritten document | conforms: a document payload, written as itself |
@@ -491,7 +491,7 @@ specifications require and that binary doesn't have yet. Each row reads
 | `index` | the artifact, or the bare path it wrote | the artifact is out of scope; the printed path is an answer |
 | `slug-exists <slug>` | a YAML mapping carrying `slug` (as the member declares it where one does, as given where none does), `declared` and `path` (`null` where undeclared); `--json` the same values in the same order | conforms |
 | `c4 [--root <slug>]` | a YAML mapping of the C4 model, carrying `root_declared` under `--root`; `--json` the same values in the same order | conforms, and renders through `renderYAML` unchanged |
-| `headings <selection>` | a YAML mapping whose key `matches` is the sequence of matches in the compact view, and of full matches under `--full`, each carrying its heading path, preceded by `declared` where the selection names a document; `--json` the same values in the same order; `--emit` the one matched section as itself, and refused with exit `2` when several match | conforms: carries `anchor` and `ref`; answers in the compact view above by default and the full match under `--full`; omits members no longer in effect unless `--all`; refuses `--emit` matching nothing (AC-SPECSTR-003.1, AC-SPECSTR-003.12 to AC-SPECSTR-003.17) |
+| `headings <selection>` | a YAML mapping whose key `matches` is the sequence of matches in the compact view, and of full matches under `--full`, each carrying its heading path, preceded by `declared` where the selection names a document; `--json` the same values in the same order; `--emit` the one matched section as itself, and refused with exit `2` when several match | conforms: carries `anchor` and `ref`; answers in the compact view above by default and the full match under `--full`; omits members no longer in effect unless `--all`; refuses `--emit` matching nothing (AC-SPECSTR-003-1, AC-SPECSTR-003-12 to AC-SPECSTR-003-17) |
 
 Migration is per command, and it belongs to whichever feature next
 touches that command. Every command carries snapshot cases under

@@ -81,7 +81,7 @@ func HeadingPaths(headings []specmodel.Heading) [][]string {
 // index never indexed as a member — a `.feature` file's own path, most
 // concretely — is absent from it rather than mapped to an empty slice,
 // which is what lets [resolveAnchor] tell "no headings recorded here at
-// all" from "recorded, and there are none" (AC-SPECANCH-002.4).
+// all" from "recorded, and there are none" (AC-SPECANCH-002-4).
 func headingsByPath(index specmodel.SpecIndex) map[string][]specmodel.Heading {
 	byPath := make(map[string][]specmodel.Heading, len(index.Entries))
 	for _, entry := range index.Entries {
@@ -94,11 +94,11 @@ func headingsByPath(index specmodel.SpecIndex) map[string][]specmodel.Heading {
 // against, and whether there is one to check it against at all.
 //
 // It is the document ref.Path names when the reference carries no slug
-// of its own (AC-SPECANCH-002.6), and otherwise wherever the slug half
+// of its own (AC-SPECANCH-002-6), and otherwise wherever the slug half
 // already resolved. A reference carrying no anchor, and one whose slug
 // is present and did not resolve, have no target: the parent feature
 // already reports the second as broken, and an anchor finding on top of
-// it would be a second finding for one mistake (AC-SPECANCH-002.8).
+// it would be a second finding for one mistake (AC-SPECANCH-002-8).
 //
 // Exported because the check that REPORTS a broken anchor names the
 // target document in its message, and deriving that name a second time
@@ -120,7 +120,7 @@ func AnchorTarget(ref specmodel.Reference) (string, bool) {
 
 // ResolvedSelfAnchor reports whether ref is the anchor-only form —
 // `[[#Heading]]`, the way a document references a section of itself
-// (AC-SPECANCH-002.6) — with its anchor resolved against the document
+// (AC-SPECANCH-002-6) — with its anchor resolved against the document
 // holding it.
 //
 // The slug half of such a reference is empty and matches no declared
@@ -129,7 +129,7 @@ func AnchorTarget(ref specmodel.Reference) (string, bool) {
 // heading it names broken — reporting it, dropping it from the
 // reference graph, or leaving it unrewritten. The three that would are
 // the check, the graph and the rewrite, and each asks this instead
-// (AC-SPECREF-002.12, AC-SPECREF-001.8, AC-SPECMD-001.8), so the set
+// (AC-SPECREF-002-12, AC-SPECREF-001-8, AC-SPECMD-001-8), so the set
 // they exempt, record and target is one set rather than three
 // derivations free to disagree.
 //
@@ -151,7 +151,7 @@ func ResolvedSelfAnchor(ref specmodel.Reference) bool {
 // the call site: ref carries no anchor, and ref carries an anchor whose
 // slug half is present and did not resolve — the parent feature already
 // reports that reference as broken, and an anchor finding on top of it
-// would be a second finding for one mistake (AC-SPECANCH-002.8).
+// would be a second finding for one mistake (AC-SPECANCH-002-8).
 func resolveAnchor(ref specmodel.Reference, headings *lazyOutlines) *specmodel.AnchorResolution {
 	targetPath, checkable := AnchorTarget(ref)
 	if !checkable {
@@ -168,7 +168,7 @@ func resolveAnchor(ref specmodel.Reference, headings *lazyOutlines) *specmodel.A
 
 	// An anchor is a heading path query: one segment is matched on its
 	// identifier, and several select the heading named by the last
-	// beneath each earlier one (AC-SPECANCH-002.10) — or, where they
+	// beneath each earlier one (AC-SPECANCH-002-10) — or, where they
 	// spell some heading's full path, that heading alone.
 	var matches []specmodel.AnchorMatch
 	selected := markdown.SelectPaths(*ref.Anchor, target.paths)

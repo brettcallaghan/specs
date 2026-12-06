@@ -268,7 +268,7 @@ func componentSlugs(list []specmodel.C4Component) string {
 	return strings.Join(out, ",")
 }
 
-// AC: AC-C4-001.1
+// AC: AC-C4-001-1
 func TestContainersNestUnderTheSystemTheyDeclare(t *testing.T) {
 	model := build(t, fixture())
 
@@ -285,7 +285,7 @@ func TestContainersNestUnderTheSystemTheyDeclare(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.2
+// AC: AC-C4-001-2
 func TestAContainerThatDeclaresNoSystemIsOrphaned(t *testing.T) {
 	model := build(t, fixture())
 
@@ -300,7 +300,7 @@ func TestAContainerThatDeclaresNoSystemIsOrphaned(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.3
+// AC: AC-C4-001-3
 func TestComponentsNestUnderTheParentWhoseRosterDeclaresThem(t *testing.T) {
 	model := build(t, fixture())
 	placed := components(model)
@@ -322,7 +322,7 @@ func TestComponentsNestUnderTheParentWhoseRosterDeclaresThem(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.4
+// AC: AC-C4-001-4
 func TestAModuleAppearsOnceAndItsHostsAreDerived(t *testing.T) {
 	model := build(t, fixture())
 
@@ -346,7 +346,7 @@ func TestAModuleAppearsOnceAndItsHostsAreDerived(t *testing.T) {
 
 // A module blueprint that omits kind or visibility carries no such
 // property, and the model still marshals.
-// AC: AC-C4-004.1
+// AC: AC-C4-004-1
 func TestAModuleWithAMissingKindOrVisibilityOmitsThem(t *testing.T) {
 	for name, props := range map[string][]string{
 		"missing kind":       {"visibility: internal"},
@@ -378,7 +378,7 @@ func TestAModuleWithAMissingKindOrVisibilityOmitsThem(t *testing.T) {
 // A module blueprint whose kind or visibility is outside its enum is
 // invalid frontmatter; building the model neither fails nor invents a
 // value, and the model marshals.
-// AC: AC-C4-004.1
+// AC: AC-C4-004-1
 func TestAModuleWithAnInvalidKindOrVisibilityDoesNotBreakTheModel(t *testing.T) {
 	for name, props := range map[string][]string{
 		"kind":       {"kind: bogus", "visibility: internal"},
@@ -395,7 +395,7 @@ func TestAModuleWithAnInvalidKindOrVisibilityDoesNotBreakTheModel(t *testing.T) 
 	}
 }
 
-// AC: AC-C4-001.5
+// AC: AC-C4-001-5
 func TestAnElementListsEveryDeclaration(t *testing.T) {
 	files := fixture()
 	model := build(t, files)
@@ -422,7 +422,7 @@ func TestAnElementListsEveryDeclaration(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.6
+// AC: AC-C4-001-6
 func TestAnElementWithABlueprintTakesItsPropertiesFromTheBlueprint(t *testing.T) {
 	model := build(t, fixture())
 
@@ -438,7 +438,7 @@ func TestAnElementWithABlueprintTakesItsPropertiesFromTheBlueprint(t *testing.T)
 	}
 }
 
-// AC: AC-C4-001.7
+// AC: AC-C4-001-7
 func TestElementPropertiesAreCopiedFromTheDeclaration(t *testing.T) {
 	model := build(t, fixture())
 
@@ -471,7 +471,7 @@ func TestElementPropertiesAreCopiedFromTheDeclaration(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.8
+// AC: AC-C4-001-8
 func TestNoElementIsCreatedFromADiagramAlone(t *testing.T) {
 	model := build(t, fixture())
 
@@ -484,7 +484,7 @@ func TestNoElementIsCreatedFromADiagramAlone(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.9
+// AC: AC-C4-001-9
 func TestRecordBlocksInTwoDocumentsYieldOneElement(t *testing.T) {
 	model := build(t, fixture())
 
@@ -504,7 +504,7 @@ func TestRecordBlocksInTwoDocumentsYieldOneElement(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.10
+// AC: AC-C4-001-10
 func TestProvidedContractsAreDerivedFromEachContractsProvider(t *testing.T) {
 	model := build(t, fixture())
 
@@ -516,7 +516,7 @@ func TestProvidedContractsAreDerivedFromEachContractsProvider(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-001.11
+// AC: AC-C4-001-11
 func TestAComponentNoRosterDeclaresIsOrphaned(t *testing.T) {
 	model := build(t, fixture())
 
@@ -548,7 +548,7 @@ func TestTheModelCarriesItsVersionWorkspaceAndEmptyCollections(t *testing.T) {
 // A composed slug resolves as the element set resolves it: a case variant
 // of a module's slug emits that module's own slug, once; a slug naming no
 // module is kept, trimmed, once per case-folded key.
-// AC: AC-C4-001.4
+// AC: AC-C4-001-4
 func TestComposedModulesAreFoldedLikeTheRestOfTheModel(t *testing.T) {
 	files := fixture()
 	files["alpha.md"] = head("container-alpha", "container-blueprint", "Alpha",

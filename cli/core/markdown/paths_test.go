@@ -8,7 +8,7 @@ import (
 	"github.com/brettcallaghan/specs/cli/core/markdown"
 )
 
-// AC: AC-SPECSTR-003.9
+// AC: AC-SPECSTR-003-9
 func TestAHeadingPathIsTheIdentifiersOfItsEnclosingHeadingsThenItsOwn(t *testing.T) {
 	outline := []markdown.Outline{
 		{Text: "Document Core", Level: 1},
@@ -39,7 +39,7 @@ func TestAHeadingPathIsTheIdentifiersOfItsEnclosingHeadingsThenItsOwn(t *testing
 // A document that opens below the top level has paths beginning at its
 // shallowest heading, and an empty outline has none.
 //
-// AC: AC-SPECSTR-003.9
+// AC: AC-SPECSTR-003-9
 func TestHeadingPathsOfADocumentWithNoTopLevelHeading(t *testing.T) {
 	got := markdown.HeadingPaths([]markdown.Outline{{Text: "A", Level: 3}, {Text: "B", Level: 4}, {Text: "C", Level: 2}})
 	want := [][]string{{"a"}, {"a", "b"}, {"c"}}
@@ -51,7 +51,7 @@ func TestHeadingPathsOfADocumentWithNoTopLevelHeading(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECSTR-003.2, AC-SPECSTR-003.10, AC-SPECSTR-003.11, AC-SPECANCH-002.10
+// AC: AC-SPECSTR-003-2, AC-SPECSTR-003-10, AC-SPECSTR-003-11, AC-SPECANCH-002-10
 func TestAPathQueryMatchesTheLastSegmentBeneathEachEarlierOneInOrder(t *testing.T) {
 	roster := []string{"document-core", "components", "registry", "references"}
 	cases := []struct {
@@ -89,7 +89,7 @@ func TestAPathQueryMatchesTheLastSegmentBeneathEachEarlierOneInOrder(t *testing.
 // decides, over every heading of a document — the reduction that keeps
 // every existing selection and anchor answering as it did.
 //
-// AC: AC-SPECSTR-003.2
+// AC: AC-SPECSTR-003-2
 func TestASingleSegmentQueryIsTodaysIdentifierMatch(t *testing.T) {
 	outline := []markdown.Outline{
 		{Text: "Top", Level: 1}, {Text: "1. Overview", Level: 2}, {Text: "Overview", Level: 2},
@@ -110,7 +110,7 @@ func TestASingleSegmentQueryIsTodaysIdentifierMatch(t *testing.T) {
 // deeper same-named heading's path contains it as a subsequence; a query
 // spelling no full path still selects every heading satisfying it.
 //
-// AC: AC-SPECSTR-003.7, AC-SPECSTR-003.11, AC-SPECANCH-002.5, AC-SPECANCH-002.10
+// AC: AC-SPECSTR-003-7, AC-SPECSTR-003-11, AC-SPECANCH-002-5, AC-SPECANCH-002-10
 func TestAFullHeadingPathSelectsItsHeadingAlone(t *testing.T) {
 	outline := []markdown.Outline{
 		{Text: "Document Core", Level: 1},

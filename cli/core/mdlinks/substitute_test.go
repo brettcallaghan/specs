@@ -55,7 +55,7 @@ func frontmatterRef(t *testing.T, src, text string) specmodel.Reference {
 
 func ptr(s string) *string { return &s }
 
-// AC: AC-SPECMD-001.1
+// AC: AC-SPECMD-001-1
 func TestATargetableWikilinkBecomesAMarkdownLink(t *testing.T) {
 	src := "See [[adr-012]] for context."
 	refs := []specmodel.Reference{bodyRef(t, src, "adr-012")}
@@ -72,7 +72,7 @@ func TestATargetableWikilinkBecomesAMarkdownLink(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-001.2
+// AC: AC-SPECMD-001-2
 func TestAnAnchorIsKeptInTheEmittedLinksVisibleText(t *testing.T) {
 	src := "See [[container-api#Request Router]] for context."
 	refs := []specmodel.Reference{bodyRef(t, src, "container-api#Request Router")}
@@ -89,7 +89,7 @@ func TestAnAnchorIsKeptInTheEmittedLinksVisibleText(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-001.4
+// AC: AC-SPECMD-001-4
 //
 // This exercises the real extractor rather than a hand-built reference
 // list: the Design prohibits reimplementing code-region exclusion here,
@@ -116,7 +116,7 @@ func TestAWikilinkInsideACodeRegionIsNeverRewritten(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-001.5
+// AC: AC-SPECMD-001-5
 func TestNothingButTheWikilinksIsAltered(t *testing.T) {
 	src := "Intro prose with an ém dash — and a résumé.\n\n" +
 		"See [[adr-012]] and also [[no-such-slug]] here.\n\n" +
@@ -140,7 +140,7 @@ func TestNothingButTheWikilinksIsAltered(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-001.6
+// AC: AC-SPECMD-001-6
 func TestNoRewritableWikilinkEmitsTheDocumentUnchanged(t *testing.T) {
 	src := "Nothing to rewrite here, just prose."
 
@@ -154,7 +154,7 @@ func TestNoRewritableWikilinkEmitsTheDocumentUnchanged(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-002.7
+// AC: AC-SPECMD-002-7
 func TestAnUnresolvableWikilinkIsLeftExactlyAsWritten(t *testing.T) {
 	src := "See [[no-such-slug]] for context."
 	refs := []specmodel.Reference{bodyRef(t, src, "no-such-slug")}
@@ -170,7 +170,7 @@ func TestAnUnresolvableWikilinkIsLeftExactlyAsWritten(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-004.1
+// AC: AC-SPECMD-004-1
 //
 // Extraction, not Substitute, is what makes this a no-op: a document
 // whose wikilinks have already become markdown links contains no `[[...]]`
@@ -190,7 +190,7 @@ func TestAnAlreadyRewrittenDocumentComesOutUnchanged(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECMD-004.2
+// AC: AC-SPECMD-004-2
 func TestAnExistingMarkdownLinkIsNeverRewritten(t *testing.T) {
 	src := "Mixed: [adr-012](adr-012.md) and [[adr-013]]."
 

@@ -1,10 +1,10 @@
 declared: true
 criteria:
-  - id: AC-CHK-001.1
+  - id: AC-CHK-001-1
     path: docs/features/frd-checkout.md
     feature_id: FEAT-CHK-001
     tags:
-      - AC-CHK-001.1
+      - AC-CHK-001-1
       - level-unit
     name: A basket with something in it can be paid for
     text: |-

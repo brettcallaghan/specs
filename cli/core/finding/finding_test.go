@@ -1,10 +1,10 @@
 // Tests for the Findings component.
 //
 // Two obligations are exercised here that no other package can hold. The
-// self-contained-diagnostic guarantee (AC-SPEC-006.1) is a property of
+// self-contained-diagnostic guarantee (AC-SPEC-006-1) is a property of
 // every finding this package can build, so it is asserted against every
 // constructor rather than against the one check that happens to raise it
-// first. And the unverified mechanism (AC-SPEC-006.3, AC-SPEC-006.4) is
+// first. And the unverified mechanism (AC-SPEC-006-3, AC-SPEC-006-4) is
 // registered by no check this sprint, so if it is not tested here it is
 // not tested at all.
 package finding_test
@@ -41,7 +41,7 @@ func at(t *testing.T) specmodel.Span {
 // consumer acts on the finding without re-reading the document or the
 // standard that defines the rule.
 //
-// AC: AC-SPEC-006.1
+// AC: AC-SPEC-006-1
 func TestEveryFindingIsSelfContained(t *testing.T) {
 	position := at(t)
 
@@ -172,7 +172,7 @@ func TestEveryFindingIsSelfContained(t *testing.T) {
 					{Text: "References", Anchor: "document-core#references", Span: position},
 				}),
 			rule: finding.RuleAmbiguousAnchor,
-			// AC-SPECANCH-002.5: every match named by the heading path
+			// AC-SPECANCH-002-5: every match named by the heading path
 			// that selects it alone, and its line.
 			contains: []string{"References", "module-document-core.md", "2",
 				"document-core#components#references (line ", "document-core#references (line "},
@@ -305,30 +305,30 @@ func TestEveryFindingIsSelfContained(t *testing.T) {
 		},
 		{
 			name:     "identifier malformed",
-			finding:  finding.IdentifierMalformed("specs/adrs/adr-011.md", position, "AC-chk-3.1", `^AC-[A-Z0-9]+-[0-9]{3}$`),
+			finding:  finding.IdentifierMalformed("specs/adrs/adr-011.md", position, "AC-chk-3-1", `^AC-[A-Z0-9]+-[0-9]{3}$`),
 			rule:     finding.RuleIdentifierMalformed,
-			contains: []string{"AC-chk-3.1", `^AC-[A-Z0-9]+-[0-9]{3}$`},
+			contains: []string{"AC-chk-3-1", `^AC-[A-Z0-9]+-[0-9]{3}$`},
 			detail: func(t *testing.T, d specmodel.FindingDetail) {
 				v, ok := d.AsIdentifierPattern()
 				if !ok {
 					t.Fatalf("detail is not an identifier pattern: %#v", d.Value)
 				}
-				if v.Identifier == nil || *v.Identifier != "AC-chk-3.1" {
+				if v.Identifier == nil || *v.Identifier != "AC-chk-3-1" {
 					t.Errorf("Identifier = %v, want the tag as written", v.Identifier)
 				}
 			},
 		},
 		{
 			name:     "identifier multiple",
-			finding:  finding.IdentifierMultiple("specs/adrs/adr-011.md", position, []string{"AC-CHK-001.1", "AC-CHK-001.2"}, `^AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`),
+			finding:  finding.IdentifierMultiple("specs/adrs/adr-011.md", position, []string{"AC-CHK-001-1", "AC-CHK-001-2"}, `^AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`),
 			rule:     finding.RuleIdentifierMultiple,
-			contains: []string{"AC-CHK-001.1", "AC-CHK-001.2"},
+			contains: []string{"AC-CHK-001-1", "AC-CHK-001-2"},
 			detail: func(t *testing.T, d specmodel.FindingDetail) {
 				v, ok := d.AsIdentifierPattern()
 				if !ok {
 					t.Fatalf("detail is not an identifier pattern: %#v", d.Value)
 				}
-				if v.Identifier == nil || !strings.Contains(*v.Identifier, "AC-CHK-001.1") || !strings.Contains(*v.Identifier, "AC-CHK-001.2") {
+				if v.Identifier == nil || !strings.Contains(*v.Identifier, "AC-CHK-001-1") || !strings.Contains(*v.Identifier, "AC-CHK-001-2") {
 					t.Errorf("Identifier = %v, want both tags named", v.Identifier)
 				}
 			},
@@ -336,31 +336,31 @@ func TestEveryFindingIsSelfContained(t *testing.T) {
 		{
 			name: "identifier duplicate",
 			finding: finding.IdentifierDuplicate("specs/adrs/adr-011.md", position,
-				"AC-CHK-001.1", "specs/adrs/other.md", position),
+				"AC-CHK-001-1", "specs/adrs/other.md", position),
 			rule:     finding.RuleIdentifierDuplicate,
-			contains: []string{"AC-CHK-001.1", "specs/adrs/other.md"},
+			contains: []string{"AC-CHK-001-1", "specs/adrs/other.md"},
 			detail: func(t *testing.T, d specmodel.FindingDetail) {
 				v, ok := d.AsDuplicateIdentifier()
 				if !ok {
 					t.Fatalf("detail is not a duplicate identifier: %#v", d.Value)
 				}
-				if v.Identifier != "AC-CHK-001.1" || v.OtherPath != "specs/adrs/other.md" || v.OtherSpan != position {
+				if v.Identifier != "AC-CHK-001-1" || v.OtherPath != "specs/adrs/other.md" || v.OtherSpan != position {
 					t.Errorf("detail = %#v, want the identifier and the other occurrence's location", v)
 				}
 			},
 		},
 		{
 			name:     "criterion code mismatch",
-			finding:  finding.CriterionCodeMismatch("specs/adrs/adr-011.md", position, "AC-REF-001.1", "FEAT-CHK-001", `^AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$`),
+			finding:  finding.CriterionCodeMismatch("specs/adrs/adr-011.md", position, "AC-REF-001-1", "FEAT-CHK-001", `^AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$`),
 			rule:     finding.RuleCriterionCodeMismatch,
-			contains: []string{"AC-REF-001.1", "FEAT-CHK-001"},
+			contains: []string{"AC-REF-001-1", "FEAT-CHK-001"},
 			detail: func(t *testing.T, d specmodel.FindingDetail) {
 				v, ok := d.AsIdentifierPattern()
 				if !ok {
 					t.Fatalf("detail is not an identifier pattern: %#v", d.Value)
 				}
-				if v.Identifier == nil || *v.Identifier != "AC-REF-001.1" {
-					t.Errorf("Identifier = %v, want %q", v.Identifier, "AC-REF-001.1")
+				if v.Identifier == nil || *v.Identifier != "AC-REF-001-1" {
+					t.Errorf("Identifier = %v, want %q", v.Identifier, "AC-REF-001-1")
 				}
 			},
 		},
@@ -530,7 +530,7 @@ func strPtr(s string) *string { return &s }
 // its message and detail omit the successor entirely rather than
 // reporting one that does not exist when the target declares none.
 //
-// AC: AC-SPECREF-002.6
+// AC: AC-SPECREF-002-6
 func TestRetiredTargetCarriesWarningAndOmitsAnAbsentSuccessor(t *testing.T) {
 	f := finding.RetiredTarget("specs/adrs/adr-011.md", at(t), "adr-009", nil)
 
@@ -553,8 +553,8 @@ func TestRetiredTargetCarriesWarningAndOmitsAnAbsentSuccessor(t *testing.T) {
 // a retired target, neither the half-declared relationship nor the
 // wrong-typed target is a defect a build can tolerate.
 //
-// AC: AC-SPECREF-002.5
-// AC: AC-SPECREF-002.10
+// AC: AC-SPECREF-002-5
+// AC: AC-SPECREF-002-10
 func TestPairingAndTypeMismatchFindingsCarryError(t *testing.T) {
 	pairing := finding.IncompletePairing("specs/adrs/adr-011.md", at(t),
 		"owner", "owned_by", "specs/adrs/adr-011.md", "specs/teams/team-ledger.md")
@@ -626,7 +626,7 @@ func TestCorpusEmptyDetailNamesItsOwnKind(t *testing.T) {
 // rather than parsing prose to tell a gap in the map from a citation
 // that names no corpus document at all.
 //
-// AC: AC-SPECMD-002.4
+// AC: AC-SPECMD-002-4
 func TestUnmappedAndUnresolvedCitationsAreDistinguishableByKind(t *testing.T) {
 	unmapped := finding.UnmappedCitation("specs/adrs/adr-011.md", at(t), "document-relationship-standards", "links.yaml")
 	unresolved := finding.UnresolvedCitation("specs/adrs/adr-011.md", at(t), "adr-404")
@@ -669,7 +669,7 @@ func TestUnmappedAndUnresolvedCitationsAreDistinguishableByKind(t *testing.T) {
 // citation (as Position) — the three facts a reader needs without
 // re-opening the document.
 //
-// AC: AC-SPECMD-002.3
+// AC: AC-SPECMD-002-3
 func TestCitationFindingsNameTheCitingDocumentSlugAndPosition(t *testing.T) {
 	position := at(t)
 
@@ -702,7 +702,7 @@ func TestCitationFindingsNameTheCitingDocumentSlugAndPosition(t *testing.T) {
 // structured detail, so checking either document surfaces the same
 // half-built edge described the same way.
 //
-// AC: AC-SPECREF-002.5
+// AC: AC-SPECREF-002-5
 func TestIncompletePairingCarriesTheSameDetailAgainstBothDocuments(t *testing.T) {
 	source := finding.IncompletePairing("specs/adrs/adr-011.md", at(t),
 		"owner", "owned_by", "specs/adrs/adr-011.md", "specs/teams/team-ledger.md")
@@ -725,10 +725,10 @@ func TestIncompletePairingCarriesTheSameDetailAgainstBothDocuments(t *testing.T)
 	}
 }
 
-// The five properties AC-SPEC-006.1 names must survive the JSON
+// The five properties AC-SPEC-006-1 names must survive the JSON
 // boundary, because the finding JSON is what an agent parses.
 //
-// AC: AC-SPEC-006.1
+// AC: AC-SPEC-006-1
 func TestAFindingSerialisesEveryPropertyItCarries(t *testing.T) {
 	encoded, err := json.Marshal(finding.SlugPattern("specs/adrs/adr-011.md", at(t), "adr-011-x", `^adr-[0-9]{3}$`))
 	if err != nil {
@@ -763,8 +763,8 @@ func TestAFindingSerialisesEveryPropertyItCarries(t *testing.T) {
 // unverified — both as the check's outcome and as a finding — and never
 // as passed.
 //
-// AC: AC-SPEC-006.3
-// AC: AC-SPEC-006.4
+// AC: AC-SPEC-006-3
+// AC: AC-SPEC-006-4
 func TestAnUnrunnableCheckIsUnverifiedRatherThanPassed(t *testing.T) {
 	report := finding.NewReport(finding.RuleSlugPattern, finding.RuleUnresolvedAnchor)
 	report.Request(finding.RuleSlugPattern)
@@ -805,7 +805,7 @@ func TestAnUnrunnableCheckIsUnverifiedRatherThanPassed(t *testing.T) {
 // A check that is requested and reports nothing at all is unverified,
 // not passed: silence must read as "not known" rather than as "fine".
 //
-// AC: AC-SPEC-006.4
+// AC: AC-SPEC-006-4
 func TestARequestedCheckThatReportsNothingIsNotPassed(t *testing.T) {
 	report := finding.NewReport(finding.RuleDuplicateSlug)
 	report.Request(finding.RuleDuplicateSlug)
@@ -823,7 +823,7 @@ func TestARequestedCheckThatReportsNothingIsNotPassed(t *testing.T) {
 // leaves out one that was never requested — so a clean-looking report
 // cannot be read as covering checks that never ran.
 //
-// AC: AC-SPEC-006.9
+// AC: AC-SPEC-006-9
 func TestTheReportDistinguishesPassedFromUnrequested(t *testing.T) {
 	report := finding.NewReport(finding.RuleSlugPattern, finding.RuleDuplicateSlug, finding.RuleMissingProperty)
 	report.Request(finding.RuleDuplicateSlug)
@@ -908,7 +908,7 @@ func TestAFindingForAnUndeclaredCheckIsStillAccountedFor(t *testing.T) {
 // JSON from the same recorded state, so the command surface selects a
 // rendering rather than formatting findings itself.
 //
-// This participates in AC-SPEC-006.5, which the command surface proves at
+// This participates in AC-SPEC-006-5, which the command surface proves at
 // integration level; what is asserted here is only that both renderings
 // exist and agree.
 func TestTheReportRendersAsTextAndAsJSON(t *testing.T) {
@@ -1010,7 +1010,7 @@ func TestOutputOrderIsDeterministic(t *testing.T) {
 // assertions read the generated bundle so that a change loosening the
 // Strata source fails here.
 //
-// AC: AC-SPEC-006.1
+// AC: AC-SPEC-006-1
 func TestTheGeneratedSchemaDeclaresTheFindingModel(t *testing.T) {
 	bundle := loadBundle(t)
 
@@ -1128,7 +1128,7 @@ func checkResult(t *testing.T, model specmodel.FindingReport, rule specmodel.Rul
 // that holds it instead, and a non-member target states why it is not a
 // member rather than reading as an ordinary unresolved slug.
 //
-// AC: AC-SPECREF-002.1, AC-SPECREF-002.3, AC-SPECREF-002.7
+// AC: AC-SPECREF-002-1, AC-SPECREF-002-3, AC-SPECREF-002-7
 func TestUnresolvedReferenceMessageVariesByOriginAndNonMember(t *testing.T) {
 	position := at(t)
 	bodyOrigin := specmodel.NewReferenceOriginBody(specmodel.ReferenceBodyOrigin{})
@@ -1173,7 +1173,7 @@ func TestUnresolvedReferenceMessageVariesByOriginAndNonMember(t *testing.T) {
 // nested pointer keeps its prefix, and the detail keeps the pointer as it
 // is in either case.
 //
-// AC: AC-SPEC-006.1
+// AC: AC-SPEC-006-1
 func TestARootPointerIsNotWrittenIntoTheMessage(t *testing.T) {
 	root := finding.MissingProperty("adrs/x.md", at(t), "", "description")
 	if want := `required property "description" is not declared`; root.Message != want {

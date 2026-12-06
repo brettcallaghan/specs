@@ -14,9 +14,9 @@ import (
 )
 
 // newFeatureCmd builds the `feature` subcommand: emit a feature as a
-// standalone Gherkin file (EMIT's --emit and --out, AC-GHK-009.1), and
+// standalone Gherkin file (EMIT's --emit and --out, AC-GHK-009-1), and
 // query the corpus by feature identifier or code (QRY's --code and
-// --json, AC-GHK-007.1, AC-GHK-007.3).
+// --json, AC-GHK-007-1, AC-GHK-007-3).
 //
 // --emit and the query surface are mutually exclusive: --emit always
 // takes exactly one identifier, the query surface takes zero or one plus
@@ -83,7 +83,7 @@ func newFeatureCmd(streams *ioStreams, configPath *string) *cobra.Command {
 
 // runFeatureEmit renders the feature named id as a standalone `.feature`
 // file and writes it to out, or to streams.out where out is empty
-// (AC-GHK-009.1).
+// (AC-GHK-009-1).
 //
 // The corpus is opened warm (corpus.Open), the same as check,
 // slug-exists, next-id and refs, because looking a feature up by
@@ -146,17 +146,17 @@ func runFeatureEmit(streams *ioStreams, configPath, id, out string) error {
 
 // runFeatureQuery converts args and the --code and --json flags into one
 // corpus lookup and renders the result — the whole of what this command's
-// query surface does (AC-GHK-007.1, AC-GHK-007.3, AC-GHK-007.5).
+// query surface does (AC-GHK-007-1, AC-GHK-007-3, AC-GHK-007-5).
 //
 // The corpus is opened warm (corpus.Open), the same as check, slug-exists,
 // next-id and refs, so a query answers from the persisted index without
-// re-walking the corpus when its inputs are unchanged (AC-GHK-007.6).
+// re-walking the corpus when its inputs are unchanged (AC-GHK-007-6).
 //
 // An identifier argument selects one feature by [corpus.Corpus.Feature],
 // --code every feature [corpus.Corpus.FeaturesByCode] groups under it,
 // and neither every feature in the corpus. An identifier or code the
 // corpus does not declare is answered with the empty selection and
-// declared false, exiting zero (AC-GHK-007.4), so "nothing matches" and
+// declared false, exiting zero (AC-GHK-007-4), so "nothing matches" and
 // "nothing by that name exists" read apart.
 func runFeatureQuery(streams *ioStreams, configPath string, args []string, code string, full, jsonOut bool) error {
 	cfg, configPath, findings, err := loadConfig(configPath)
@@ -200,7 +200,7 @@ func runFeatureQuery(streams *ioStreams, configPath string, args []string, code 
 //
 // Declared states whether the subject the invocation named — an
 // identifier, or a code, which is declared exactly when some feature
-// carries it — is one the corpus declares (AC-GHK-007.4). It is present
+// carries it — is one the corpus declares (AC-GHK-007-4). It is present
 // exactly when a subject is named, true or false, and absent for the
 // listing of every feature, which names none; it precedes the collection
 // it qualifies, as refs' declared does.
@@ -212,7 +212,7 @@ type featuresResult struct {
 // featuresCompactResult is the default answer: the properties the query
 // established, exactly as [featuresResult] carries them, over the
 // features in the compact view of [[cli-output-standards]]
-// (AC-GHK-007.10).
+// (AC-GHK-007-10).
 type featuresCompactResult struct {
 	Declared *bool                   `json:"declared,omitempty"`
 	Features []featureCompactSummary `json:"features"`
@@ -232,7 +232,7 @@ type featureCompactSummary struct {
 
 // compactFeatures derives the compact view from the full answer, so the
 // two list the same features in the same order by construction
-// (AC-GHK-007.10).
+// (AC-GHK-007-10).
 func compactFeatures(result featuresResult) featuresCompactResult {
 	compact := featuresCompactResult{
 		Declared: result.Declared,
@@ -255,9 +255,9 @@ func compactFeatures(result featuresResult) featuresCompactResult {
 func declared(found bool) *bool { return &found }
 
 // renderFeatures writes the answer as YAML, or as JSON under --json, both
-// carrying the same values in the same order (AC-GHK-007.1, AC-GHK-007.5).
+// carrying the same values in the same order (AC-GHK-007-1, AC-GHK-007-5).
 // A subject the corpus does not declare is an answer too — the empty
-// selection with declared false, exiting zero (AC-GHK-007.4).
+// selection with declared false, exiting zero (AC-GHK-007-4).
 func renderFeatures(streams *ioStreams, features []specmodel.Feature, isDeclared *bool, full, asJSON bool) error {
 	if features == nil {
 		features = []specmodel.Feature{}

@@ -207,7 +207,7 @@ query, so a wrapper gets the same answer as the command.
 - A narrowed model SHALL carry `root_declared`, true where the root slug
   names an element. WHERE it names no element, the component SHALL
   return a model with `root_declared` false and every collection empty,
-  and no error (AC-C4-004.6).
+  and no error (AC-C4-004-6).
 
 **Anchors:** the C4 Model package.
 
@@ -233,7 +233,7 @@ Document Core call, one rendering out. It decides nothing about the model.
   exit zero.
 - WHERE `--root` names no element, the subcommand SHALL write that model,
   `root_declared: false` with every collection empty, write nothing to
-  standard error, and exit zero (AC-C4-004.6).
+  standard error, and exit zero (AC-C4-004-6).
 - Every flag's `--help` text SHALL come from its declaration, per the
   container's Change guidance.
 
@@ -322,44 +322,44 @@ Surface `c4` delta; DOC = Documentation delta.
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-C4-001.1 | **TREE (proves)** | unit |
-| AC-C4-001.2 | **TREE (proves)** | unit |
-| AC-C4-001.3 | **TREE (proves)** | unit |
-| AC-C4-001.4 | **TREE (proves)** | unit |
-| AC-C4-001.5 | **TREE (proves)** | unit |
-| AC-C4-001.6 | **TREE (proves)** | unit |
-| AC-C4-001.7 | **TREE (proves)** | unit |
-| AC-C4-001.8 | **TREE (proves)** | unit |
-| AC-C4-001.9 | **TREE (proves)** | unit |
-| AC-C4-001.10 | **TREE (proves)** | unit |
-| AC-C4-001.11 | **TREE (proves)** | unit |
-| AC-C4-002.1 | **REL (proves)** | unit |
-| AC-C4-002.2 | **REL (proves)** — via relied-upon C4 Diagrams | unit |
-| AC-C4-002.3 | **REL (proves)** — via relied-upon C4 Diagrams | unit |
-| AC-C4-002.4 | **REL (proves)** | unit |
-| AC-C4-002.5 | **REL (proves)** | unit |
-| AC-C4-002.6 | **REL (proves)** | unit |
-| AC-C4-002.9 | **REL (proves)** | unit |
-| AC-C4-002.10 | MODEL, **REL (proves)** — via relied-upon C4 Elements | unit |
-| AC-C4-002.11 | **REL (proves)** | unit |
-| AC-C4-002.12 | **REL (proves)** | unit |
-| AC-C4-003.1 | **TAGS (proves)** | unit |
-| AC-C4-003.2 | **TAGS (proves)** | unit |
-| AC-C4-003.3 | **TAGS (proves)** | unit |
-| AC-C4-003.4 | **TAGS (proves)** | unit |
-| AC-C4-003.5 | **TAGS (proves)** | unit |
-| AC-C4-004.1 | TREE, **CMD (proves)** | e2e |
-| AC-C4-004.2 | TREE, **CMD (proves)** | e2e |
-| AC-C4-004.3 | **CMD (proves)** | e2e |
-| AC-C4-004.4 | TREE, REL, **CMD (proves)** | integration |
-| AC-C4-004.5 | ROOT, **CMD (proves)** | e2e |
-| AC-C4-004.6 | ROOT, **CMD (proves)** | e2e |
-| AC-C4-004.7 | REL, **CMD (proves)** | e2e |
+| AC-C4-001-1 | **TREE (proves)** | unit |
+| AC-C4-001-2 | **TREE (proves)** | unit |
+| AC-C4-001-3 | **TREE (proves)** | unit |
+| AC-C4-001-4 | **TREE (proves)** | unit |
+| AC-C4-001-5 | **TREE (proves)** | unit |
+| AC-C4-001-6 | **TREE (proves)** | unit |
+| AC-C4-001-7 | **TREE (proves)** | unit |
+| AC-C4-001-8 | **TREE (proves)** | unit |
+| AC-C4-001-9 | **TREE (proves)** | unit |
+| AC-C4-001-10 | **TREE (proves)** | unit |
+| AC-C4-001-11 | **TREE (proves)** | unit |
+| AC-C4-002-1 | **REL (proves)** | unit |
+| AC-C4-002-2 | **REL (proves)** — via relied-upon C4 Diagrams | unit |
+| AC-C4-002-3 | **REL (proves)** — via relied-upon C4 Diagrams | unit |
+| AC-C4-002-4 | **REL (proves)** | unit |
+| AC-C4-002-5 | **REL (proves)** | unit |
+| AC-C4-002-6 | **REL (proves)** | unit |
+| AC-C4-002-9 | **REL (proves)** | unit |
+| AC-C4-002-10 | MODEL, **REL (proves)** — via relied-upon C4 Elements | unit |
+| AC-C4-002-11 | **REL (proves)** | unit |
+| AC-C4-002-12 | **REL (proves)** | unit |
+| AC-C4-003-1 | **TAGS (proves)** | unit |
+| AC-C4-003-2 | **TAGS (proves)** | unit |
+| AC-C4-003-3 | **TAGS (proves)** | unit |
+| AC-C4-003-4 | **TAGS (proves)** | unit |
+| AC-C4-003-5 | **TAGS (proves)** | unit |
+| AC-C4-004-1 | TREE, **CMD (proves)** | e2e |
+| AC-C4-004-2 | TREE, **CMD (proves)** | e2e |
+| AC-C4-004-3 | **CMD (proves)** | e2e |
+| AC-C4-004-4 | TREE, REL, **CMD (proves)** | integration |
+| AC-C4-004-5 | ROOT, **CMD (proves)** | e2e |
+| AC-C4-004-6 | ROOT, **CMD (proves)** | e2e |
+| AC-C4-004-7 | REL, **CMD (proves)** | e2e |
 
-AC-C4-004.4 is declared `integration` because the snapshot harness replays
+AC-C4-004-4 is declared `integration` because the snapshot harness replays
 each case once and can't compare two runs. A Go test in `cli/cmd` runs the
 command twice and compares the bytes, as `list_test.go` does for
-AC-SPECLIST-004.3.
+AC-SPECLIST-004-3.
 
 ## Key decisions
 

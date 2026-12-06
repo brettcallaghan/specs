@@ -57,7 +57,7 @@ func checkedAnchors(t *testing.T, repo string) []specmodel.Finding {
 // own span and naming both the target document and the anchor as
 // written.
 //
-// AC: AC-SPECANCH-002.1
+// AC: AC-SPECANCH-002-1
 func TestAnAnchorMatchingNoHeadingIsAnErrorNamingTheTargetAndTheAnchor(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-002.md", sectioned("adr", "adr-002", "Second", "## Decision", "## Consequences"))
@@ -100,7 +100,7 @@ func TestAnAnchorMatchingNoHeadingIsAnErrorNamingTheTargetAndTheAnchor(t *testin
 // which headings to disambiguate rather than only that a collision
 // exists. The anchor resolves to none of them.
 //
-// AC: AC-SPECANCH-002.5
+// AC: AC-SPECANCH-002-5
 func TestAnAmbiguousAnchorIsAnErrorNamingEveryMatchingHeadingAndItsSpan(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-002.md",
@@ -151,7 +151,7 @@ func TestAnAmbiguousAnchorIsAnErrorNamingEveryMatchingHeadingAndItsSpan(t *testi
 // corpus member, so it appears in no index entry and has no recorded
 // headings for an anchor naming no slug to be matched against.
 //
-// AC: AC-SPECANCH-002.4
+// AC: AC-SPECANCH-002-4
 func TestAnAnchorWhoseTargetHasNoRecordedHeadingsIsUnverified(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -185,7 +185,7 @@ func TestAnAnchorWhoseTargetHasNoRecordedHeadingsIsUnverified(t *testing.T) {
 // parent feature's unresolved-reference finding and no anchor finding on
 // top of it: two findings for one mistake trains a reader to skim.
 //
-// AC: AC-SPECANCH-002.8
+// AC: AC-SPECANCH-002-8
 func TestAReferenceWhoseSlugResolvesToNothingProducesNoAnchorFinding(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", citing("adr", "adr-001", "First", "Refines [[adr-099#Decision]]."))
@@ -205,7 +205,7 @@ func TestAReferenceWhoseSlugResolvesToNothingProducesNoAnchorFinding(t *testing.
 // reported under stable rule identifiers of their own — which is what
 // lets a caller select either one without selecting slug resolution.
 //
-// AC: AC-SPECANCH-002.9
+// AC: AC-SPECANCH-002-9
 func TestEveryAnchoredReferenceIsCheckedUnderItsOwnRuleIdentifier(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-002.md",
@@ -241,7 +241,7 @@ func TestEveryAnchoredReferenceIsCheckedUnderItsOwnRuleIdentifier(t *testing.T) 
 // the referrer and identical to the one a corpus check reports, and
 // nothing about an unrelated dangling reference elsewhere.
 //
-// AC: AC-SPECREF-002.11, AC-SPECREF-002.9
+// AC: AC-SPECREF-002-11, AC-SPECREF-002-9
 func TestCheckForReportsAnchorsElsewhereItsHeadingChangeBroke(t *testing.T) {
 	repo := t.TempDir()
 	// The heading the referrer names has been renamed to "Outcome".
@@ -305,7 +305,7 @@ func TestCheckForReportsTheNamedDocumentsOwnBrokenAnchor(t *testing.T) {
 // unresolved, and one that several satisfy is ambiguous, each match named
 // by its full heading path and line.
 //
-// AC: AC-SPECANCH-002.10, AC-SPECANCH-002.5
+// AC: AC-SPECANCH-002-10, AC-SPECANCH-002-5
 func TestANestedAnchorResolvesThroughItsEnclosingHeadings(t *testing.T) {
 	target := sectioned("adr", "adr-002", "Second",
 		"## Components", "### References", "### Findings", "#### Detail", "## References",

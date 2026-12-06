@@ -23,7 +23,7 @@ how a whole class of architectural element is addressed.
 
 [[frd-spec-reference-integrity]] resolves the slug half of a reference
 and stops there: it splits on the first `#` and ignores what follows
-(AC-SPECREF-002.2). This sub-feature specifies the other half. It's a
+(AC-SPECREF-002-2). This sub-feature specifies the other half. It's a
 separate document because the two halves need different data: slug
 resolution needs only the index, and anchor resolution needs the headings
 [[frd-spec-structure]] records.
@@ -62,7 +62,7 @@ not overlooked:
   that feature to derive the fragment from the heading an anchor resolved
   to.
 - **Transclusion.** An embed (`![[slug#Heading]]`) is resolved and
-  checked exactly as the equivalent link, per AC-SPECANCH-002.7. Pulling
+  checked exactly as the equivalent link, per AC-SPECANCH-002-7. Pulling
   the target's content into the referring document is rendering behavior
   this tool doesn't have and doesn't need.
 - **Rewriting an anchor when its target heading is renamed.** The tool
@@ -111,23 +111,23 @@ Feature: Anchor Extraction in the Index
   indexing one: an index that normalizes on the way in cannot report the
   text a fix has to edit.
 
-  @AC-SPECANCH-001.1
+  @AC-SPECANCH-001-1
   Scenario: An anchor is recorded alongside its reference's slug and span
     Given a reference carrying an anchor
     When the CLI builds the index
     Then the CLI records the anchor alongside that reference's slug and span
 
-  @AC-SPECANCH-001.2
+  @AC-SPECANCH-001-2
   Scenario: An anchor is recorded as it was authored
     Then the CLI records an anchor as it was authored, without normalization
 
-  @AC-SPECANCH-001.5 @negative
+  @AC-SPECANCH-001-5 @negative
   Scenario: A vertical bar does not divide an anchor
     Given a reference whose anchor contains a vertical bar
     When the CLI builds the index
     Then the CLI records the vertical bar as ordinary text of that anchor
 
-  @AC-SPECANCH-001.6
+  @AC-SPECANCH-001-6
   Scenario: An anchor in a frontmatter property is recorded like any other
     Given a reference-bearing frontmatter property whose value carries an anchor
     When the CLI builds the index
@@ -136,20 +136,20 @@ Feature: Anchor Extraction in the Index
 
 *Examples:* `` `[[container-spec-cli#Element Registry]]` `` records slug
 `container-spec-cli` and anchor `Element Registry` on one reference
-entry, at one span, not as two references (AC-SPECANCH-001.1).
+entry, at one span, not as two references (AC-SPECANCH-001-1).
 `#Element  Registry` keeps its double space because the index has to
-report the text a fix will edit (AC-SPECANCH-001.2).
+report the text a fix will edit (AC-SPECANCH-001-2).
 `` `[[container-spec-cli#Element Registry|the registry]]` `` records the
 anchor `Element Registry|the registry`, which is the identifier of no
-heading and reports (AC-SPECANCH-001.5). `sources: ["adr-012#Decision"]`
+heading and reports (AC-SPECANCH-001-5). `sources: ["adr-012#Decision"]`
 records an anchor exactly as a body citation of the same target does: a
-citation names a section wherever it's written (AC-SPECANCH-001.6).
+citation names a section wherever it's written (AC-SPECANCH-001-6).
 
-*Rationale:* AC-SPECANCH-001.2 keeps the index a record of what the
+*Rationale:* AC-SPECANCH-001-2 keeps the index a record of what the
 author wrote: the parent feature records a reference's text and span
-before anything resolves it (AC-SPECREF-001.1), and every question about
+before anything resolves it (AC-SPECREF-001-1), and every question about
 what an anchor matches is answered later, against corpus knowledge the
-index doesn't hold. AC-SPECANCH-001.5 covers the one half an alias can
+index doesn't hold. AC-SPECANCH-001-5 covers the one half an alias can
 reach. A vertical bar isn't a slug character, so `` `[[adr-012|label]]` ``
 names no document whatever this feature says. An anchor, though, is free
 text, and splitting one on a bar would quietly legalize a notation
@@ -175,7 +175,7 @@ Feature: Anchor Resolution Checks
   either reaches the section named or reaches nothing, and where the
   tool cannot yet see the headings it says so rather than guessing.
 
-  @AC-SPECANCH-002.1
+  @AC-SPECANCH-002-1
   Scenario: An anchor matching no heading is an error naming the document and the anchor
     Given a reference naming an anchor
     And the target document's slug resolves
@@ -184,11 +184,11 @@ Feature: Anchor Resolution Checks
     When the CLI checks the reference
     Then the CLI reports a finding of severity error naming the target document and the anchor
 
-  @AC-SPECANCH-002.2
+  @AC-SPECANCH-002-2
   Scenario: An anchor is matched on heading identifiers
     Then the CLI matches an anchor against a heading by deriving a heading identifier from each and comparing them
 
-  @AC-SPECANCH-002.4
+  @AC-SPECANCH-002-4
   Scenario: An anchor whose target headings are unavailable is unverified
     Given a reference naming an anchor
     And the target document's headings are not available
@@ -196,38 +196,38 @@ Feature: Anchor Resolution Checks
     Then the CLI reports that reference with severity unverified naming what is missing
     And the CLI does not report the anchor as resolved
 
-  @AC-SPECANCH-002.5
+  @AC-SPECANCH-002-5
   Scenario: An ambiguous anchor is an error naming every match
     Given an anchor whose identifier is the identifier of more than one heading in the target document
     When the CLI checks the reference
     Then the CLI reports a finding of severity error naming every matching heading with its span and the heading path that selects it alone
     And the CLI does not report the anchor as resolved
 
-  @AC-SPECANCH-002.6
+  @AC-SPECANCH-002-6
   Scenario: An anchor with no slug resolves against the containing document
     Given a reference naming an anchor and no slug
     When the CLI resolves it
     Then the CLI resolves it against the containing document
 
-  @AC-SPECANCH-002.7
+  @AC-SPECANCH-002-7
   Scenario: An embed is resolved and checked as the equivalent link
     Given an embed
     When the CLI checks it
     Then the CLI resolves and checks it exactly as it resolves and checks the equivalent link
 
-  @AC-SPECANCH-002.8 @negative
+  @AC-SPECANCH-002-8 @negative
   Scenario: One mistake produces one finding
     Given a reference whose slug resolves to no corpus member
     When the CLI checks it
     Then the CLI reports no anchor finding for it
 
-  @AC-SPECANCH-002.9
+  @AC-SPECANCH-002-9
   Scenario: Every anchored reference in the corpus is checked
     When the CLI checks the corpus
     Then the CLI checks the anchor of every reference carrying one
     And the CLI reports an anchor matching no heading and an ambiguous anchor under stable rule identifiers of their own
 
-  @AC-SPECANCH-002.10
+  @AC-SPECANCH-002-10
   Scenario: A nested anchor resolves through its enclosing headings
     Given a reference whose anchor holds more than one segment separated by "#"
     When the CLI checks the reference
@@ -238,51 +238,51 @@ Feature: Anchor Resolution Checks
 
 *Examples:* `reference/unresolved-anchor  error … "no heading named
 'Componets' in container-spec-cli"` states the fact and proposes no
-correction, per the parent feature's rule (AC-SPECANCH-002.1).
+correction, per the parent feature's rule (AC-SPECANCH-002-1).
 `#element registry` matches `### Element Registry` because both yield
 `element-registry`, which is also the fragment an exported copy targets
-(AC-SPECANCH-002.2). Headings are unavailable where the index carries no
+(AC-SPECANCH-002-2). Headings are unavailable where the index carries no
 entry for the target path at all. A standalone `.feature` source is the
 concrete case: its references are recorded against its own path, though
 the file isn't a corpus member. So a `` `[[#Heading]]` `` written there
-reports `unverified` per AC-SPEC-006.3 and AC-SPEC-006.4, not resolved or
+reports `unverified` per AC-SPEC-006-3 and AC-SPEC-006-4, not resolved or
 broken. The tool says it couldn't look, which isn't the same claim as
-looking and finding nothing (AC-SPECANCH-002.4). An entry that exists and
+looking and finding nothing (AC-SPECANCH-002-4). An entry that exists and
 records no matching heading isn't this case: the tool looked, so it
 reports an error. [[module-document-core]] declares two `References`
 headings, so `` `[[module-document-core#References]]` `` names two
 sections and resolves to neither. The author disambiguates by renaming
-one of them (AC-SPECANCH-002.5). `` `[[#Terminology]]` `` in this FRD
+one of them (AC-SPECANCH-002-5). `` `[[#Terminology]]` `` in this FRD
 resolves to this FRD's own Terminology heading. Read as a reference to a
 document whose slug is empty, it would report as broken every time
-(AC-SPECANCH-002.6). `` `![[container-spec-cli#Element Registry]]` ``
+(AC-SPECANCH-002-6). `` `![[container-spec-cli#Element Registry]]` ``
 produces the same finding as the same reference without the leading `!`
-(AC-SPECANCH-002.7). `` `[[adr-099#Decision]]` `` where no `adr-099`
+(AC-SPECANCH-002-7). `` `[[adr-099#Decision]]` `` where no `adr-099`
 exists produces one finding, the parent's unresolved-slug error, because
-two findings for one mistake train a reader to skim (AC-SPECANCH-002.8).
+two findings for one mistake train a reader to skim (AC-SPECANCH-002-8).
 `` `[[module-document-core#document-core#References]]` `` resolves to the
 top-level `References` alone. `document-core#components#references` also
 satisfies every segment, but a heading whose full heading path is the
-anchor's segments takes precedence (AC-SPECANCH-002.10). The precedence
+anchor's segments takes precedence (AC-SPECANCH-002-10). The precedence
 needs more than one segment: the one-segment
 `` `[[module-document-core#References]]` `` stays ambiguous, as
-AC-SPECANCH-002.5 states.
+AC-SPECANCH-002-5 states.
 
-*Rationale:* AC-SPECANCH-002.2 adopts a normalization that already
+*Rationale:* AC-SPECANCH-002-2 adopts a normalization that already
 exists instead of inventing one. A rendered copy uses a heading
 identifier as a fragment, so matching on it collapses two guarantees into
 one: an anchor this feature resolves is an anchor
 [[frd-spec-markdown-links]] can target. Case-insensitivity follows from
 the same rule.
 
-AC-SPECANCH-002.5 offers no notation for selecting one of several
+AC-SPECANCH-002-5 offers no notation for selecting one of several
 identical headings. A renderer disambiguates by position (the second
 `References` becomes `references-1`). A citation written that way says
 nothing about which section was meant, breaks when a heading is inserted
 above it, and makes the author count sections. Reporting the ambiguity
 puts the fix where it lasts: in the heading.
 
-AC-SPECANCH-002.9 makes the anchor rules part of an ordinary corpus
+AC-SPECANCH-002-9 makes the anchor rules part of an ordinary corpus
 check, not an option, and puts each under its own rule identifier so a
 caller can select it.
 
@@ -306,37 +306,37 @@ Feature: Anchor Impact Queries
   I want to ask what references point into a section before I rename or move it
   So that I learn the blast radius from the tool rather than from a reader who followed a broken link
 
-  @AC-SPECANCH-003.1
+  @AC-SPECANCH-003-1
   Scenario: A query qualified by an anchor lists every reference into that heading
     When the CLI is asked for the references to a document qualified by an anchor
     Then the CLI lists every reference whose anchor resolves to that heading, each with its referring document and span
 
-  @AC-SPECANCH-003.2 @negative
+  @AC-SPECANCH-003-2 @negative
   Scenario: A single-document check reports no anchor finding located in another document beyond those its change broke
     When the CLI checks a single document
-    Then the CLI reports no anchor finding located in a document other than the one named, except the unresolved-anchor findings AC-SPECREF-002.11 names
+    Then the CLI reports no anchor finding located in a document other than the one named, except the unresolved-anchor findings AC-SPECREF-002-11 names
     And that holds for an ambiguous anchor held by another document, and for any anchor held by another document into a different document
 
-  @AC-SPECANCH-003.3
+  @AC-SPECANCH-003-3
   Scenario: An anchor nothing references is an answer rather than a failure
     Given no reference names the given anchor
     When the query runs
     Then the CLI reports that
     And the CLI exits zero
 
-  @AC-SPECANCH-003.4
+  @AC-SPECANCH-003-4
   Scenario: An ambiguous reference is listed for every heading it matches
     Given a reference whose anchor matches more than one heading in the target document
     When the CLI is asked for the references to that document qualified by one of those headings
     Then the CLI lists that reference, marked as matching more than one heading
 
-  @AC-SPECANCH-003.5 @negative
+  @AC-SPECANCH-003-5 @negative
   Scenario: An outbound query takes no anchor
     Given a query for the references out of a document
     When the argument is qualified by an anchor
     Then the CLI refuses the combination and exits with the invocation-error status
 
-  @AC-SPECANCH-003.6
+  @AC-SPECANCH-003-6
   Scenario: An anchor naming no heading is distinguishable from a heading nobody cites
     When the CLI is asked for the references to a document qualified by an anchor
     Then the CLI states in the answer whether the anchor names a heading of that document
@@ -346,38 +346,38 @@ Feature: Anchor Impact Queries
 *Examples:* `specs refs 'container-spec-cli#Element Registry'` lists the
 documents that would break if that heading were renamed. That's the
 question [[adr-012]] raises by making anchors the address of every
-un-promoted component (AC-SPECANCH-003.1). An agent renames a
+un-promoted component (AC-SPECANCH-003-1). An agent renames a
 `### Element Registry` heading to `### Registry`. The query asked before
 the rename names the four documents whose anchors would point at nothing
-(AC-SPECANCH-003.2). After the rename, the write-time check on that one
+(AC-SPECANCH-003-2). After the rename, the write-time check on that one
 file reports them, located in the documents holding them
-(AC-SPECREF-002.11). An empty answer is an answer, not a failure,
-consistent with AC-SPECREF-003.5 and AC-SPEC-007.2 (AC-SPECANCH-003.3).
+(AC-SPECREF-002-11). An empty answer is an answer, not a failure,
+consistent with AC-SPECREF-003-5 and AC-SPEC-007-2 (AC-SPECANCH-003-3).
 An ambiguous reference resolves to no heading, and the author renaming
 one of the headings it matches is exactly the reader who has to see it.
 So the query lists it instead of hiding it behind its own error
-(AC-SPECANCH-003.4). An anchor names a heading of the cited document, and
+(AC-SPECANCH-003-4). An anchor names a heading of the cited document, and
 the outbound direction asks what the given document cites. That's why
 `specs refs 'adr-012#Decision' --outbound` names no set and is refused
 with status `2`, the invocation error of [[cli-exit-status-standards]]
-(AC-SPECANCH-003.5). `specs refs 'adr-012#Decison'` answers with no
+(AC-SPECANCH-003-5). `specs refs 'adr-012#Decison'` answers with no
 references and states that the anchor isn't declared (as
 `anchor_declared: false`, for instance). An uncited heading of `adr-012`
 answers with no references and states that it is declared. Both exit
 `0`, because a subject the corpus doesn't hold is an answer
-(AC-SPECANCH-003.6).
+(AC-SPECANCH-003-6).
 
-*Rationale:* AC-SPECANCH-003.1 is what makes anchors safe to adopt at
+*Rationale:* AC-SPECANCH-003-1 is what makes anchors safe to adopt at
 all. A heading rename is the edit a single-document check can't see: the
 breakage lives entirely in files the author didn't touch. The write-time
 check on the renamed document reports exactly that breakage (references
-into it that no longer resolve). AC-SPECANCH-003.2 keeps every other
+into it that no longer resolve). AC-SPECANCH-003-2 keeps every other
 anchor finding elsewhere out of that check, as the parent feature does
 for slugs, so a write-time hook never fails on breakage the author didn't
 cause. The query asked before the rename surfaces the blast radius in
 advance.
 
-AC-SPECANCH-003.6 exists because, without it, a misspelled anchor and an
+AC-SPECANCH-003-6 exists because, without it, a misspelled anchor and an
 uncited heading return the same empty answer, and an agent checking the
 blast radius of a rename reads a typo as "safe to rename."
 

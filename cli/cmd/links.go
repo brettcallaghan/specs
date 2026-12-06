@@ -20,7 +20,7 @@ import (
 // newLinksCmd builds the `links` subcommand: rewrite one document's
 // `[[slug]]` wikilinks into markdown links, per
 // spec-cli-container.md's Command Surface (modified — links) delta
-// (AC-SPECMD-005.1 through AC-SPECMD-005.10).
+// (AC-SPECMD-005-1 through AC-SPECMD-005-10).
 //
 // This is the sixth subcommand FEAT-SPEC-011 anticipated growing into; it
 // neither renames nor repurposes the five established here. Unlike refs,
@@ -92,7 +92,7 @@ func runLinks(streams *ioStreams, configPath, operand, mapPath string) error {
 		return refusedOperand(documentUnreadable(reported, readErr))
 	}
 	// Normalized the same way corpus.Build's own walk normalizes every
-	// candidate file it reads (AC-SPEC-009.7): the operand is read
+	// candidate file it reads (AC-SPEC-009-7): the operand is read
 	// through a second, independent path from that walk — it need not be
 	// a corpus member at all — and a CRLF checkout left unnormalized here
 	// would move every reference's byte offset against the corpus's own
@@ -123,7 +123,7 @@ func runLinks(streams *ioStreams, configPath, operand, mapPath string) error {
 	// A wikilink inside a gherkin fence is a reference the index keeps,
 	// but a renderer shows the fence literally, so for the rewritten copy
 	// it is code: not rewritten, not counted, and raising no links/*
-	// finding (AC-SPECMD-001.4).
+	// finding (AC-SPECMD-001-4).
 	refs := references.OutsideGherkinFences(extraction, references.Extract(extraction))
 	references.Resolve(refs, c.Index())
 
@@ -148,7 +148,7 @@ func runLinks(streams *ioStreams, configPath, operand, mapPath string) error {
 		// unchanged: mdlinks.Options.Map's nil-vs-empty distinction is
 		// what lets links/unmapped fire for a supplied map that simply
 		// omits a slug, rather than being read as "no map was given"
-		// (AC-SPECMD-006.3).
+		// (AC-SPECMD-006-3).
 		linkMap = mdlinks.LinkMap(loaded)
 	}
 
@@ -164,7 +164,7 @@ func runLinks(streams *ioStreams, configPath, operand, mapPath string) error {
 // is current, built by walking the corpus otherwise — but never writes
 // the index back when it had to build one.
 //
-// links is the one subcommand AC-SPECMD-005.3 binds ("creates, modifies
+// links is the one subcommand AC-SPECMD-005-3 binds ("creates, modifies
 // and deletes no file"); openCorpus's best-effort persist of a freshly
 // built index would violate that on a cold cache, so links opens through
 // this narrower helper instead. Every other subcommand carries no such
@@ -229,11 +229,11 @@ func normalizeOperand(p string) string {
 }
 
 // finishLinks renders report's findings and, when the rewrite completed,
-// the replacement count, to streams.err (AC-SPECMD-003.2) — never to the
+// the replacement count, to streams.err (AC-SPECMD-003-2) — never to the
 // stream the rewritten document itself is written to. The document is
 // written to streams.out only when the run raised no error finding
-// (AC-SPECMD-002.2, AC-SPECMD-005.9); a run whose only findings are
-// warnings still emits it (AC-SPECMD-002.6) and exits 0 (AC-SPECMD-002.8).
+// (AC-SPECMD-002-2, AC-SPECMD-005-9); a run whose only findings are
+// warnings still emits it (AC-SPECMD-002-6) and exits 0 (AC-SPECMD-002-8).
 func finishLinks(streams *ioStreams, report *finding.Report, out []byte, count int) error {
 	fmt.Fprint(streams.err, report.Text())
 

@@ -48,7 +48,7 @@ func slugs(found []specmodel.Reference) []string {
 	return out
 }
 
-// AC: AC-SPECREF-001.1
+// AC: AC-SPECREF-001-1
 func TestEveryBodyReferenceIsRecordedWithItsSpan(t *testing.T) {
 	found, source := extract(t, `---
 title: A document
@@ -85,7 +85,7 @@ See also [[module-document-core#Components]].
 	}
 }
 
-// AC: AC-SPECREF-001.2
+// AC: AC-SPECREF-001-2
 func TestAReferenceInsideCodeIsNotRecorded(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"Write `[[security-standards]]` to cite a standard.\n\n"+
@@ -116,7 +116,7 @@ func TestAReferenceInAFenceInfoStringIsNotRecorded(t *testing.T) {
 // rule name, a scenario name, a step or an examples cell is extracted
 // like any other body reference.
 //
-// AC: AC-GHK-004.1
+// AC: AC-GHK-004-1
 func TestAWikilinkInsideAGherkinFenceIsExtracted(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"```gherkin\n"+
@@ -152,7 +152,7 @@ func TestAWikilinkInsideAGherkinFenceIsExtracted(t *testing.T) {
 // slug written in prose, plus every frontmatter reference, in order —
 // while Extract itself still returns all of them for the index.
 //
-// AC: AC-SPECMD-001.4, AC-GHK-004.1
+// AC: AC-SPECMD-001-4, AC-GHK-004-1
 func TestOutsideGherkinFencesDropsOnlyFencedBodyReferences(t *testing.T) {
 	src := "---\ntitle: A document\nsupersedes: front-ref\n---\n\n" +
 		"Prose cites [[shared]] first.\n\n" +
@@ -188,7 +188,7 @@ func TestOutsideGherkinFencesDropsOnlyFencedBodyReferences(t *testing.T) {
 
 // A document with no gherkin fence comes back unchanged.
 //
-// AC: AC-SPECMD-001.4
+// AC: AC-SPECMD-001-4
 func TestOutsideGherkinFencesKeepsADocumentWithoutAFence(t *testing.T) {
 	src := "---\ntitle: A document\n---\n\nProse cites [[one]] and [[two]].\n"
 	source := []byte(src)
@@ -208,7 +208,7 @@ func TestOutsideGherkinFencesKeepsADocumentWithoutAFence(t *testing.T) {
 // in prose does — the fence changes what is masked, not how a position
 // is computed.
 //
-// AC: AC-GHK-004.2
+// AC: AC-GHK-004-2
 func TestAGherkinFenceReferenceIsPositionedInTheContainingDocument(t *testing.T) {
 	found, source := extract(t, "---\ntitle: A document\n---\n\n"+
 		"Prose before the block.\n\n"+
@@ -237,7 +237,7 @@ func TestAGherkinFenceReferenceIsPositionedInTheContainingDocument(t *testing.T)
 // prose reference does: this package extracts it the same way, and
 // [references.Resolve] never asks where a reference was written.
 //
-// AC: AC-GHK-004.3
+// AC: AC-GHK-004-3
 func TestAReferenceInsideGherkinResolvesLikeAProseReference(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"```gherkin\n"+
@@ -271,7 +271,7 @@ func TestAReferenceInsideGherkinResolvesLikeAProseReference(t *testing.T) {
 // name it happens to read like, because a scenario name is not a
 // heading.
 //
-// AC: AC-GHK-004.4
+// AC: AC-GHK-004-4
 func TestAGherkinReferenceAnchorIsSplitButNotResolvedAgainstGherkinStructure(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"```gherkin\n"+
@@ -306,7 +306,7 @@ func TestAGherkinReferenceAnchorIsSplitButNotResolvedAgainstGherkinStructure(t *
 	}
 }
 
-// AC: AC-SPECREF-001.4
+// AC: AC-SPECREF-001-4
 func TestAReferenceInAFrontmatterValueIsNotRecorded(t *testing.T) {
 	// The description names the notation rather than a document. It is
 	// the only unresolved reference a scan of this repository's corpus
@@ -325,7 +325,7 @@ The body cites [[adr-012]].
 	}
 }
 
-// AC: AC-SPECREF-001.5
+// AC: AC-SPECREF-001-5
 func TestRepeatedReferencesAreSeparateOccurrencesInSourceOrder(t *testing.T) {
 	found, source := extract(t, `---
 title: A document
@@ -353,7 +353,7 @@ And again in its References: [[adr-002]].
 	}
 }
 
-// AC: AC-SPECREF-001.7
+// AC: AC-SPECREF-001-7
 func TestRegisteredFrontmatterPropertiesContributeReferences(t *testing.T) {
 	found, source := extract(t, `---
 title: A module
@@ -427,7 +427,7 @@ Body.
 	}
 }
 
-// AC: AC-SPECANCH-001.1
+// AC: AC-SPECANCH-001-1
 func TestAnAnchorIsSplitOnTheFirstHashAndNotInterpreted(t *testing.T) {
 	found, source := extract(t, `---
 title: A document
@@ -475,7 +475,7 @@ and [[adr-009]] and [[slug|text]].
 // anchor resolution answers later, against corpus knowledge extraction
 // does not have.
 //
-// AC: AC-SPECANCH-001.2
+// AC: AC-SPECANCH-001-2
 func TestAnAnchorIsRecordedWithNoNormalization(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"[[container-spec-cli#Element  Registry]] and [[adr-012#miXedCase]].\n")
@@ -498,7 +498,7 @@ func TestAnAnchorIsRecordedWithNoNormalization(t *testing.T) {
 // [[cross-document-references]] prohibits reaches only the slug half —
 // so the bar is ordinary text of the anchor, recorded whole.
 //
-// AC: AC-SPECANCH-001.5
+// AC: AC-SPECANCH-001-5
 func TestAVerticalBarInsideAnAnchorIsOrdinaryText(t *testing.T) {
 	found, _ := extract(t, "---\ntitle: A document\n---\n\n"+
 		"[[container-spec-cli#Element Registry|the registry]]\n")
@@ -520,7 +520,7 @@ func TestAVerticalBarInsideAnAnchorIsOrdinaryText(t *testing.T) {
 // `#`, same lack of normalization, same span covering the value as
 // written.
 //
-// This item participates in AC-SPECANCH-001.6; the SREF delta that lets
+// This item participates in AC-SPECANCH-001-6; the SREF delta that lets
 // a frontmatter citation carry an anchor owns the citation for it.
 func TestAnAnchorInAFrontmatterPropertyIsRecordedLikeABodyAnchor(t *testing.T) {
 	found, source := extract(t, `---
@@ -555,7 +555,7 @@ Body.
 // so an embed is recorded exactly as the equivalent link is — same
 // slug, same anchor, same text, same body origin.
 //
-// This item participates in AC-SPECANCH-002.7; the ARES delta that
+// This item participates in AC-SPECANCH-002-7; the ARES delta that
 // resolves and checks an embed owns the citation for it.
 func TestAnEmbedIsRecordedAsTheEquivalentLink(t *testing.T) {
 	embed, _ := extract(t, "---\ntitle: A document\n---\n\n"+

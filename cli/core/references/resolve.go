@@ -53,7 +53,7 @@ func Resolve(refs []specmodel.Reference, index specmodel.SpecIndex) {
 // The two are held apart because they answer differently. A slug that
 // matches a member resolves; a slug that matches a non-member reaches a
 // document that is right there and whose frontmatter is what is wrong,
-// which is a different next step for the reader (AC-SPECREF-002.7).
+// which is a different next step for the reader (AC-SPECREF-002-7).
 type targets struct {
 	// members maps a lowercased slug to the path of the member declaring
 	// it, and nonMembers a lowercased file stem to what the index recorded
@@ -62,7 +62,7 @@ type targets struct {
 	nonMembers map[string]specmodel.ReferenceNonMember
 	// unreadable holds, in path order, the parse failures from which no
 	// slug could be recovered: the only non-members a numbered slug also
-	// matches as a prefix of their stem (AC-SPEC-003.8).
+	// matches as a prefix of their stem (AC-SPEC-003-8).
 	unreadable []specmodel.ReferenceNonMember
 }
 
@@ -86,7 +86,7 @@ func newTargets(index specmodel.SpecIndex) targets {
 	for i, entry := range index.Entries {
 		// A member whose frontmatter failed to parse but whose slug is
 		// still legible declares that slug, and a reference to it resolves
-		// as it would to a member that parsed (AC-SPEC-003.7) — unless a
+		// as it would to a member that parsed (AC-SPEC-003-7) — unless a
 		// member that parsed declares it too; see [envelope.HoldsSlugOver].
 		if key := lookupKey(envelope.DeclaredSlug(entry)); key != "" {
 			if held, seen := holders[key]; !seen || envelope.HoldsSlugOver(entry, index.Entries[held]) {
@@ -176,10 +176,10 @@ var numberedSlug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*-[0-9]+$`)
 // space and lowercased.
 //
 // Case is folded because slug uniqueness is itself case-insensitive
-// (AC-SPEC-003.4), and the two rules have to agree — a corpus that
+// (AC-SPEC-003-4), and the two rules have to agree — a corpus that
 // refused to hold `adr-012` and `ADR-012` as distinct documents but
 // resolved a reference to only one of them would be answering two
-// questions about one identifier two ways (AC-SPECREF-002.8).
+// questions about one identifier two ways (AC-SPECREF-002-8).
 func lookupKey(slug string) string {
 	return strings.ToLower(strings.TrimSpace(slug))
 }
@@ -199,7 +199,7 @@ func lookupKey(slug string) string {
 // numbered slug — one ending in a `-` and a number — its stem begins
 // with, followed by `-`: `[[adr-012]]` reaches
 // `adr-012-reference-conventions.md`, the `<slug>-<title>` naming of
-// numbered types (AC-SPEC-003.8), while `[[adr]]` and
+// numbered types (AC-SPEC-003-8), while `[[adr]]` and
 // `[[adr-012-reference]]` reach nothing. An exclusion is matched on its
 // exact stem only.
 //

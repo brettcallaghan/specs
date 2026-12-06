@@ -21,7 +21,7 @@ import (
 // fails here instead of passing unnoticed.
 const schemaPath = "../schema/spec-model.schema.json"
 
-// AC: AC-SPEC-002.2
+// AC: AC-SPEC-002-2
 func TestNewDeclaresTheSchemaVersion(t *testing.T) {
 	index := specindex.New("agent-plugins")
 
@@ -36,7 +36,7 @@ func TestNewDeclaresTheSchemaVersion(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-002.2
+// AC: AC-SPEC-002-2
 func TestEmittedIndexCarriesTheSchemaVersion(t *testing.T) {
 	encoded, err := json.Marshal(specindex.New("agent-plugins"))
 	if err != nil {
@@ -75,7 +75,7 @@ func TestNewEmitsEmptyCollectionsRatherThanNull(t *testing.T) {
 // The schema version is required and pinned, so an index that omits it
 // or declares a different value is not a valid index at all.
 //
-// AC: AC-SPEC-002.2
+// AC: AC-SPEC-002-2
 func TestSchemaRequiresAndPinsTheSchemaVersion(t *testing.T) {
 	definition := loadDefinition(t, "SpecIndex")
 
@@ -109,7 +109,7 @@ func TestSchemaRequiresAndPinsTheSchemaVersion(t *testing.T) {
 // records no hash was not built by walking a corpus, and is never served
 // warm.
 //
-// AC: AC-SPEC-002.3
+// AC: AC-SPEC-002-3
 func TestSchemaDeclaresTheIndexRootShape(t *testing.T) {
 	definition := loadDefinition(t, "SpecIndex")
 
@@ -134,7 +134,7 @@ func TestSchemaDeclaresTheIndexRootShape(t *testing.T) {
 // A member carries its repository-relative path and its parsed
 // frontmatter, and the whole index round-trips through JSON unchanged.
 //
-// AC: AC-SPEC-002.1, AC-SPEC-002.3
+// AC: AC-SPEC-002-1, AC-SPEC-002-3
 func TestIndexCarriesEachMembersPathAndFrontmatter(t *testing.T) {
 	index := specindex.New("agent-plugins")
 	index.Entries = append(index.Entries, specmodel.IndexEntry{
@@ -173,7 +173,7 @@ func TestIndexCarriesEachMembersPathAndFrontmatter(t *testing.T) {
 // carries a located parse error in place of an envelope, and every other
 // member is unaffected.
 //
-// AC: AC-SPEC-002.4
+// AC: AC-SPEC-002-4
 func TestIndexRecordsALocatedParseFailureAgainstAMember(t *testing.T) {
 	index := specindex.New("agent-plugins")
 	index.Entries = append(index.Entries, specmodel.IndexEntry{
@@ -212,7 +212,7 @@ func TestIndexRecordsALocatedParseFailureAgainstAMember(t *testing.T) {
 // type is reported verbatim so a reviewing agent can judge whether the
 // profile or the document is wrong.
 //
-// AC: AC-SPEC-001.3, AC-SPEC-001.4
+// AC: AC-SPEC-001-3, AC-SPEC-001-4
 func TestIndexRecordsExclusionsWithTheirReason(t *testing.T) {
 	declared := "work-order"
 	index := specindex.New("agent-plugins")
@@ -241,7 +241,7 @@ func TestIndexRecordsExclusionsWithTheirReason(t *testing.T) {
 // The two reason values are exactly the vocabulary FEAT-SPEC-001 names,
 // and nothing else decodes.
 //
-// AC: AC-SPEC-001.3, AC-SPEC-001.4
+// AC: AC-SPEC-001-3, AC-SPEC-001-4
 func TestExclusionReasonVocabularyIsClosed(t *testing.T) {
 	for _, accepted := range []string{"no-frontmatter", "unknown-type"} {
 		var reason specmodel.ExclusionReason
@@ -265,7 +265,7 @@ func TestExclusionReasonVocabularyIsClosed(t *testing.T) {
 // boundary a consumer reads and it is what a later loosening of the model
 // would show up in first.
 //
-// AC: AC-GHK-005.3
+// AC: AC-GHK-005-3
 func TestACriterionsBodyIsCarriedAsTextRatherThanDecomposed(t *testing.T) {
 	definition := loadDefinition(t, "Criterion")
 
@@ -291,7 +291,7 @@ func TestACriterionsBodyIsCarriedAsTextRatherThanDecomposed(t *testing.T) {
 		"    Examples:\n" +
 		"      | defect                | severity |\n" +
 		"      | an untagged criterion | error    |\n"
-	criterion := gherkinCriterion("AC-GHK-005.3", "A criterion's body is recorded as text")
+	criterion := gherkinCriterion("AC-GHK-005-3", "A criterion's body is recorded as text")
 	criterion.Text = body
 
 	index := specindex.New("agent-plugins")
@@ -308,9 +308,9 @@ func TestACriterionsBodyIsCarriedAsTextRatherThanDecomposed(t *testing.T) {
 // were written, and the order survives a round trip through the emitted
 // JSON.
 //
-// AC: AC-GHK-005.4
+// AC: AC-GHK-005-4
 func TestCriteriaAreNestedWithinTheirFeatureInWrittenOrder(t *testing.T) {
-	written := []specmodel.CriterionId{"AC-GHK-005.1", "AC-GHK-005.2", "AC-GHK-005.3"}
+	written := []specmodel.CriterionId{"AC-GHK-005-1", "AC-GHK-005-2", "AC-GHK-005-3"}
 
 	feature := featureWith("FEAT-GHK-005")
 	for _, id := range written {

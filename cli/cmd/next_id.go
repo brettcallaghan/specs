@@ -14,8 +14,8 @@ import (
 )
 
 // newNextIDCmd builds the `next-id` subcommand: derive the next
-// identifier for a numbered document type, per AC-SPEC-007.1
-// (AC-SPEC-011.4).
+// identifier for a numbered document type, per AC-SPEC-007-1
+// (AC-SPEC-011-4).
 func newNextIDCmd(streams *ioStreams, configPath *string) *cobra.Command {
 	var jsonOut bool
 	cmd := &cobra.Command{
@@ -38,7 +38,7 @@ func newNextIDCmd(streams *ioStreams, configPath *string) *cobra.Command {
 }
 
 // nextIDResult is next-id's answer: the next number and the slug it forms
-// (AC-SPEC-007.1).
+// (AC-SPEC-007-1).
 type nextIDResult struct {
 	Number int    `json:"number"`
 	Slug   string `json:"slug"`

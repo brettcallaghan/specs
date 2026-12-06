@@ -92,7 +92,7 @@ func documentTypeVocabulary() []string {
 // A document authored to a type this framework does not define is
 // excluded as unknown-type rather than checked against the wrong rules
 // — but only if every defined type actually has an entry. This is the
-// AC-SPEC-003.5 and AC-SPEC-007.1 participation: the table this test
+// AC-SPEC-003-5 and AC-SPEC-007-1 participation: the table this test
 // walks is what those two checks consume.
 func TestDocumentTypesCoversEveryVocabularyValue(t *testing.T) {
 	vocabulary := documentTypeVocabulary()
@@ -159,7 +159,7 @@ var realSlugs = []struct {
 	{"guide", "work-order-field-guide", "specs/guides/work-order-field-guide.md"},
 }
 
-// AC: AC-SPEC-003.5
+// AC: AC-SPEC-003-5
 func TestSlugPatternsAcceptRealSlugs(t *testing.T) {
 	types := profile.New().DocumentTypes()
 
@@ -199,7 +199,7 @@ func TestSlugPatternsRejectNonKebabCase(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.2
+// AC: AC-SPEC-008-2
 func TestConventionsSuppliesTheLineWidthDefault(t *testing.T) {
 	conventions := profile.New().Conventions()
 
@@ -215,7 +215,7 @@ func TestConventionsSuppliesTheLineWidthDefault(t *testing.T) {
 // pattern accepts, from the first number to one wider than the width, so
 // the width and the pattern cannot drift apart.
 //
-// AC: AC-SPEC-007.1
+// AC: AC-SPEC-007-1
 func TestEveryNumberedTypeFormatsASlugItsPatternAccepts(t *testing.T) {
 	types := profile.New().DocumentTypes()
 	numbered := 0

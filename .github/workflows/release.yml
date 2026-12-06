@@ -13,10 +13,10 @@ name: release
 #
 #  1. `go install github.com/brettcallaghan/specs/cli/specs@<tag>`
 #     — the Go module proxy is a package registry that supports on-premises
-#     mirroring (AC-SPEC-009.6). It needs nothing from here beyond the tag.
+#     mirroring (AC-SPEC-009-6). It needs nothing from here beyond the tag.
 #  2. The archives built below, for a machine with no Go toolchain.
 #     Downloading one retrieves an already-built artifact and runs no
-#     install-time code (AC-SPEC-009.5).
+#     install-time code (AC-SPEC-009-5).
 #
 # The plugin is distributed separately, by the brettcallaghan marketplace
 # (brettcallaghan/agent-plugins), which serves `release/vMAJOR`; the last

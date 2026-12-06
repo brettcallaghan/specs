@@ -2,9 +2,9 @@
 //
 // No test here carries an `AC:` citation, and that is deliberate rather
 // than an omission. This component proves no acceptance criterion on its
-// own: it participates in AC-SPEC-003.2, which the Schema Registry proves
+// own: it participates in AC-SPEC-003-2, which the Schema Registry proves
 // by checking a raw value against a format constraint, and in
-// AC-SPEC-002.4, which Corpus proves by indexing the rest of a corpus
+// AC-SPEC-002-4, which Corpus proves by indexing the rest of a corpus
 // around a document that would not parse. Both cite it from their own
 // tests once they land. What is verified here is the behavior those two
 // depend on: that the region comes from the shared scanner, that the raw
@@ -558,7 +558,7 @@ func TestParseAndLocateAgreeOnTheRegion(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-003.7
+// AC: AC-SPEC-003-7
 func TestTopLevelScalarReadsALegibleValueFromABlockThatDoesNotParse(t *testing.T) {
 	const broken = "title: [unclosed\n"
 	cases := []struct {
@@ -599,7 +599,7 @@ func TestTopLevelScalarReadsALegibleValueFromABlockThatDoesNotParse(t *testing.T
 // TopLevelScalarAt places a value where Parse places the same property's
 // value in a block that parses, and still places it in one that does not.
 //
-// AC: AC-SPEC-003.3, AC-SPEC-003.7
+// AC: AC-SPEC-003-3, AC-SPEC-003-7
 func TestTopLevelScalarAtLocatesTheValueAsParseWould(t *testing.T) {
 	for name, line := range map[string]string{
 		"plain":         "slug: adr-012",
@@ -648,7 +648,7 @@ func TestTopLevelScalarAtLocatesTheValueAsParseWould(t *testing.T) {
 // whose value is a block on the lines below, after a flow collection or
 // after a quoted scalar cuts nothing short and is not reported either.
 //
-// AC: AC-SPEC-003.9, AC-SPEC-003.10
+// AC: AC-SPEC-003-9, AC-SPEC-003-10
 func TestInlineCommentsAreTheCommentsTrailingAValue(t *testing.T) {
 	src := "---\n" +
 		"# a full-line comment\n" +
@@ -705,7 +705,7 @@ func TestInlineCommentsAreTheCommentsTrailingAValue(t *testing.T) {
 // the key and the value — is located at its "#", not at a tab or at the
 // value.
 //
-// AC: AC-SPEC-003.9
+// AC: AC-SPEC-003-9
 func TestAnInlineCommentAfterTabsIsLocatedAtItsHash(t *testing.T) {
 	for _, tc := range []struct {
 		line   string
@@ -738,7 +738,7 @@ func TestAnInlineCommentAfterTabsIsLocatedAtItsHash(t *testing.T) {
 // a string but is not a value. A comment after an anchored plain scalar
 // still does.
 //
-// AC: AC-SPEC-003.9, AC-SPEC-003.10
+// AC: AC-SPEC-003-9, AC-SPEC-003-10
 func TestACommentAfterAnAnchoredCollectionIsNotInline(t *testing.T) {
 	for _, tc := range []struct {
 		yaml string
@@ -764,7 +764,7 @@ func TestACommentAfterAnAnchoredCollectionIsNotInline(t *testing.T) {
 // comment, whichever of the four block indicators introduces it, and nor
 // is a comment on the indicator's own line.
 //
-// AC: AC-SPEC-003.10
+// AC: AC-SPEC-003-10
 func TestAFullLineCommentAfterABlockScalarIsNotInline(t *testing.T) {
 	for _, indicator := range []string{"|", "|-", ">", ">-"} {
 		for _, src := range []string{

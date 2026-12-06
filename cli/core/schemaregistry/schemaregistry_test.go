@@ -35,7 +35,7 @@ import (
 //
 //   - Widget requires "name" and "released_at". "name" is pattern
 //     constrained; "released_at" carries a format constraint, which is
-//     what makes it the fixture for AC-SPEC-003.2.
+//     what makes it the fixture for AC-SPEC-003-2.
 //   - Gadget requires only "id", and exists to prove that one compiled
 //     Registry dispatches correctly between more than one branch.
 //   - BigWidget requires nothing and exists only to prove the
@@ -91,7 +91,7 @@ func mustParse(t *testing.T, src string) *frontmatter.Document {
 // Registry serves more than one document type: the "one schema" a
 // profile hands over is a union, not a registry keyed by type.
 //
-// AC: AC-SPEC-003.1
+// AC: AC-SPEC-003-1
 func TestValidateReportsNoFindingsForAConformingDocument(t *testing.T) {
 	registry := mustRegistry(t)
 
@@ -121,7 +121,7 @@ func TestValidateReportsNoFindingsForAConformingDocument(t *testing.T) {
 // the JSON Pointer at which it occurred, rather than the check stopping
 // at the first.
 //
-// AC: AC-SPEC-003.1
+// AC: AC-SPEC-003-1
 func TestValidateReportsEveryViolationWithItsPointer(t *testing.T) {
 	registry := mustRegistry(t)
 
@@ -181,9 +181,9 @@ func TestValidateReportsEveryViolationWithItsPointer(t *testing.T) {
 // error; without this per-property fan-out, two different undeclared
 // properties in the same document would be indistinguishable — both
 // reported at the whole frontmatter block with no value at all — which
-// fails the self-contained bar AC-SPEC-006.1 sets for every finding.
+// fails the self-contained bar AC-SPEC-006-1 sets for every finding.
 //
-// AC: AC-SPEC-003.1
+// AC: AC-SPEC-003-1
 func TestValidateReportsOneFindingPerUndeclaredProperty(t *testing.T) {
 	registry := mustRegistry(t)
 
@@ -243,7 +243,7 @@ func TestValidateReportsOneFindingPerUndeclaredProperty(t *testing.T) {
 // the value, not the format violation naming what the author actually
 // typed.
 //
-// AC: AC-SPEC-003.2
+// AC: AC-SPEC-003-2
 func TestValidateChecksRawTextAgainstAFormatConstraint(t *testing.T) {
 	registry := mustRegistry(t)
 
@@ -318,7 +318,7 @@ func TestValidateReturnsAnErrorForAnUndefinedBranch(t *testing.T) {
 // CheckSlugPattern reports a mismatch naming both the actual slug and
 // the expected pattern, and reports nothing when the slug matches.
 //
-// AC: AC-SPEC-003.5
+// AC: AC-SPEC-003-5
 func TestCheckSlugPatternReportsBothSlugAndPattern(t *testing.T) {
 	pattern := `^widget-[0-9]{3}$`
 	at := specmodel.Span{Offset: 4, Length: 6, StartLine: 2, StartColumn: 7, EndLine: 2, EndColumn: 13}
@@ -475,7 +475,7 @@ const refSchema = `{
 // violated — the pattern, or every allowed value — rather than by the
 // $ref keyword that led to it, and names the offending value.
 //
-// AC: AC-SPEC-003.1, AC-SPEC-006.1
+// AC: AC-SPEC-003-1, AC-SPEC-006-1
 func TestAViolationReachedThroughARefNamesItsLeafConstraint(t *testing.T) {
 	registry, err := schemaregistry.New([]byte(refSchema))
 	if err != nil {
@@ -524,7 +524,7 @@ func TestAViolationReachedThroughARefNamesItsLeafConstraint(t *testing.T) {
 // $ref, and reports a property that is not an enum, or not declared, as
 // having none.
 //
-// AC: AC-SPEC-006.1
+// AC: AC-SPEC-006-1
 func TestEnumResolvesAPropertysAllowedValuesThroughARef(t *testing.T) {
 	registry, err := schemaregistry.New([]byte(refSchema))
 	if err != nil {

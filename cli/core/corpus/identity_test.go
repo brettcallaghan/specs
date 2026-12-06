@@ -5,7 +5,7 @@
 // These reuse features_test.go's fixture vocabulary (featureTags,
 // featureProfile) rather than inventing a second one: FeaturePattern
 // `^FEAT-(?P<code>...)-(?P<number>...)$` and CriterionPattern
-// `^AC-(?P<code>...)-(?P<number>...)\.[0-9]+$` both carry a literal
+// `^AC-(?P<code>...)-(?P<number>...)-[0-9]+$` both carry a literal
 // prefix before their first capture ("FEAT-", "AC-"), which is what lets
 // gherkin/identifier-malformed be exercised for both a feature and a
 // criterion identifier here — the shipped profile's own FeaturePattern
@@ -66,7 +66,7 @@ func buildAndCheck(t *testing.T, repo string) []specmodel.Finding {
 	return findings
 }
 
-// AC: AC-GHK-002.2
+// AC: AC-GHK-002-2
 func TestReportsAFeatureCarryingNoIdentifierTag(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -90,7 +90,7 @@ func TestReportsAFeatureCarryingNoIdentifierTag(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.2, AC-GHK-006.2
+// AC: AC-GHK-002-2, AC-GHK-006-2
 func TestReportsACriterionCarryingNoIdentifierTag(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -105,7 +105,7 @@ func TestReportsACriterionCarryingNoIdentifierTag(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.3, AC-GHK-006.5
+// AC: AC-GHK-002-3, AC-GHK-006-5
 func TestReportsAMalformedFeatureIdentifier(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -137,12 +137,12 @@ func TestReportsAMalformedFeatureIdentifier(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.3, AC-GHK-006.5
+// AC: AC-GHK-002-3, AC-GHK-006-5
 func TestReportsAMalformedCriterionIdentifier(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-3.1\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-3-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -154,8 +154,34 @@ func TestReportsAMalformedCriterionIdentifier(t *testing.T) {
 	if !ok {
 		t.Fatalf("detail = %T, want FindingIdentifierPattern", got[0].Detail.Value)
 	}
-	if detail.Identifier == nil || *detail.Identifier != "AC-CHK-3.1" {
-		t.Errorf("Identifier = %v, want %q", detail.Identifier, "AC-CHK-3.1")
+	if detail.Identifier == nil || *detail.Identifier != "AC-CHK-3-1" {
+		t.Errorf("Identifier = %v, want %q", detail.Identifier, "AC-CHK-3-1")
+	}
+}
+
+// A criterion identifier whose sequence number follows a dot rather than
+// a hyphen is not the identifier form, so it is malformed rather than
+// accepted as an alternative spelling.
+//
+// AC: AC-GHK-002-3
+func TestReportsADotSeparatedCriterionIdentifierAsMalformed(t *testing.T) {
+	repo := t.TempDir()
+	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
+	write(t, repo, "specs/features/checkout.feature",
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+
+	findings := buildAndCheck(t, repo)
+
+	got := findingsWithRule(findings, finding.RuleIdentifierMalformed, "specs/features/checkout.feature")
+	if len(got) != 1 {
+		t.Fatalf("got %d gherkin/identifier-malformed findings, want 1: %+v", len(got), findings)
+	}
+	detail, ok := got[0].Detail.Value.(specmodel.FindingIdentifierPattern)
+	if !ok {
+		t.Fatalf("detail = %T, want FindingIdentifierPattern", got[0].Detail.Value)
+	}
+	if detail.Identifier == nil || *detail.Identifier != "AC-CHK-001.1" {
+		t.Errorf("Identifier = %v, want %q", detail.Identifier, "AC-CHK-001.1")
 	}
 }
 
@@ -163,7 +189,7 @@ func TestReportsAMalformedCriterionIdentifier(t *testing.T) {
 // warning, gherkin/tag-unregistered — and is still not treated by
 // gherkin/identifier-malformed as a near-miss identifier.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestATagMatchingNoRegisteredPatternIsAWarning(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -191,12 +217,12 @@ func TestATagMatchingNoRegisteredPatternIsAWarning(t *testing.T) {
 
 // A misspelt qualifier is reported, and gives its criterion no property.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestAMisspeltQualifierIsAWarningAndQualifiesNothing(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1 @negatve\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1 @negatve\n  Scenario: pays\n    Given a basket\n")
 
 	built := identityCorpusAt(t, repo)
 	findings, err := built.Check()
@@ -211,7 +237,7 @@ func TestAMisspeltQualifierIsAWarningAndQualifiesNothing(t *testing.T) {
 		strings.Join(detail.Registered, ",") != "negative,manual,level-unit" {
 		t.Errorf("detail = %+v, want tag negatve and the registered qualifiers", got[0].Detail)
 	}
-	criterion, found := built.Criterion("AC-CHK-001.1")
+	criterion, found := built.Criterion("AC-CHK-001-1")
 	if !found || criterion.Negative {
 		t.Errorf("criterion = %+v (found %v), want it found and not negative", criterion, found)
 	}
@@ -219,12 +245,12 @@ func TestAMisspeltQualifierIsAWarningAndQualifiesNothing(t *testing.T) {
 
 // A tag on a Feature is judged like one on a Scenario.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestAnUnregisteredFeatureTagIsReported(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout @experimental\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout @experimental\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	got := findingsWithRule(buildAndCheck(t, repo), finding.RuleTagUnregistered, "specs/features/checkout.feature")
 	if len(got) != 1 || !strings.Contains(got[0].Message, `"@experimental"`) {
@@ -236,7 +262,7 @@ func TestAnUnregisteredFeatureTagIsReported(t *testing.T) {
 // scenario's tags; an unregistered scenario tag is still one finding,
 // while a block's own unregistered tag is that block's.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestAnUnregisteredScenarioTagOnADividedOutlineIsReportedOnce(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -247,12 +273,12 @@ Feature: Checkout
   Scenario Outline: pays <amount>
     Given a basket of <amount>
 
-    @AC-CHK-001.1
+    @AC-CHK-001-1
     Examples: small
       | amount |
       | 1      |
 
-    @AC-CHK-001.2 @flaky
+    @AC-CHK-001-2 @flaky
     Examples: large
       | amount |
       | 100    |
@@ -272,12 +298,12 @@ Feature: Checkout
 // Identifiers, owner tags and registered qualifiers are the vocabulary;
 // none of them is reported.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestRegisteredTagsAreNotReportedAsUnregistered(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1 @negative @manual @level-unit\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1 @negative @manual @level-unit\n  Scenario: pays\n    Given a basket\n")
 
 	if got := findingsWithRule(buildAndCheck(t, repo), finding.RuleTagUnregistered, "specs/features/checkout.feature"); len(got) != 0 {
 		t.Errorf("got %d gherkin/tag-unregistered findings for registered tags, want 0: %+v", len(got), got)
@@ -288,25 +314,25 @@ func TestRegisteredTagsAreNotReportedAsUnregistered(t *testing.T) {
 // gherkin/identifier-malformed's alone; on an element that did resolve
 // one, nothing else judges it, so it is an unregistered tag.
 //
-// AC: AC-GHK-002.8
+// AC: AC-GHK-002-8
 func TestANearMissIdentifierIsReportedByOneRule(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-3.1\n  Scenario: unidentified\n    Given a basket\n\n  @AC-CHK-001.2 @AC-CHK-4.1\n  Scenario: identified\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-3-1\n  Scenario: unidentified\n    Given a basket\n\n  @AC-CHK-001-2 @AC-CHK-4-1\n  Scenario: identified\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 	malformed := findingsWithRule(findings, finding.RuleIdentifierMalformed, "specs/features/checkout.feature")
-	if len(malformed) != 1 || !strings.Contains(malformed[0].Message, "AC-CHK-3.1") {
-		t.Errorf("gherkin/identifier-malformed = %+v, want one naming AC-CHK-3.1", malformed)
+	if len(malformed) != 1 || !strings.Contains(malformed[0].Message, "AC-CHK-3-1") {
+		t.Errorf("gherkin/identifier-malformed = %+v, want one naming AC-CHK-3-1", malformed)
 	}
 	unregistered := findingsWithRule(findings, finding.RuleTagUnregistered, "specs/features/checkout.feature")
-	if len(unregistered) != 1 || !strings.Contains(unregistered[0].Message, `"@AC-CHK-4.1"`) {
-		t.Errorf("gherkin/tag-unregistered = %+v, want one naming @AC-CHK-4.1 only", unregistered)
+	if len(unregistered) != 1 || !strings.Contains(unregistered[0].Message, `"@AC-CHK-4-1"`) {
+		t.Errorf("gherkin/tag-unregistered = %+v, want one naming @AC-CHK-4-1 only", unregistered)
 	}
 }
 
-// AC: AC-GHK-002.5
+// AC: AC-GHK-002-5
 func TestReportsAFeatureCarryingMoreThanOneMatchingIdentifierTag(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -324,13 +350,13 @@ func TestReportsAFeatureCarryingMoreThanOneMatchingIdentifierTag(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.5
+// AC: AC-GHK-002-5
 func TestReportsACriterionCarryingMoreThanOneMatchingIdentifierTag(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
-			"  @AC-CHK-001.1 @AC-CHK-001.2\n  Scenario: pays\n    Given a basket\n")
+			"  @AC-CHK-001-1 @AC-CHK-001-2\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -340,7 +366,7 @@ func TestReportsACriterionCarryingMoreThanOneMatchingIdentifierTag(t *testing.T)
 	}
 }
 
-// AC: AC-GHK-003.4
+// AC: AC-GHK-003-4
 func TestReportsADuplicateFeatureIdentifierAgainstBothOccurrences(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -363,7 +389,7 @@ func TestReportsADuplicateFeatureIdentifierAgainstBothOccurrences(t *testing.T) 
 	}
 }
 
-// AC: AC-GHK-002.4
+// AC: AC-GHK-002-4
 //
 // Distinct from the feature-identifier case above: two CRITERIA sharing
 // an identifier, beneath two features that do not themselves collide —
@@ -373,9 +399,9 @@ func TestReportsADuplicateCriterionIdentifierAgainstBothOccurrences(t *testing.T
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
-		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 	write(t, repo, "specs/features/checkout2.feature",
-		"@FEAT-CHK-002 @frd-checkout\nFeature: Checkout again\n\n  @AC-CHK-001.1\n  Scenario: pays too\n    Given a basket\n")
+		"@FEAT-CHK-002 @frd-checkout\nFeature: Checkout again\n\n  @AC-CHK-001-1\n  Scenario: pays too\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -390,8 +416,8 @@ func TestReportsADuplicateCriterionIdentifierAgainstBothOccurrences(t *testing.T
 	if !ok {
 		t.Fatalf("detail = %T, want FindingDuplicateIdentifier", got[0].Detail.Value)
 	}
-	if detail.Identifier != "AC-CHK-001.1" || detail.OtherPath != "specs/features/checkout.feature" {
-		t.Errorf("detail = %+v, want identifier AC-CHK-001.1 naming the other file", detail)
+	if detail.Identifier != "AC-CHK-001-1" || detail.OtherPath != "specs/features/checkout.feature" {
+		t.Errorf("detail = %+v, want identifier AC-CHK-001-1 naming the other file", detail)
 	}
 }
 
@@ -399,7 +425,7 @@ func TestReportsADuplicateCriterionIdentifierAgainstBothOccurrences(t *testing.T
 // grouping, not a defect — the negative test gherkin/identifier-duplicate
 // and gherkin/criterion-code-mismatch would both fail without.
 //
-// AC: AC-GHK-003.5
+// AC: AC-GHK-003-5
 func TestNoFindingForSeveralFeaturesSharingACode(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -415,13 +441,13 @@ func TestNoFindingForSeveralFeaturesSharingACode(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-003.6
+// AC: AC-GHK-003-6
 func TestReportsACriterionCodeMismatch(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
-			"  @AC-REF-001.1\n  Scenario: pays\n    Given a basket\n")
+			"  @AC-REF-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -433,8 +459,8 @@ func TestReportsACriterionCodeMismatch(t *testing.T) {
 	if !ok {
 		t.Fatalf("detail = %T, want FindingIdentifierPattern", got[0].Detail.Value)
 	}
-	if detail.Identifier == nil || *detail.Identifier != "AC-REF-001.1" {
-		t.Errorf("Identifier = %v, want %q", detail.Identifier, "AC-REF-001.1")
+	if detail.Identifier == nil || *detail.Identifier != "AC-REF-001-1" {
+		t.Errorf("Identifier = %v, want %q", detail.Identifier, "AC-REF-001-1")
 	}
 	if !strings.Contains(got[0].Message, "FEAT-CHK-001") {
 		t.Errorf("message = %q, want it to name the feature the criterion should have matched", got[0].Message)
@@ -449,7 +475,7 @@ func TestNoCodeMismatchFindingWhenTheCriterionAgreesWithItsFeature(t *testing.T)
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
 	write(t, repo, "specs/features/checkout.feature",
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
-			"  @AC-CHK-001.1\n  Scenario: pays\n    Given a basket\n")
+			"  @AC-CHK-001-1\n  Scenario: pays\n    Given a basket\n")
 
 	findings := buildAndCheck(t, repo)
 
@@ -458,7 +484,7 @@ func TestNoCodeMismatchFindingWhenTheCriterionAgreesWithItsFeature(t *testing.T)
 	}
 }
 
-// AC: AC-GHK-002.10
+// AC: AC-GHK-002-10
 func TestReportsAFeatureFileWithNoOwningDocumentTag(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -479,7 +505,7 @@ func TestReportsAFeatureFileWithNoOwningDocumentTag(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.11
+// AC: AC-GHK-002-11
 func TestReportsAFencedBlockWhoseOwnerTagNamesAnotherDocument(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -505,7 +531,7 @@ func TestReportsAFencedBlockWhoseOwnerTagNamesAnotherDocument(t *testing.T) {
 }
 
 // A fenced block carrying no owner tag at all is not a mismatch — it is
-// simply owned by its containing document, exactly as AC-GHK-001.7
+// simply owned by its containing document, exactly as AC-GHK-001-7
 // requires, and this is the negative test the mismatch check would pass
 // vacuously without.
 func TestNoOwnerMismatchFindingForAFencedBlockCarryingNoOwnerTag(t *testing.T) {
@@ -523,7 +549,7 @@ func TestNoOwnerMismatchFindingForAFencedBlockCarryingNoOwnerTag(t *testing.T) {
 	}
 }
 
-// AC: AC-GHK-002.12
+// AC: AC-GHK-002-12
 func TestReportsAnOwnerTagNamingNoCorpusMember(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md", document("frd", "frd-checkout", "Checkout"))
@@ -551,7 +577,7 @@ func TestReportsAnOwnerTagNamingNoCorpusMember(t *testing.T) {
 	}
 }
 
-// AC-GHK-002.7's own untagged block must not also be reported as an
+// AC-GHK-002-7's own untagged block must not also be reported as an
 // ordinary gherkin/criterion-untagged Scenario: the partial-tagging rule
 // is the one that names it, and reporting both would double-count one
 // defect under two rules.
@@ -562,7 +588,7 @@ func TestAPartiallyTaggedOutlinesUntaggedBlockIsNotAlsoReportedAsCriterionUntagg
 		"@FEAT-CHK-001 @frd-checkout\nFeature: Checkout\n\n"+
 			"  Scenario Outline: pays with <method>\n"+
 			"    Given a basket\n\n"+
-			"    @AC-CHK-001.1\n"+
+			"    @AC-CHK-001-1\n"+
 			"    Examples: accepted\n"+
 			"      | method |\n"+
 			"      | card   |\n\n"+
@@ -581,9 +607,9 @@ func TestAPartiallyTaggedOutlinesUntaggedBlockIsNotAlsoReportedAsCriterionUntagg
 // still resolves identifier uniqueness against the whole corpus: an
 // identifier the named document shares with another file is reported in
 // the named document, naming the other location, while findings located
-// in other files are not reported at all (AC-SPECREF-002.9).
+// in other files are not reported at all (AC-SPECREF-002-9).
 //
-// AC: AC-GHK-006.7
+// AC: AC-GHK-006-7
 func TestCheckForResolvesIdentifierUniquenessCorpusWideAndReportsOnlyTheNamedDocument(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/features/frd-checkout.md",

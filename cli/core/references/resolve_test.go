@@ -51,7 +51,7 @@ func targetOf(t *testing.T, resolution specmodel.ReferenceResolution) string {
 	return resolved.TargetPath
 }
 
-// AC: AC-SPECREF-002.8
+// AC: AC-SPECREF-002-8
 func TestASlugResolvesComparedLowercased(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{member("specs/adrs/adr-012.md", "adr-012")})
 
@@ -63,7 +63,7 @@ func TestASlugResolvesComparedLowercased(t *testing.T) {
 
 	// The corpus's own slug is compared the same way, so a member that
 	// declared it in capitals is found by a reference written in lower
-	// case — the two halves of AC-SPEC-003.4's case-insensitive
+	// case — the two halves of AC-SPEC-003-4's case-insensitive
 	// uniqueness have to agree.
 	shouting := indexOf([]specmodel.IndexEntry{member("specs/adrs/adr-012.md", "ADR-012")})
 	if got := targetOf(t, resolveOne("adr-012", shouting)); got != "specs/adrs/adr-012.md" {
@@ -76,7 +76,7 @@ func TestASlugResolvesComparedLowercased(t *testing.T) {
 // reported: whether the target has that heading is a question this
 // feature does not ask.
 //
-// AC: AC-SPECREF-002.2
+// AC: AC-SPECREF-002-2
 func TestAnAnchoredReferenceResolvesOnItsSlugAlone(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{
 		member("specs/containers/spec-cli/spec-cli-container.md", "container-spec-cli"),
@@ -111,7 +111,7 @@ func TestAnAnchoredReferenceResolvesOnItsSlugAlone(t *testing.T) {
 // matching nothing at all: the document is right there, and what is wrong
 // is its frontmatter rather than the reference.
 //
-// AC: AC-SPECREF-002.7
+// AC: AC-SPECREF-002-7
 func TestASlugMatchingANonMemberRecordsThatReasonAndPath(t *testing.T) {
 	parseError := &specmodel.ParseError{Message: "could not find end character of double-quoted text"}
 	index := indexOf(
@@ -273,7 +273,7 @@ func nonMemberPath(t *testing.T, resolution specmodel.ReferenceResolution) strin
 // such as [[adr]] or [[adr-012-reference]], is no member's slug, so it
 // matches nothing and stays an ordinary unresolved reference.
 //
-// AC: AC-SPEC-003.8, AC-SPECREF-002.7
+// AC: AC-SPEC-003-8, AC-SPECREF-002-7
 func TestASlugReachesAnUnreadableMemberByItsStemOrANumberedSlugPrefix(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{unreadable("specs/adrs/adr-012-reference-conventions.md")})
 
@@ -292,7 +292,7 @@ func TestASlugReachesAnUnreadableMemberByItsStemOrANumberedSlugPrefix(t *testing
 // Where two unreadable members' stems both begin with a slug, the first in
 // path order wins, whatever order the index holds them in.
 //
-// AC: AC-SPEC-003.8
+// AC: AC-SPEC-003-8
 func TestTwoUnreadablePrefixMatchesResolveToTheFirstInPathOrder(t *testing.T) {
 	for _, entries := range [][]specmodel.IndexEntry{
 		{unreadable("specs/b/adr-012-second.md"), unreadable("specs/a/adr-012-first.md")},
@@ -307,7 +307,7 @@ func TestTwoUnreadablePrefixMatchesResolveToTheFirstInPathOrder(t *testing.T) {
 // An exact stem match outranks a prefix match, and a member outranks
 // both.
 //
-// AC: AC-SPEC-003.8
+// AC: AC-SPEC-003-8
 func TestAnExactStemOutranksAPrefixAndAMemberOutranksBoth(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{
 		unreadable("specs/a/adr-012-conventions.md"),
@@ -329,7 +329,7 @@ func TestAnExactStemOutranksAPrefixAndAMemberOutranksBoth(t *testing.T) {
 // An excluded file is matched on its exact stem only: it never claimed to
 // be a member, so nothing named for it depends on it.
 //
-// AC: AC-SPECREF-002.7
+// AC: AC-SPECREF-002-7
 func TestAnExclusionIsNotMatchedByAStemPrefix(t *testing.T) {
 	index := indexOf(nil, specmodel.IndexExclusion{
 		Path:   "specs/notes/loose-notes.md",
@@ -346,7 +346,7 @@ func TestAnExclusionIsNotMatchedByAStemPrefix(t *testing.T) {
 // A parse failure whose slug was recovered is a member under that slug,
 // and is not prefix-matched under any other.
 //
-// AC: AC-SPEC-003.8
+// AC: AC-SPEC-003-8
 func TestARecoveredMemberIsNotPrefixMatched(t *testing.T) {
 	recovered := "adr-012"
 	entry := unreadable("specs/adrs/adr-012-reference-conventions.md")

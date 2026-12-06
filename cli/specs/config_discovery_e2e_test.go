@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// AC: AC-SPEC-008.7, AC-SPEC-008.1
+// AC: AC-SPEC-008-7, AC-SPEC-008-1
 //
 // Run from a subdirectory of the corpus, the binary finds the specs.toml
 // above it and reports every path relative to the directory holding that
@@ -36,7 +36,7 @@ func TestBinaryRunFromASubdirectoryFindsTheNearestSpecsToml(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.8
+// AC: AC-SPEC-008-8
 //
 // --config reads the file it names even where a specs.toml sits in the
 // working directory, and a --config naming no file reports that one path
@@ -77,7 +77,7 @@ func TestBinaryConfigFlagReadsThatFileAndSearchesNoOther(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.9
+// AC: AC-SPEC-008-9
 //
 // Outside any git repository the search runs to the filesystem root, so
 // a specs.toml above the working directory with no .git anywhere is
@@ -99,7 +99,7 @@ func TestBinaryOutsideARepositorySearchesToTheFilesystemRoot(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-011.5
+// AC: AC-SPEC-011-5
 //
 // Help needs no configuration: discovery runs inside a command, never
 // before one, so --help works in a directory with no specs.toml.

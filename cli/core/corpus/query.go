@@ -12,10 +12,10 @@ import (
 
 // Feature returns the feature id names in c's index, and whether one was
 // found. The lookup reads c.index.Features exactly as it stands — warm or
-// freshly built — so it never re-walks the corpus (AC-GHK-007.6).
+// freshly built — so it never re-walks the corpus (AC-GHK-007-6).
 //
 // id matches regardless of letter case, as a slug does, and the record
-// returned carries the identifier as declared (AC-GHK-007.7). Two
+// returned carries the identifier as declared (AC-GHK-007-7). Two
 // declared identifiers differing only in case — which a profile whose
 // patterns admit lower case would allow — resolve to the first in index
 // order; [Corpus.FeaturesByCode] and [Corpus.Criterion] compare the same
@@ -36,7 +36,7 @@ func (c *Corpus) Features() []specmodel.Feature {
 }
 
 // FeaturesByCode returns every feature grouped under code, in the index's
-// own order (AC-GHK-003.3, AC-GHK-007.3).
+// own order (AC-GHK-003-3, AC-GHK-007-3).
 //
 // An empty result is a valid selection, not an error: code names a group,
 // not a specific record, so a code no feature carries answers "none",
@@ -66,7 +66,7 @@ func (c *Corpus) Criterion(id specmodel.CriterionId) (specmodel.Criterion, bool)
 }
 
 // CriteriaOf returns every criterion beneath the feature named featureId,
-// in that feature's own order (AC-GHK-007.3).
+// in that feature's own order (AC-GHK-007-3).
 //
 // A featureId naming no feature answers the same empty selection as a
 // feature with no criteria: --of is a filter over the criterion
@@ -82,16 +82,16 @@ func (c *Corpus) CriteriaOf(featureId specmodel.FeatureId) []specmodel.Criterion
 
 // CriteriaByTag returns every criterion in c's index carrying the
 // qualifier tag, per the active profile's registered vocabulary
-// (AC-GHK-007.3).
+// (AC-GHK-007-3).
 //
 // tag may be written as Gherkin writes it, with one leading "@"
-// (AC-GHK-007.9); the rest is matched against [FeatureTagRules.Qualifiers]
+// (AC-GHK-007-9); the rest is matched against [FeatureTagRules.Qualifiers]
 // exactly as it is registered — the host holds no qualifier spelling of its
 // own. A tag the active profile does not register is a malformed question
 // rather than an empty selection, since no document can make it valid: it
 // returns an error wrapping [ErrUnregisteredQualifier] that quotes the tag
 // and lists every registered qualifier in registration order
-// (AC-GHK-007.8). A registered tag no criterion carries answers an empty
+// (AC-GHK-007-8). A registered tag no criterion carries answers an empty
 // selection and no error.
 func (c *Corpus) CriteriaByTag(tag string) ([]specmodel.Criterion, error) {
 	qualifiers := c.profile.FeatureTags().Qualifiers
@@ -223,34 +223,34 @@ var ErrUnregisteredType = errors.New("not a registered document type")
 // DocumentSummaries returns one summary per corpus member the options
 // select, in the index's own entry order — which the emitter fixes by
 // repository-relative path, so two runs over an unchanged corpus answer
-// identically (AC-SPECLIST-001.1). Nothing here sorts.
+// identically (AC-SPECLIST-001-1). Nothing here sorts.
 //
 // Each path is passed through exactly as the index holds it: relative to
 // the repository root, with forward slashes on every platform
-// (AC-SPECLIST-001.4). Re-deriving one here would be a second notion of
+// (AC-SPECLIST-001-4). Re-deriving one here would be a second notion of
 // where a member lives.
 //
 // A file the index recorded as an EXCLUSION yields no summary
-// (AC-SPECLIST-001.6) — it is not an entry, and whether a non-member
+// (AC-SPECLIST-001-6) — it is not an entry, and whether a non-member
 // ought to be one is a conformance judgement [Corpus.Check] already owns
 // and reports as a finding. A member recorded with a PARSE ERROR is
 // returned by an unfiltered listing regardless, carrying its path and
-// that failure and no envelope values (AC-SPECLIST-001.5): the index
+// that failure and no envelope values (AC-SPECLIST-001-5): the index
 // recorded it as a member, so omitting it would make the listing disagree
 // with the corpus. A TYPE filter is the one thing that drops it, because
-// it declares no type for such a filter to match (AC-SPECLIST-002.5);
+// it declares no type for such a filter to match (AC-SPECLIST-002-5);
 // the status filter does not, since it declares no status either and so
 // is at none of the retired ones.
 //
 // The two filters compose: a call carrying both returns only the
-// summaries satisfying both (AC-SPECLIST-003.4). A filter matching no
+// summaries satisfying both (AC-SPECLIST-003-4). A filter matching no
 // member yields an empty collection rather than a failure
-// (AC-SPECLIST-002.3), and so does a corpus holding no members
-// (AC-SPECLIST-001.7) — the result is never nil.
+// (AC-SPECLIST-002-3), and so does a corpus holding no members
+// (AC-SPECLIST-001-7) — the result is never nil.
 //
 // The one failure is a type the profile does not register, which is
 // reported with the registered names and no summaries at all
-// (AC-SPECLIST-002.4). An empty collection would make a typo
+// (AC-SPECLIST-002-4). An empty collection would make a typo
 // indistinguishable from an empty category, which is a different answer
 // to a different question.
 func (c *Corpus) DocumentSummaries(opts SummaryOptions) ([]DocumentSummary, error) {

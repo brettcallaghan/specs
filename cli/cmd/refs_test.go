@@ -1,6 +1,6 @@
 // Tests for `refs`'s two views that the snapshot cases under
 // cli/testdata/cases/ cannot express: a case compares one run's bytes,
-// and AC-SPECREF-003.8 is a claim relating two runs — the compact answer
+// and AC-SPECREF-003-8 is a claim relating two runs — the compact answer
 // leaves out no reference the full answer carries.
 package cmd_test
 
@@ -45,7 +45,7 @@ name = "specs"
 		"Still cites [[adr-900-old-approach]].\n\nAnd again, [[adr-900-old-approach]].\n"))
 }
 
-// refsTriple is what AC-SPECREF-003.8 compares: which document, which
+// refsTriple is what AC-SPECREF-003-8 compares: which document, which
 // line, and what was written.
 type refsTriple struct {
 	Path string
@@ -97,7 +97,7 @@ func compactTriples(t *testing.T, answer compactAnswer) []refsTriple {
 	return triples
 }
 
-// AC: AC-SPECREF-003.6, AC-SPECREF-003.7, AC-SPECREF-003.8, AC-SPECANCH-003.4
+// AC: AC-SPECREF-003-6, AC-SPECREF-003-7, AC-SPECREF-003-8, AC-SPECANCH-003-4
 //
 // The compact answer to each query carries the same references as the
 // full answer — the same count and the same (path, line, text) triples —
@@ -178,7 +178,7 @@ func TestTheCompactRefsAnswerLeavesOutNoReferenceTheFullAnswerCarries(t *testing
 	}
 }
 
-// AC: AC-SPECREF-003.8, AC-SPECREF-003.9
+// AC: AC-SPECREF-003-8, AC-SPECREF-003-9
 //
 // The outbound compact answer groups by cited slug: one entry per slug,
 // in first-cited order, carrying the resolved path (null where it
@@ -237,7 +237,7 @@ func TestTheOutboundCompactRefsAnswerGroupsByCitedSlug(t *testing.T) {
 	}
 }
 
-// AC: AC-SPECREF-003.9
+// AC: AC-SPECREF-003-9
 //
 // Slugs resolve case-insensitively, so two spellings of one cited slug
 // are one entry, spelled as first cited, carrying both lines.
@@ -282,7 +282,7 @@ func byDocument(triples []refsTriple) map[string][]refsTriple {
 	return grouped
 }
 
-// AC: AC-SPECREF-003.7
+// AC: AC-SPECREF-003-7
 //
 // --json changes the syntax of whichever view was chosen and never the
 // view: the YAML and JSON renderings of one view carry the same top-level

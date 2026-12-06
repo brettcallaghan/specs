@@ -42,7 +42,7 @@ func resolvedTempDir(t *testing.T) string {
 	return dir
 }
 
-// AC: AC-SPEC-008.7
+// AC: AC-SPEC-008-7
 func TestDiscoveryFindsTheSpecsTomlAtTheRepositoryRootFromBelowIt(t *testing.T) {
 	root := resolvedTempDir(t)
 	tree(t, root, "repo/.git/", "repo/specs.toml", "repo/a/b/")
@@ -56,7 +56,7 @@ func TestDiscoveryFindsTheSpecsTomlAtTheRepositoryRootFromBelowIt(t *testing.T) 
 	}
 }
 
-// AC: AC-SPEC-008.7
+// AC: AC-SPEC-008-7
 func TestDiscoveryPrefersTheNearestSpecsToml(t *testing.T) {
 	root := resolvedTempDir(t)
 	tree(t, root, "repo/.git/", "repo/specs.toml", "repo/notes/specs.toml", "repo/notes/drafts/")
@@ -70,7 +70,7 @@ func TestDiscoveryPrefersTheNearestSpecsToml(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.7, AC-SPEC-008.3
+// AC: AC-SPEC-008-7, AC-SPEC-008-3
 //
 // A specs.toml above the repository root belongs to something else, and
 // the search does not reach it. A .git file — a worktree's or a
@@ -100,7 +100,7 @@ func TestDiscoveryStopsAtTheRepositoryRoot(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.9
+// AC: AC-SPEC-008-9
 func TestDiscoveryOutsideARepositoryRunsToTheFilesystemRoot(t *testing.T) {
 	root := resolvedTempDir(t)
 	tree(t, root, "top/specs.toml", "top/unpacked/archive/")
@@ -114,7 +114,7 @@ func TestDiscoveryOutsideARepositoryRunsToTheFilesystemRoot(t *testing.T) {
 	}
 }
 
-// AC: AC-SPEC-008.3
+// AC: AC-SPEC-008-3
 //
 // A failed search names every directory it checked and the remedy.
 func TestAFailedSearchNamesEveryDirectorySearched(t *testing.T) {

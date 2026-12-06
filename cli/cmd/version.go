@@ -15,7 +15,7 @@ import (
 // version the toolchain recorded ("(devel)" for a local build).
 var version string
 
-// versionReport is the answer to `specs --version` (AC-SPEC-011.7): a
+// versionReport is the answer to `specs --version` (AC-SPEC-011-7): a
 // mapping rendered by [renderYAML], keys in declaration order. Revision,
 // Time and Modified are the binary's version-control build settings and
 // are null where the build recorded none (for example a `go install`

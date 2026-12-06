@@ -16,16 +16,16 @@ import (
 
 // Check runs, for every corpus member with parsed frontmatter, the Schema
 // Registry's validation for the member's declared type and the active
-// profile's per-type slug-pattern check, proving AC-SPEC-003.1,
-// AC-SPEC-003.2 and AC-SPEC-003.5 at corpus level (the Schema Registry
+// profile's per-type slug-pattern check, proving AC-SPEC-003-1,
+// AC-SPEC-003-2 and AC-SPEC-003-5 at corpus level (the Schema Registry
 // package proves them at unit level against a fixture schema). It also
 // reports every reference the graph recorded as unresolved or as reaching
 // a non-member — [finding.RuleUnresolvedReference], one rule whether the
 // reference was written in a document's body, held by a registered
 // frontmatter property, or matched a file that exists but is not a corpus
-// member (AC-SPECREF-002.1, AC-SPECREF-002.3, AC-SPECREF-002.7). The one
+// member (AC-SPECREF-002-1, AC-SPECREF-002-3, AC-SPECREF-002-7). The one
 // reference it does not report is the slug-less anchor form whose anchor
-// resolved against the document holding it (AC-SPECREF-002.12).
+// resolved against the document holding it (AC-SPECREF-002-12).
 //
 // The result folds into one [finding.Report] together with the corpus's
 // own duplicate-slug findings, so callers read one ordered list rather
@@ -53,7 +53,7 @@ func (c *Corpus) Check() ([]specmodel.Finding, error) {
 }
 
 // CheckFor narrows [Corpus.Check] to one file, resolving against the full
-// corpus exactly as [Corpus.FindingsFor] does (AC-SPEC-001.2): the
+// corpus exactly as [Corpus.FindingsFor] does (AC-SPEC-001-2): the
 // corpus's own findings — duplicate slugs among them — still see every
 // member, while schema and slug-pattern checking runs only for the named
 // file, which is what keeps a single-document check from paying for the
@@ -63,11 +63,11 @@ func (c *Corpus) Check() ([]specmodel.Finding, error) {
 // located in the named document — an unresolved, retired-target,
 // type-mismatched or incompletely paired reference out of it, a duplicate
 // identifier or slug it shares with another document — is reported
-// exactly as a corpus check reports it (AC-SPECREF-002.11).
+// exactly as a corpus check reports it (AC-SPECREF-002-11).
 //
 // Of the findings located in other documents it reports exactly those the
-// named document's change caused, and nothing else (AC-SPECREF-002.9,
-// AC-SPECREF-002.11):
+// named document's change caused, and nothing else (AC-SPECREF-002-9,
+// AC-SPECREF-002-11):
 //
 //   - every reference/unresolved finding of a reference citing one of
 //     formerSlugs that the document no longer declares — formerSlugs being
@@ -109,7 +109,7 @@ func (c *Corpus) MemberPath(path string) (string, bool) {
 
 // DeclaredSlug reads the slug a document's bytes declare, as the index
 // reads it: from the parsed frontmatter, or, where the block does not
-// parse, from a legible top-level slug line (AC-SPEC-003.7). It reports
+// parse, from a legible top-level slug line (AC-SPEC-003-7). It reports
 // false for bytes declaring no slug. It is how a caller holding a
 // document as an earlier revision held it learns the slug it declared
 // there, for [Corpus.CheckFor]'s formerSlugs.
@@ -218,7 +218,7 @@ func (c *Corpus) check(only *string, formerSlugs []string) ([]specmodel.Finding,
 		}
 		if mismatch != nil {
 			// One slug mistake is one finding. The type's pattern is the
-			// stricter statement of what the slug must be (AC-SPEC-003.5),
+			// stricter statement of what the slug must be (AC-SPEC-003-5),
 			// so the shared schema's pattern failure on the same slug is
 			// not reported beside it — under --only frontmatter/schema
 			// too, since the fault is slug/pattern-mismatch's. A slug that
@@ -232,7 +232,7 @@ func (c *Corpus) check(only *string, formerSlugs []string) ([]specmodel.Finding,
 
 		// A comment trailing a value cuts the value short at its "#"
 		// without making the block unreadable, so nothing above sees it
-		// (AC-SPEC-003.9, AC-SPEC-003.10).
+		// (AC-SPEC-003-9, AC-SPEC-003-10).
 		for _, comment := range doc.InlineComments() {
 			report.Add(finding.InlineComment(entry.Path, comment.Span, comment.Property))
 		}
@@ -243,7 +243,7 @@ func (c *Corpus) check(only *string, formerSlugs []string) ([]specmodel.Finding,
 	// already computed and held in memory, so processing all of them costs
 	// nothing extra, and the narrowing below scopes the result to one file
 	// exactly as it already does for the corpus's own duplicate-slug
-	// findings (AC-SPECREF-002.1, AC-SPECREF-002.3, AC-SPECREF-002.7).
+	// findings (AC-SPECREF-002-1, AC-SPECREF-002-3, AC-SPECREF-002-7).
 	for _, ref := range c.index.References {
 		if f, ok := unresolvedReferenceFinding(ref); ok {
 			report.Add(f)
@@ -260,8 +260,8 @@ func (c *Corpus) check(only *string, formerSlugs []string) ([]specmodel.Finding,
 	// reference's target, which on a warm corpus reads and parses that
 	// one target off disk (and caches it for later callers). All three
 	// checks below also run corpus-wide, unnarrowed by only, exactly as
-	// the unresolved-reference loop above does (AC-SPECREF-002.5,
-	// AC-SPECREF-002.6, AC-SPECREF-002.10).
+	// the unresolved-reference loop above does (AC-SPECREF-002-5,
+	// AC-SPECREF-002-6, AC-SPECREF-002-10).
 	report.Add(c.retiredTargetFindings()...)
 	report.Add(c.pairingIncompleteFindings()...)
 	report.Add(c.typeMismatchFindings()...)
@@ -303,7 +303,7 @@ func (c *Corpus) check(only *string, formerSlugs []string) ([]specmodel.Finding,
 
 	// A single-document check reports the named document's own findings,
 	// and of those located elsewhere only the ones its change caused
-	// (AC-SPECREF-002.9, AC-SPECREF-002.11).
+	// (AC-SPECREF-002-9, AC-SPECREF-002-11).
 	caused := c.brokenElsewhere(*only, formerSlugs)
 	var narrowed []specmodel.Finding
 	for _, f := range findings {
@@ -332,7 +332,7 @@ func referenceFindingKey(rule specmodel.RuleId, path string, sp specmodel.Span) 
 // reference citing a slug of formerSlugs the document no longer
 // declares, and an unresolved anchor of a reference resolving to the
 // document. Slugs compare without regard to letter case, as resolution
-// does (AC-SPECREF-002.8).
+// does (AC-SPECREF-002-8).
 func (c *Corpus) brokenElsewhere(path string, formerSlugs []string) map[referenceKey]bool {
 	current := c.currentSlug(path)
 	var given []string
@@ -386,7 +386,7 @@ func (c *Corpus) currentSlug(path string) string {
 // unresolvedReferenceFinding derives the reference/unresolved finding a
 // reference's own recorded resolution calls for, or reports none for a
 // reference that resolved to a corpus member or is a resolved
-// self-anchor (AC-SPECREF-002.12).
+// self-anchor (AC-SPECREF-002-12).
 func unresolvedReferenceFinding(ref specmodel.Reference) (specmodel.Finding, bool) {
 	if references.ResolvedSelfAnchor(ref) {
 		return specmodel.Finding{}, false
@@ -395,7 +395,7 @@ func unresolvedReferenceFinding(ref specmodel.Reference) (specmodel.Finding, boo
 		// A reference that reached a member whose frontmatter could not be
 		// read depends on that member's parse failure, which is already
 		// reported against it. The citing document is not what is wrong,
-		// so it raises nothing (AC-SPEC-003.8, AC-SPECREF-002.7).
+		// so it raises nothing (AC-SPEC-003-8, AC-SPECREF-002-7).
 		if nonMember.ParseError != nil {
 			return specmodel.Finding{}, false
 		}
@@ -409,13 +409,13 @@ func unresolvedReferenceFinding(ref specmodel.Reference) (specmodel.Finding, boo
 
 // anchorFindings derives the findings a reference's own recorded anchor
 // resolution calls for: none where the anchor resolved, or where there
-// is no anchor resolution at all (AC-SPECANCH-002.9).
+// is no anchor resolution at all (AC-SPECANCH-002-9).
 //
 // An absent resolution is the one-mistake-one-finding rule already
 // applied: a reference carrying no anchor has nothing to check, and one
 // whose slug did not resolve is already reported as an unresolved
 // reference by the loop this is called from, so an anchor finding on top
-// of it would be a second finding for one mistake (AC-SPECANCH-002.8).
+// of it would be a second finding for one mistake (AC-SPECANCH-002-8).
 //
 // Like the unresolved-reference derivation above, this is a lookup over
 // what resolution already settled: it opens no document, re-reads no
@@ -425,7 +425,7 @@ func unresolvedReferenceFinding(ref specmodel.Reference) (specmodel.Finding, boo
 // Every finding is raised against the REFERRING document at the
 // reference's own span, which is the document a reader must open to fix
 // it — the target named in the message is where they look next
-// (AC-SPECANCH-003.2).
+// (AC-SPECANCH-003-2).
 func anchorFindings(ref specmodel.Reference) []specmodel.Finding {
 	if ref.AnchorResolution == nil || ref.Anchor == nil {
 		return nil
@@ -450,7 +450,7 @@ func anchorFindings(ref specmodel.Reference) []specmodel.Finding {
 	}
 	if unverified, ok := ref.AnchorResolution.AsUnverified(); ok {
 		// The tool could not look, which is not the claim that it looked
-		// and found nothing (AC-SPECANCH-002.4). It is reported under
+		// and found nothing (AC-SPECANCH-002-4). It is reported under
 		// the same rule identifier the anchor check owns, at
 		// [finding.SeverityUnverified], so a caller reads "this was not
 		// checked" rather than "this is fine".
@@ -478,7 +478,7 @@ func isAnchorUnresolved(resolution specmodel.AnchorResolution) bool {
 // to one at a registered retired status, a warning against the
 // referring document at the reference's own position, naming the
 // retired target's slug and its successor value where the target
-// declares one (AC-SPECREF-002.6).
+// declares one (AC-SPECREF-002-6).
 //
 // A profile that registers no lifecycle — [corpus.LifecycleRules]'s zero
 // value — has an empty live set and an empty retired set, so this loop
@@ -534,7 +534,7 @@ func (c *Corpus) successorOf(path, property string) *string {
 // profile registers whose declaring document names a resolved target
 // that does not declare the paired counterpart in return, one finding
 // against each of the two documents, carrying the same structured detail
-// (AC-SPECREF-002.5). The finding against the declaring document sits at
+// (AC-SPECREF-002-5). The finding against the declaring document sits at
 // the declared value's span; the finding against the target sits at the
 // span of its frontmatter block, because an absent property has no
 // position of its own.
@@ -585,7 +585,7 @@ func (c *Corpus) pairingIncompleteFindings() []specmodel.Finding {
 
 // typeMismatchFindings reports, for every reference-bearing property the
 // active profile requires a target document `type` for, a resolved
-// reference whose target declares a different one (AC-SPECREF-002.10).
+// reference whose target declares a different one (AC-SPECREF-002-10).
 //
 // A type that registers no typed reference contributes nothing here, for
 // the same reason [pairingIncompleteFindings] does not special-case an

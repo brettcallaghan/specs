@@ -195,7 +195,7 @@ that produced it is the only change in view.
 Expected artifacts SHALL be byte-identical across Linux, macOS, and
 Windows for identical input.
 
-**Rationale:** AC-SPEC-009.7 of [[frd-spec-index]] requires the
+**Rationale:** AC-SPEC-009-7 of [[frd-spec-index]] requires the
 CLI to report the same findings in the same order on every platform.
 Snapshot artifacts are how that requirement is verified rather than
 asserted.
@@ -299,7 +299,7 @@ implemented as well as one nobody tested.
 The repository SHALL maintain a map from rule identifier to
 acceptance-criteria identifiers.
 
-**Rationale:** AC-SPEC-006.1 of [[frd-spec-index]] already requires
+**Rationale:** AC-SPEC-006-1 of [[frd-spec-index]] already requires
 every finding to carry a stable rule identifier, so this is one table
 instead of per-case metadata. It's what makes the cross-check below
 possible.

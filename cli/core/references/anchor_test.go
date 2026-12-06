@@ -46,7 +46,7 @@ func resolveAnchorOf(citingPath, slug, anchor string, index specmodel.SpecIndex)
 // heading identifier before comparison, the derivation a markdown
 // renderer applies for its own fragment.
 //
-// AC: AC-SPECANCH-002.2
+// AC: AC-SPECANCH-002-2
 func TestAnAnchorMatchesAHeadingByIdentifierNotByExactText(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{
 		memberWithHeadings("specs/containers/spec-cli.md", "container-spec-cli",
@@ -67,7 +67,7 @@ func TestAnAnchorMatchesAHeadingByIdentifierNotByExactText(t *testing.T) {
 // the document containing the reference, not against nothing: the whole
 // point of `[[#Heading]]` is a link to a place in the same document.
 //
-// AC: AC-SPECANCH-002.6
+// AC: AC-SPECANCH-002-6
 func TestAnAnchorWithNoSlugResolvesAgainstTheContainingDocument(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{
 		memberWithHeadings("specs/frds/frd-spec-anchor-references.md", "frd-spec-anchor-references",
@@ -104,7 +104,7 @@ func TestAnAnchorWithNoSlugResolvesAgainstTheContainingDocument(t *testing.T) {
 // asserted here so a later change cannot special-case one without
 // noticing it changed the other.
 //
-// AC: AC-SPECANCH-002.7
+// AC: AC-SPECANCH-002-7
 func TestAnEmbedResolvesExactlyAsTheEquivalentLink(t *testing.T) {
 	index := indexOf([]specmodel.IndexEntry{
 		memberWithHeadings("specs/adrs/adr-012.md", "adr-012", heading("Decision", 5)),

@@ -31,7 +31,7 @@ from predicting it.
 | Lines per criterion | 7.9 | 12.2 |
 | Criteria | 52 | 52 |
 | Examples | 40 prose sentences | 37 rows across 25 `Scenario Outline`s |
-| Lines over 80 cols | 0 | 9 (exempt — fenced blocks, AC-SPECSTR-002.5) |
+| Lines over 80 cols | 0 | 9 (exempt — fenced blocks, AC-SPECSTR-002-5) |
 | Machine-extractable fields per criterion | 1 (the sentence) | id, req, typed steps, example rows, tags |
 | User stories | 9 markdown paragraphs | 9 `Feature` descriptions |
 | Rationale paragraphs | 8 markdown, scope by position | 0 — absorbed into descriptions and one `Rule:` |
@@ -58,7 +58,7 @@ unavoidable hazard. Neither holds:
 - **Gherkin imposes no length limit at all.** A 412-character step parses
   without complaint.
 - **This framework already exempts fenced code blocks from line width.**
-  AC-SPECSTR-002.5 of [[frd-spec-structure-conformance]] states it
+  AC-SPECSTR-002-5 of [[frd-spec-structure-conformance]] states it
   outright — no width finding is reported for a line inside a fenced
   code block, a table row, or a line containing a URL — and
   `schemas/config.strata` documents the same exemption on the
@@ -85,12 +85,12 @@ prose bullet does. That is a readability trade, not a fidelity hazard.
 
 ## Finding 2 — tag `Examples`, not the scenario, or criteria disappear
 
-`REQ-SPEC-009` has three latency budgets — AC-SPEC-009.1, .2 and .3 —
+`REQ-SPEC-009` has three latency budgets — AC-SPEC-009-1, -2 and -3 —
 which are obviously one `Scenario Outline` over three rows. Written the
 natural way, with the tag on the scenario:
 
 ```gherkin
-@AC-SPEC-009.1
+@AC-SPEC-009-1
 Scenario Outline: Latency budgets
   ...
   Examples:
@@ -113,12 +113,12 @@ Scenario Outline: Latency budgets against a 1,000-document corpus
   When the CLI performs "<operation>"
   Then the CLI completes within "<budget>" at the 95th percentile
 
-  @AC-SPEC-009.1
+  @AC-SPEC-009-1
   Examples: an agent asking one question
     | operation      | index state | budget          |
     | a corpus query | warm        | 50 milliseconds |
 
-  @AC-SPEC-009.2
+  @AC-SPEC-009-2
   Examples: a write-time hook checking one file
     | operation               | index state | budget           |
     | a single-document check | warm        | 100 milliseconds |
@@ -138,7 +138,7 @@ on the scenario. Worth adding to the AC sequence-conformance rule.
 ADR-021 claimed `Scenario Outline` preserves the split that
 `*Example:*` bullets provide. On a real document it does, and the
 tabular form is genuinely better where a criterion varies over data.
-AC-SPEC-001.6 is the clearest win — three prose clauses about `.md`,
+AC-SPEC-001-6 is the clearest win — three prose clauses about `.md`,
 `.json` and `.rst` become:
 
 ```gherkin
@@ -204,9 +204,9 @@ depend on it:
 ```gherkin
   Rule: A build failure is the checker's job, not the indexer's
 
-    @AC-SPEC-002.4
+    @AC-SPEC-002-4
     Scenario: An unparseable document does not abort the index
-    @AC-SPEC-002.5
+    @AC-SPEC-002-5
     Scenario: Building an index containing parse failures exits zero
 ```
 
@@ -247,15 +247,15 @@ Honest notes from writing it:
 
 - **Ubiquitous criteria** (26% of the corpus) become `Then`-only
   scenarios. `Scenario: Files outside the spec root are never read` with
-  a single `Then` is fine; `AC-SPEC-006.1`, a four-clause invariant
+  a single `Then` is fine; `AC-SPEC-006-1`, a four-clause invariant
   about what every finding carries, is a `When`/`Then`/`And`/`And` pile
   that reads worse than the sentence did.
-- **Cross-references inside steps** are awkward. AC-SPEC-011.3 originally
-  said "answering the query of AC-SPEC-007.2". As a step it is
-  `Then the CLI answers the query of AC-SPEC-007.2` — a normative
+- **Cross-references inside steps** are awkward. AC-SPEC-011-3 originally
+  said "answering the query of AC-SPEC-007-2". As a step it is
+  `Then the CLI answers the query of AC-SPEC-007-2` — a normative
   statement that points elsewhere, which Gherkin has no way to mark as a
   reference rather than prose.
-- **`[[slug]]` inside a step** is just text. AC-SPEC-001.2 mentions a
+- **`[[slug]]` inside a step** is just text. AC-SPEC-001-2 mentions a
   `[[slug]]`; the reference-integrity feature will need to decide
   whether wikilinks inside Gherkin blocks are resolved or ignored. The
   same question applies to `[[slug]]` inside a `Feature` description,
@@ -301,7 +301,7 @@ Nothing in the decision, but three things belong in the migration:
 2. **Never shorten a step to fit a width limit** — none applies inside
    a fenced block. Write the long line, or decompose only where more
    steps genuinely read better. The first pass got this wrong and
-   silently changed the meaning of AC-SPEC-009.4.
+   silently changed the meaning of AC-SPEC-009-4.
 3. **AC identifiers on `Scenario Outline` go on `Examples` blocks.**
    Otherwise criteria disappear silently. The conformance check must
    read both tag positions.

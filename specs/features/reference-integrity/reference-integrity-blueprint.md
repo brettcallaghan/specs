@@ -62,42 +62,42 @@ Document Core can't know without being told.
   - the `path` of the document the reference occurs in;
   - the reference `text` as written, and the `slug` half of it;
   - the `anchor` half, uninterpreted and absent where the reference
-    names none (AC-SPECREF-002.2);
+    names none (AC-SPECREF-002-2);
   - the `origin`, distinguishing a reference parsed from the body from
     one held by a named frontmatter property and carrying that property
-    name (AC-SPECREF-001.7);
+    name (AC-SPECREF-001-7);
   - the `position`, as the existing `Span`;
   - the `resolution` — resolved, naming the target's path; unresolved;
     or matched-a-non-member, carrying the exclusion reason or the parse
-    failure (AC-SPECREF-002.7).
+    failure (AC-SPECREF-002-7).
 - Behavior: `schema_version` SHALL remain `"1.0"`. This is an addition alongside
   the existing shape, which [[container-spec-cli]]'s additive rule permits at
   the same version. The model and the emitted index change together in one
   change, which is how [[module-document-core]]'s lockstep rule on the index
   model is satisfied here.
 - Behavior: `references` SHALL be a list whose order the emitter fixes,
-  so AC-SPECREF-001.5's document-order requirement and AC-SPEC-009.7's
+  so AC-SPECREF-001-5's document-order requirement and AC-SPEC-009-7's
   byte-identical output are properties of how the emitter fills one
   list rather than of a directory walk.
 - `finding.strata` gains `FindingDetail` variants, each carrying enough
   to make its finding self-contained without reopening a document:
   - an unresolved reference, carrying the slug, the origin, and — where
     the slug matched a file the index recorded as excluded or
-    unparsable — that reason and the file's path (AC-SPECREF-002.1,
-    AC-SPECREF-002.3, AC-SPECREF-002.7);
+    unparsable — that reason and the file's path (AC-SPECREF-002-1,
+    AC-SPECREF-002-3, AC-SPECREF-002-7);
   - a retired target, carrying the target's slug and its successor value
-    where it declares one (AC-SPECREF-002.6);
+    where it declares one (AC-SPECREF-002-6);
   - an incomplete pairing, carrying both property names and both
-    documents (AC-SPECREF-002.5);
+    documents (AC-SPECREF-002-5);
   - a reference-type mismatch, carrying the property, the expected
-    `type` and the `type` the target declares (AC-SPECREF-002.10).
+    `type` and the `type` the target declares (AC-SPECREF-002-10).
 - `profile.strata` gains, on `ProfileRegistration`: `live_statuses` and
   `retired_statuses`, each a list of `Status`, and `successor_property`,
   the name of the property a retired document names its replacement in.
   These are profile-level rather than per-type because `status` and
   `superseded_by` are envelope properties. `DocumentTypeRegistration` already
   carries `reference_properties`, `typed_reference_properties` and `pairings`.
-  This feature consumes them and adds nothing to them (AC-SPECREF-004.1).
+  This feature consumes them and adds nothing to them (AC-SPECREF-004-1).
 
 **Anchors:** `schemas/index.strata`, `schemas/finding.strata`,
 `schemas/profile.strata`; `scripts/generate-schemas.sh`, which
@@ -122,7 +122,7 @@ that this one can.
 - `DocumentTypeRules` SHALL carry, per document type, the names of its
   reference-bearing frontmatter properties, its typed reference
   properties as a mapping from property name to the `type` its target
-  must declare, and its property pairings (AC-SPECREF-004.1).
+  must declare, and its property pairings (AC-SPECREF-004-1).
 - The `Profile` interface SHALL additionally supply the lifecycle
   registration: the statuses at which a document is live, the statuses
   at which it is retired, and the name of the property in which a
@@ -134,7 +134,7 @@ that this one can.
   registers, so the widening cannot become a place to smuggle
   vocabulary into the host.
 - WHEN a profile is activated, the module SHALL validate its
-  registration (AC-SPECREF-004.3). The defects are: a pairing or a typed
+  registration (AC-SPECREF-004-3). The defects are: a pairing or a typed
   reference naming a property the same type does not register as
   reference-bearing; a typed reference naming a `type` the profile does
   not define; and a lifecycle registration naming a status outside the
@@ -165,9 +165,9 @@ either is a checker that gets ignored.
 
 - The component SHALL parse every `[[…]]` occurrence from a document's
   body — the content after the frontmatter block — and record each with
-  its `Span` (AC-SPECREF-001.1).
+  its `Span` (AC-SPECREF-001-1).
 - The component SHALL NOT record an occurrence inside a fenced code
-  block or an inline code span (AC-SPECREF-001.2). Code regions SHALL
+  block or an inline code span (AC-SPECREF-001-2). Code regions SHALL
   be located with `goldmark`, the markdown parser [[adr-015]] already
   chose for this module, rather than by a hand-rolled backtick scan:
   where a code span ends depends on matching backtick-run lengths,
@@ -178,7 +178,7 @@ either is a checker that gets ignored.
   arrives with. Nothing here builds that component, and no heading is read.
 - The component SHALL treat everything before the first `#` as the
   reference's slug half and everything after it as the anchor, which it
-  records and does not interpret (AC-SPECREF-002.2). No other separator is
+  records and does not interpret (AC-SPECREF-002-2). No other separator is
   interpreted: [[cross-document-references]] forbids the display alias
   `[[slug|text]]`, so such a reference carries `slug|text` as its slug half and
   reports as unresolved rather than resolving quietly to something the standard
@@ -188,22 +188,22 @@ either is a checker that gets ignored.
   Frontmatter component retains with raw text and positions — and never
   from the typed `DocumentFrontmatter` envelope, which carries neither
   per-type properties nor positions
-  (AC-SPECREF-001.7).
+  (AC-SPECREF-001-7).
 - WHERE a reference-bearing property holds a sequence, the component
   SHALL record one reference per item, each at that item's own span.
   This widens the Frontmatter component, whose `Property` today carries
-  the span of a whole value: both AC-SPECREF-002.3's finding and
-  AC-SPECREN-001.4's rewrite need the item, not the list.
+  the span of a whole value: both AC-SPECREF-002-3's finding and
+  AC-SPECREN-001-4's rewrite need the item, not the list.
 - The component SHALL NOT record a `[[…]]` occurring in a frontmatter
-  value as a reference (AC-SPECREF-001.4).
+  value as a reference (AC-SPECREF-001-4).
 - The component SHALL read the contents of an HTML comment block as
-  body text. AC-SPECREF-001.2 excludes code alone, and
+  body text. AC-SPECREF-001-2 excludes code alone, and
   [[spec-authoring-standards]] requires a finished document's comment blocks
   to be deleted. So masking them would hide a reference in a document that
   shouldn't carry the block at all.
 - The component SHALL record each occurrence separately and preserve
   source order, so a document referencing the same target twice carries
-  two references with two spans (AC-SPECREF-001.5).
+  two references with two spans (AC-SPECREF-001-5).
 - The component SHALL express every position it reports as a `Span`
   from the Spans component. This is how [[module-document-core]]'s "build a new
   parsing capability on the Spans delimiter scanner" rule is satisfied under a
@@ -227,29 +227,29 @@ it, and it's what the `refs` query reads.
 
 - The component SHALL resolve a reference's slug half against the slugs
   corpus members declare, compared lowercased, matching the
-  case-insensitive slug uniqueness AC-SPEC-003.4 establishes
-  (AC-SPECREF-002.8).
+  case-insensitive slug uniqueness AC-SPEC-003-4 establishes
+  (AC-SPECREF-002-8).
 - WHEN a reference's slug matches a file the index recorded as an
   exclusion, or an entry recording a parse failure, the component SHALL
   record that outcome rather than "matches nothing", carrying the reason
-  and the file's path (AC-SPECREF-002.7).
+  and the file's path (AC-SPECREF-002-7).
 - The component SHALL resolve only within the workspace the run is
   against. A slug declared only in another repository's index is
   unresolved, per the FRD's stated boundary.
 - The component SHALL derive inbound references from the same
   collection the outbound ones are read from ([[adr-018]],
-  AC-SPECREF-001.3).
+  AC-SPECREF-001-3).
 - The component SHALL NOT store the reverse of an edge a second time.
 - WHEN a reference resolves to no corpus member, the component SHALL
   record it in the index with its unresolved state, so `index` exits
-  zero over a corpus whose links are broken (AC-SPECREF-001.6).
+  zero over a corpus whose links are broken (AC-SPECREF-001-6).
 - Corpus SHALL extract and resolve during the walk that already reads
   each candidate's bytes, so that no document is read twice.
 - WHERE a corpus is served warm, Corpus SHALL read the graph from the
   persisted index rather than parsing any document — which is what
   keeps the `refs` query and the inbound half of a single-document
-  check inside the AC-SPEC-009.1 and AC-SPEC-009.2 budgets
-  (AC-SPECREF-003.4).
+  check inside the AC-SPEC-009-1 and AC-SPEC-009-2 budgets
+  (AC-SPECREF-003-4).
 - Corpus SHALL expose lookups for both directions alongside the
   existing `Entry` and `Slug`, built once when the index is opened.
 
@@ -264,7 +264,7 @@ construction.
 
 **Intent:** Supply this framework's own answer to everything XPT asks a profile
 for, so that an adopting repository gets reference integrity without authoring a
-profile (AC-SPECREF-004.2). This delta is data, not code. That's what
+profile (AC-SPECREF-004-2). This delta is data, not code. That's what
 [[module-spec-profile]]'s own "register it as data rather than implement it as
 code" guarantee asks for, and it's why the module's planned Lifecycle Rules
 component turns out to need no package of its own.
@@ -278,7 +278,7 @@ component turns out to need no package of its own.
   on modules and components; `contracts_provided` and
   `contracts_consumed` on the four blueprint types that inherit
   `ContractEdges`; and `provider` and `consumers` on contracts.
-  - *Divergence from the FRD's example, deliberately:* AC-SPECREF-004.2
+  - *Divergence from the FRD's example, deliberately:* AC-SPECREF-004-2
     illustrates the set without `provider` and `consumers`. Both hold
     slugs by declaration, both resolve today in this corpus, and
     omitting them would leave a contract's two most load-bearing edges
@@ -293,14 +293,14 @@ component turns out to need no package of its own.
   omission to explain.
 - The profile SHALL register exactly one typed reference: a feature
   blueprint's `frd` must resolve to a document of `type: frd`
-  (AC-SPECREF-002.10).
+  (AC-SPECREF-002-10).
 - The profile SHALL register `retired` as its only retired status,
   every other status in its vocabulary as live, and `superseded_by` as
   the successor property. Every status other than `retired` is live
   because the retired-target warning exists to tell an author what to
   cite instead, and the author most likely to need telling is editing a
   draft. The successor property is registered so that warning can quote
-  the replacement (AC-SPECREF-002.6); nothing requires a retired
+  the replacement (AC-SPECREF-002-6); nothing requires a retired
   document to declare one.
 - The registered set SHALL be derived from `schemas/frontmatter.strata`
   rather than transcribed from it by hand.
@@ -335,42 +335,42 @@ because a build's exit status depends on it.
 - WHEN a document body contains a reference whose slug matches no corpus
   member, the check SHALL report a finding of severity `error` under the
   rule identifier `reference/unresolved`, carrying the file, the span
-  and the unresolved slug (AC-SPECREF-002.1).
+  and the unresolved slug (AC-SPECREF-002-1).
 - WHEN a value in a reference-bearing frontmatter property matches no
   corpus member, the check SHALL report the same rule at `error`, with a
-  detail naming the property and the value (AC-SPECREF-002.3).
+  detail naming the property and the value (AC-SPECREF-002-3).
 - WHEN a reference's slug matched an excluded file, the check SHALL
   report the same rule with the non-member detail rather than as a slug
   matching nothing; WHEN it matched a parse failure, the check SHALL
   report nothing against the referrer, the parse failure being the one
-  finding (AC-SPECREF-002.7, as amended for AC-SPEC-003.8).
+  finding (AC-SPECREF-002-7, as amended for AC-SPEC-003-8).
 - WHEN a single document is checked, the check SHALL report every
   reference finding located in the document named, and of those located
   elsewhere only the `reference/unresolved` findings of references
   citing a slug the document declared at git HEAD and no longer
   declares, and the `reference/unresolved-anchor` findings of references
   resolving to it — each against the referring document at the
-  referrer's own span (AC-SPECREF-002.9, AC-SPECREF-002.11). The document that
+  referrer's own span (AC-SPECREF-002-9, AC-SPECREF-002-11). The document that
   breaks a reference is never the document that holds it, so these are what the
   author's edit caused, and an unrelated broken reference elsewhere isn't. It
   costs one `git` read of the document at HEAD beyond the corpus-wide check that
   already runs: the findings are derived from the reference collection held in
-  memory either way, so AC-SPEC-009.2's single-document budget is untouched.
+  memory either way, so AC-SPEC-009-2's single-document budget is untouched.
 - WHEN a single document is checked outside a git work tree, or where
   git cannot be run, the check SHALL note on standard error that the
   references elsewhere were not checked and report the document's own
-  findings (AC-SPECREF-002.13).
+  findings (AC-SPECREF-002-13).
 - WHEN a single document is checked and the path names no corpus member,
   the check SHALL report that rather than a report with no findings.
   Selecting nothing and rendering every rule as `passed` is
   indistinguishable from a document that conformed. That's the vacuous
-  pass that AC-SPECREF-004.3's rationale exists to prevent, arriving by
+  pass that AC-SPECREF-004-3's rationale exists to prevent, arriving by
   a different route. A candidate the index recorded
   as excluded SHALL report the reason the index already holds; a path
   discovery never saw SHALL report that instead.
 - The check SHALL declare `reference/unresolved` to the run report so
   that `--only` can name it and a run distinguishes it having passed
-  from its not having been requested (AC-SPEC-006.8, AC-SPEC-006.9).
+  from its not having been requested (AC-SPEC-006-8, AC-SPEC-006-9).
 
 **Anchors:** `cli/core/corpus/check.go` (where `Check` and `CheckFor`
 already fold per-member validation into one report);
@@ -389,7 +389,7 @@ Nothing here requires a retired document to *have* a successor.
 [[frd-spec-reference-integrity]] has no such criterion, because not every
 retirement is a replacement. The half worth keeping holds without one:
 `superseded_by` is a registered reference-bearing property (PREG), so a
-successor naming no corpus member is already an error under AC-SPECREF-002.3,
+successor naming no corpus member is already an error under AC-SPECREF-002-3,
 which CHK reports.
 
 **Behavior:**
@@ -398,12 +398,12 @@ which CHK reports.
   document at a registered retired status, the check SHALL report a
   finding of severity `warning` under `reference/retired-target`, naming
   the retired target and its successor value where it has one
-  (AC-SPECREF-002.6). Because this check emits `warning`, it makes
-  AC-SPEC-006.7's `--strict` boundary reachable end to end.
+  (AC-SPECREF-002-6). Because this check emits `warning`, it makes
+  AC-SPEC-006-7's `--strict` boundary reachable end to end.
 - WHEN the profile registers a pairing and the resolved target does not
   declare the counterpart naming back, the check SHALL report a finding
   of severity `error` under `reference/pairing-incomplete` against both
-  documents (AC-SPECREF-002.5). The finding against the declaring
+  documents (AC-SPECREF-002-5). The finding against the declaring
   document is at the declared value's span; the finding against the
   target is at the span of its frontmatter block, because an absent
   property has no position of its own.
@@ -411,13 +411,13 @@ which CHK reports.
   reference-bearing property and the resolved document declares a
   different `type`, the check SHALL report a finding of severity `error`
   under `reference/type-mismatch`, naming the property, the type
-  expected and the type the target declares (AC-SPECREF-002.10).
+  expected and the type the target declares (AC-SPECREF-002-10).
 - WHERE a check's registration is empty — no pairing registered, no
   typed reference — the check SHALL still be requested by a run that
   requests it.
 - WHERE such a check is requested, its outcome SHALL be `passed` rather
   than `not-requested`. "The profile registers no pairing" and "the
-  pairing check did not run" are different facts, and AC-SPEC-006.9
+  pairing check did not run" are different facts, and AC-SPEC-006-9
   exists to keep them apart.
 
 **Anchors:** `cli/core/corpus/check.go`; `cli/core/finding/finding.go`;
@@ -438,22 +438,22 @@ direction into a corpus lookup and the result into stdout.
 
 - The command surface SHALL expose a `refs` subcommand taking one slug,
   returning by default every corpus member whose body or registered
-  frontmatter properties reference it (AC-SPECREF-003.1), and returning
+  frontmatter properties reference it (AC-SPECREF-003-1), and returning
   the documents that slug references instead when `--outbound` is given
-  (AC-SPECREF-003.2).
+  (AC-SPECREF-003-2).
 - `refs --json` SHALL emit each returned reference with its file path
-  and span (AC-SPECREF-003.3).
+  and span (AC-SPECREF-003-3).
 - `refs` SHALL open the corpus warm and answer within the budget
-  AC-SPEC-009.1 sets for a corpus query (AC-SPECREF-003.4).
+  AC-SPEC-009-1 sets for a corpus query (AC-SPECREF-003-4).
 - WHEN no corpus member references the named slug, `refs` SHALL report
-  that and exit zero (AC-SPECREF-003.5).
+  that and exit zero (AC-SPECREF-003-5).
 - WHEN no corpus member declares the named slug at all, `refs` SHALL
   report that distinctly from the case above.
 - WHEN the named slug is undeclared, `refs` SHALL exit zero, matching
-  the contract `slug-exists` sets in AC-SPEC-007.2.
+  the contract `slug-exists` sets in AC-SPEC-007-2.
 - `refs` SHALL appear in the subcommand listing with its own flags,
   derived from the same declaration that defines it, per the container's
-  Change guidance (AC-SPEC-011.5).
+  Change guidance (AC-SPEC-011-5).
 - The command surface SHALL declare the three new rule identifiers to the
   run report, so `--only` names them and `--strict` reaches the
   `reference/retired-target` warning.
@@ -461,7 +461,7 @@ direction into a corpus lookup and the result into stdout.
   rejects, the command surface SHALL report each defect as a finding
   naming the offending key, positioned at the `[profile].name` value in
   `specs.toml` — the only file position a compiled-in registration has
-  (AC-SPECREF-004.3).
+  (AC-SPECREF-004-3).
 - IF a registration defect is reported, THEN the command surface SHALL
   NOT fall back to a default for the offending key.
 
@@ -521,7 +521,7 @@ under `cli/testdata/cases/`; `scripts/regenerate-cli-snapshots.sh`.
   takes exactly that decision and MODEL implements it. Grooming blocks
   the issue on the MODEL work order; the Definition of done closes it
   against the ADR.
-- **Subsumed by LIFE**: AC-SPEC-006.7 is declared
+- **Subsumed by LIFE**: AC-SPEC-006-7 is declared
   at `integration` but unreachable, because no registered check emits
   `warning`. `reference/retired-target` is the first that does, so a
   snapshot case can reach the `--strict` boundary. The issue is
@@ -533,7 +533,7 @@ under `cli/testdata/cases/`; `scripts/regenerate-cli-snapshots.sh`.
   on that issue nor resolves it. The boundary: nothing in these deltas may
   reach a reference-bearing value through `IndexEntry.frontmatter`,
   because the envelope carries neither the per-type properties nor the
-  spans AC-SPECREF-001.7 requires.
+  spans AC-SPECREF-001-7 requires.
 - **Out-of-scope** (deferred follow-up): "ADR:
   index schema and versioning." [[adr-018]] settles the reference shape
   only. Promotion of the index to a contract document with a formal
@@ -636,34 +636,34 @@ checks; LIFE = lifecycle and relational checks; CMD = Command Surface in
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-SPECREF-001.1 | **REX (proves)**, MODEL | unit |
-| AC-SPECREF-001.2 | **REX (proves)** | unit |
-| AC-SPECREF-001.3 | **RES (proves)**, MODEL | unit |
-| AC-SPECREF-001.4 | **REX (proves)** | unit |
-| AC-SPECREF-001.5 | **REX (proves)**, MODEL | unit |
-| AC-SPECREF-001.6 | **RES (proves)**, CMD | integration |
-| AC-SPECREF-001.7 | **REX (proves)**, PREG, MODEL | unit |
-| AC-SPECREF-002.1 | **CHK (proves)**, RES | unit |
-| AC-SPECREF-002.2 | **RES (proves)**, REX | unit |
-| AC-SPECREF-002.3 | **CHK (proves)**, REX, PREG | unit |
-| AC-SPECREF-002.5 | **LIFE (proves)**, XPT | unit |
-| AC-SPECREF-002.6 | **LIFE (proves)**, PREG | unit |
-| AC-SPECREF-002.7 | **RES (proves)**, CHK | unit |
-| AC-SPECREF-002.8 | **RES (proves)** | unit |
-| AC-SPECREF-002.9 | **CHK (proves)**, CMD | case + unit |
-| AC-SPECREF-002.10 | **LIFE (proves)**, PREG | unit |
-| AC-SPECREF-002.11 | **CHK (proves)**, LIFE, CMD | case + unit |
-| AC-SPECREF-002.13 | **CMD (proves)**, CHK | integration |
-| AC-SPECREF-003.1 | **CMD (proves)**, RES | integration |
-| AC-SPECREF-003.2 | **CMD (proves)**, RES | integration |
-| AC-SPECREF-003.3 | **CMD (proves)**, MODEL | integration |
-| AC-SPECREF-003.4 | **CMD (proves)**, RES | unit † |
-| AC-SPECREF-003.5 | **CMD (proves)** | integration |
-| AC-SPECREF-004.1 | **XPT (proves)**, MODEL, PREG | unit |
-| AC-SPECREF-004.2 | **PREG (proves)** | unit |
-| AC-SPECREF-004.3 | **CMD (proves)**, XPT | unit † |
+| AC-SPECREF-001-1 | **REX (proves)**, MODEL | unit |
+| AC-SPECREF-001-2 | **REX (proves)** | unit |
+| AC-SPECREF-001-3 | **RES (proves)**, MODEL | unit |
+| AC-SPECREF-001-4 | **REX (proves)** | unit |
+| AC-SPECREF-001-5 | **REX (proves)**, MODEL | unit |
+| AC-SPECREF-001-6 | **RES (proves)**, CMD | integration |
+| AC-SPECREF-001-7 | **REX (proves)**, PREG, MODEL | unit |
+| AC-SPECREF-002-1 | **CHK (proves)**, RES | unit |
+| AC-SPECREF-002-2 | **RES (proves)**, REX | unit |
+| AC-SPECREF-002-3 | **CHK (proves)**, REX, PREG | unit |
+| AC-SPECREF-002-5 | **LIFE (proves)**, XPT | unit |
+| AC-SPECREF-002-6 | **LIFE (proves)**, PREG | unit |
+| AC-SPECREF-002-7 | **RES (proves)**, CHK | unit |
+| AC-SPECREF-002-8 | **RES (proves)** | unit |
+| AC-SPECREF-002-9 | **CHK (proves)**, CMD | case + unit |
+| AC-SPECREF-002-10 | **LIFE (proves)**, PREG | unit |
+| AC-SPECREF-002-11 | **CHK (proves)**, LIFE, CMD | case + unit |
+| AC-SPECREF-002-13 | **CMD (proves)**, CHK | integration |
+| AC-SPECREF-003-1 | **CMD (proves)**, RES | integration |
+| AC-SPECREF-003-2 | **CMD (proves)**, RES | integration |
+| AC-SPECREF-003-3 | **CMD (proves)**, MODEL | integration |
+| AC-SPECREF-003-4 | **CMD (proves)**, RES | unit † |
+| AC-SPECREF-003-5 | **CMD (proves)** | integration |
+| AC-SPECREF-004-1 | **XPT (proves)**, MODEL, PREG | unit |
+| AC-SPECREF-004-2 | **PREG (proves)** | unit |
+| AC-SPECREF-004-3 | **CMD (proves)**, XPT | unit † |
 
-AC-SPECREF-002.9 and AC-SPECREF-002.11 carry both, and the pairing is
+AC-SPECREF-002-9 and AC-SPECREF-002-11 carry both, and the pairing is
 the point. The snapshot cases `check-path-reference-elsewhere` and
 `check-path` prove the *reporting* contract from a static input corpus —
 a referrer whose links are already broken is reported by a check of
@@ -679,9 +679,9 @@ tests in `cli/specs/check_path_e2e_test.go`).
 the state each one is about can't be staged from a case's input corpus. A
 snapshot case is pure data by [[testing-standards]]'s own harness-independence
 rule, so it has no way to plant that state.
-AC-SPECREF-003.4 needs a warm-served row no document carries
+AC-SPECREF-003-4 needs a warm-served row no document carries
 (`TestAWarmCorpusServesTheGraphFromThePersistedIndex`).
-AC-SPECREF-004.3 needs a profile whose registration is defective, and a
+AC-SPECREF-004-3 needs a profile whose registration is defective, and a
 profile is compiled in rather than authored in the corpus
 (`TestLoadReportsARegistrationDefectAtProfileNamePosition`). Both
 fall under [[testing-standards]]'s note that index content, corpus
@@ -763,7 +763,7 @@ carries no such criterion, and whether retirement should imply a successor for
 some document types is left to a future revision. The half worth keeping needs
 no criterion of its own: `superseded_by` is a registered reference-bearing
 property, so a successor naming no corpus member is already an error under
-AC-SPECREF-002.3.
+AC-SPECREF-002-3.
 
 ## References
 

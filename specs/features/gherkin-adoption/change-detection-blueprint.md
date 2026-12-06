@@ -163,7 +163,7 @@ that build their repository at test time replace them.
   sides, and the CRLF normalization on its read path that makes a blob's
   bytes hash the same as the checked-out file's.
 - [[module-document-core#Gherkin]] — the criterion content hash that
-  ignores position, which AC-GHK-008.2 rests on.
+  ignores position, which AC-GHK-008-2 rests on.
 - [[module-spec-profile]] — the feature tag registration that decides
   which blocks hold criteria, the same on both sides.
 
@@ -201,15 +201,15 @@ DIFF = change listing delta in [[container-spec-cli]].
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-GHK-008.1 | BASE, **DIFF (proves)** | e2e |
-| AC-GHK-008.2 | **DIFF (proves)**, BASE | e2e |
-| AC-GHK-008.3 | **DIFF (proves)**, BASE | e2e |
-| AC-GHK-008.4 | **BASE (proves)**, DIFF | unit |
-| AC-GHK-008.5 | **BASE (proves)**, DIFF | unit |
-| AC-GHK-008.6 | **DIFF (proves)** | e2e |
-| AC-GHK-008.7 | **DIFF (proves)** | e2e |
-| AC-GHK-008.8 | **DIFF (proves)** | e2e |
-| AC-GHK-008.9 | BASE, **DIFF (proves)** | e2e |
+| AC-GHK-008-1 | BASE, **DIFF (proves)** | e2e |
+| AC-GHK-008-2 | **DIFF (proves)**, BASE | e2e |
+| AC-GHK-008-3 | **DIFF (proves)**, BASE | e2e |
+| AC-GHK-008-4 | **BASE (proves)**, DIFF | unit |
+| AC-GHK-008-5 | **BASE (proves)**, DIFF | unit |
+| AC-GHK-008-6 | **DIFF (proves)** | e2e |
+| AC-GHK-008-7 | **DIFF (proves)** | e2e |
+| AC-GHK-008-8 | **DIFF (proves)** | e2e |
+| AC-GHK-008-9 | BASE, **DIFF (proves)** | e2e |
 
 ## Key decisions
 

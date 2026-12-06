@@ -58,7 +58,7 @@ type Options struct {
 // [references.Resolve] — since this package answers only where a
 // corpus-resolved reference should point, not whether it reaches the
 // corpus. Every reference is settled in this one pass and every finding is
-// returned, never just the first (AC-SPECMD-002.5).
+// returned, never just the first (AC-SPECMD-002-5).
 //
 // targets is aligned with refs by index: nil at i where refs[i] settled no
 // target — an unmapped or unresolved citation — the settled target
@@ -79,16 +79,16 @@ func Resolve(refs []specmodel.Reference, options Options) (targets []*string, fi
 // the order the checks below run:
 //
 //   - an anchor-only citation reaching a heading of the document being
-//     rewritten settles on that fragment alone (AC-SPECMD-001.8), ahead
+//     rewritten settles on that fragment alone (AC-SPECMD-001-8), ahead
 //     of the map because an empty slug names no corpus document a map
 //     could cover;
 //   - a mapped slug wins outright, whether or not it also names a corpus
-//     document (AC-SPECMD-005.5), and raises nothing;
+//     document (AC-SPECMD-005-5), and raises nothing;
 //   - otherwise a slug naming no corpus document raises links/unresolved
 //     and settles no target — reached only when the map did not cover it,
 //     since a mapped slug has already returned;
 //   - otherwise a corpus-resolved slug raises links/unmapped when a map
-//     was given and simply omits it (AC-SPECMD-006.3), and derives its
+//     was given and simply omits it (AC-SPECMD-006-3), and derives its
 //     target from the corpus when no map was given at all — never both.
 func resolveOne(ref specmodel.Reference, options Options) (*string, *specmodel.Finding) {
 	fragment := anchorFragment(ref)
@@ -130,13 +130,13 @@ func resolveOne(ref specmodel.Reference, options Options) (*string, *specmodel.F
 //
 // The text the fragment is derived FROM is the resolved heading's, not
 // the anchor's, wherever the anchor resolved to a heading
-// (AC-SPECMD-001.3). The two agree wherever an anchor names a heading in
+// (AC-SPECMD-001-3). The two agree wherever an anchor names a heading in
 // full; where they differ it is the heading that a reader following the
 // emitted link has to land on, so the anchor as authored would emit a
 // fragment matching nothing. Every other anchor resolution — no heading,
 // several, or a target whose headings were never recorded — and an
 // absent resolution alike fall back to the anchor as the author wrote it
-// (AC-SPECMD-001.7), which keeps the rewrite total and the copy no worse
+// (AC-SPECMD-001-7), which keeps the rewrite total and the copy no worse
 // than the source it was made from.
 //
 // The derivation itself is [markdown.Identifier], the one the Markdown
@@ -161,9 +161,9 @@ func anchorFragment(ref specmodel.Reference) string {
 // relativeTo returns target's path relative to fromDir, both taken and
 // returned as repository-relative, forward-slashed paths: one `..` per
 // directory level climbed above the shared prefix, then target's own
-// remaining components unchanged (AC-SPECMD-006.2) — with no further
+// remaining components unchanged (AC-SPECMD-006-2) — with no further
 // normalization, so a target beside fromDir comes back bare rather than
-// `./`-prefixed (AC-SPECMD-006.1).
+// `./`-prefixed (AC-SPECMD-006-1).
 func relativeTo(fromDir, target string) string {
 	from := dirParts(fromDir)
 	to := strings.Split(path.Clean(target), "/")

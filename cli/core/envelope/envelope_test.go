@@ -151,7 +151,7 @@ func TestEncodeRefusesANilVariant(t *testing.T) {
 // the vocabulary — is named by the decode error, with the value as
 // written, so the failure can be located at that property.
 //
-// AC: AC-SPEC-003.6, AC-SPEC-006.1
+// AC: AC-SPEC-003-6, AC-SPEC-006-1
 func TestADecodeFailureNamesTheOffendingProperty(t *testing.T) {
 	raw := []byte(`{"type":"adr","title":"T","description":"D","slug":"adr-001","status":"actve"}`)
 	_, err := Decode(raw)
@@ -167,7 +167,7 @@ func TestADecodeFailureNamesTheOffendingProperty(t *testing.T) {
 // A parsed member holds a slug over a recovered one whatever their paths;
 // between two of a kind, the first in path order holds it.
 //
-// AC: AC-SPEC-003.7
+// AC: AC-SPEC-003-7
 func TestHoldsSlugOverPrefersAParsedMemberThenPathOrder(t *testing.T) {
 	recovered := "adr-001"
 	parsed := func(path string) specmodel.IndexEntry {

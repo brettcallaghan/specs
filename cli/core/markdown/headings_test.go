@@ -16,7 +16,7 @@ import (
 // its level and its text as authored, and each with the span of the
 // content beneath it.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestEveryHeadingIsReturnedInDocumentOrderWithItsSectionSpan(t *testing.T) {
 	body := []byte("# Top\n\nintro\n\n## Middle\n\nbody\n\n### Deep\n\nleaf\n")
 
@@ -57,7 +57,7 @@ func TestEveryHeadingIsReturnedInDocumentOrderWithItsSectionSpan(t *testing.T) {
 // deeper heading is content within the section rather than the end of it,
 // and the last heading's section runs to the end of the document.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestASectionEndsAtTheNextHeadingOfTheSameOrAHigherLevel(t *testing.T) {
 	body := []byte("## First\n\na\n\n### Nested\n\nb\n\n## Second\n\nc\n")
 
@@ -86,7 +86,7 @@ func TestASectionEndsAtTheNextHeadingOfTheSameOrAHigherLevel(t *testing.T) {
 // A heading that stands over nothing carries an empty span rather than an
 // absent one.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAHeadingWithNoContentBeneathItCarriesAnEmptySection(t *testing.T) {
 	body := []byte("# Only\n")
 
@@ -107,7 +107,7 @@ func TestAHeadingWithNoContentBeneathItCarriesAnEmptySection(t *testing.T) {
 // is not a heading, because only a markdown parser knows which regions
 // are not to be scanned.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAHeadingInsideAFencedBlockOrACodeSpanIsNotReported(t *testing.T) {
 	// The code span opens the line, so its content is the only thing on
 	// that line that could be mistaken for a heading.
@@ -125,7 +125,7 @@ func TestAHeadingInsideAFencedBlockOrACodeSpanIsNotReported(t *testing.T) {
 
 // A document with no heading yields an empty result rather than an error.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestADocumentWithNoHeadingYieldsAnEmptyResult(t *testing.T) {
 	body := []byte("Just prose.\n\nAnd more of it.\n")
 
@@ -142,7 +142,7 @@ func TestADocumentWithNoHeadingYieldsAnEmptyResult(t *testing.T) {
 // heading's position carries the line and column a report reads and
 // slices back to the text it covers.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestEverySpanIsComputedThroughSpans(t *testing.T) {
 	body := []byte("intro\n\n## Heading\n\nbody\n")
 
@@ -171,7 +171,7 @@ func TestEverySpanIsComputedThroughSpans(t *testing.T) {
 // A heading underlined rather than prefixed is a heading, and its
 // underline belongs to the heading rather than to the section beneath it.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAnUnderlinedHeadingCarriesItsUnderlineInThePositionSpan(t *testing.T) {
 	body := []byte("Underlined\n==========\n\nbody\n")
 
@@ -194,7 +194,7 @@ func TestAnUnderlinedHeadingCarriesItsUnderlineInThePositionSpan(t *testing.T) {
 // The text is recorded as authored: the markers that open and close the
 // line are not part of the heading's name.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestTheTextIsRecordedAsAuthoredWithoutItsMarkers(t *testing.T) {
 	body := []byte("## Closed as well ##\n\nbody\n")
 
@@ -212,7 +212,7 @@ func TestTheTextIsRecordedAsAuthoredWithoutItsMarkers(t *testing.T) {
 // every character that is not a letter, digit, hyphen, underscore or
 // space removed and each remaining space replaced by a hyphen.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestTheHeadingIdentifierIsDerivedFromTheRenderedInlineContent(t *testing.T) {
 	cases := []struct {
 		text string
@@ -241,7 +241,7 @@ func TestTheHeadingIdentifierIsDerivedFromTheRenderedInlineContent(t *testing.T)
 // The derivation is a pure function of the text and derives no positional
 // suffix, so two headings that read the same yield the same identifier.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestTheHeadingIdentifierIsPureAndDerivesNoPositionalSuffix(t *testing.T) {
 	body := []byte("## Overview\n\na\n\n## Overview\n\nb\n")
 
@@ -271,7 +271,7 @@ func TestTheHeadingIdentifierIsPureAndDerivesNoPositionalSuffix(t *testing.T) {
 // reads as a setext heading, so a search over the whole file reports the
 // entire block as a level-2 heading.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestASearchFromTheBodyOffsetLeavesTheFrontmatterBehind(t *testing.T) {
 	src := []byte("---\ntitle: Example\nslug: adr-001\n---\n\n# Real\n\nbody\n")
 	bodyAt := len("---\ntitle: Example\nslug: adr-001\n---\n")
@@ -313,7 +313,7 @@ func TestASearchFromTheBodyOffsetLeavesTheFrontmatterBehind(t *testing.T) {
 // marker as the heading's first character would make an ATX heading look
 // underlined and extend its Position over the line beneath it.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAPrefixedHeadingInsideAContainerBlockCoversOnlyItsOwnLine(t *testing.T) {
 	body := []byte("> ## A\n> ## B\n\ntail\n")
 
@@ -340,7 +340,7 @@ func TestAPrefixedHeadingInsideAContainerBlockCoversOnlyItsOwnLine(t *testing.T)
 // character would treat the heading as underlined, swallow the content
 // line into Position and leave the section without it.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAPrefixedHeadingInsideAListItemKeepsItsContentInTheSection(t *testing.T) {
 	body := []byte("- # Item\n  body line\n")
 
@@ -361,7 +361,7 @@ func TestAPrefixedHeadingInsideAListItemKeepsItsContentInTheSection(t *testing.T
 // underline belongs to the heading, so Position ends exactly where
 // Section begins.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAnUnderlinedHeadingInsideAContainerBlockKeepsItsUnderline(t *testing.T) {
 	body := []byte("> A\n> ---\n> body\n")
 
@@ -383,7 +383,7 @@ func TestAnUnderlinedHeadingInsideAContainerBlockKeepsItsUnderline(t *testing.T)
 // a "#" in the heading's own text for a marker. No two headings of any
 // body carry overlapping Position spans.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestNoTwoHeadingPositionsOverlapForAnyForm(t *testing.T) {
 	bodies := []string{
 		"# A\nbody\n",                 // plain prefixed
@@ -422,7 +422,7 @@ func TestNoTwoHeadingPositionsOverlapForAnyForm(t *testing.T) {
 // own text begins with "#" is prefixed, and an underlined heading whose
 // text contains one is underlined.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAHashInTheHeadingsOwnTextDoesNotChangeItsForm(t *testing.T) {
 	prefixed := []byte("## # Hashy\nbody\n")
 	found := markdown.Headings(prefixed)
@@ -451,7 +451,7 @@ func TestAHashInTheHeadingsOwnTextDoesNotChangeItsForm(t *testing.T) {
 // literal character of the heading's name rather than syntax. Two
 // numbered siblings that read the same therefore address differently.
 //
-// AC: AC-SPECSTR-003.2
+// AC: AC-SPECSTR-003-2
 func TestALeadingBlockMarkerIsPartOfTheHeadingsName(t *testing.T) {
 	cases := []struct {
 		text string
@@ -495,7 +495,7 @@ func TestALeadingBlockMarkerIsPartOfTheHeadingsName(t *testing.T) {
 // rather than retained, and a link's target still does not leak into the
 // identifier.
 //
-// AC: AC-SPECSTR-003.2
+// AC: AC-SPECSTR-003-2
 func TestInlineRenderingIsUnchangedByTheBlockMarkerRule(t *testing.T) {
 	cases := []struct {
 		text string

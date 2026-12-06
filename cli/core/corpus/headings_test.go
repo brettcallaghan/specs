@@ -41,7 +41,7 @@ func texts(headings []specmodel.Heading) []string {
 // document order, with the span of the content beneath each — and the
 // frontmatter block is not among them.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestABuiltCorpusCarriesEveryMembersHeadings(t *testing.T) {
 	repo := t.TempDir()
 	body := `---
@@ -105,7 +105,7 @@ what
 // A member whose frontmatter could not be parsed still carries its
 // headings: a heading is markdown and does not depend on an envelope.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAMemberWhoseFrontmatterFailedToParseStillCarriesItsHeadings(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-002.md", `---
@@ -137,7 +137,7 @@ status: approved
 // null one, so the emitted index compares byte for byte and a consumer
 // iterating it never distinguishes "empty" from "absent".
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAMemberWithNoHeadingCarriesAnEmptyCollection(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-003.md", `---
@@ -168,7 +168,7 @@ Just prose, and no heading anywhere.
 // Two builds over an unchanged corpus emit the same headings in the same
 // order, which is what keeps the emitted index byte-identical.
 //
-// AC: AC-SPEC-009.7
+// AC: AC-SPEC-009-7
 func TestHeadingsAreOrderedIdenticallyAcrossBuilds(t *testing.T) {
 	repo := t.TempDir()
 	for _, name := range []string{"adr-001", "adr-002", "adr-003"} {
@@ -214,7 +214,7 @@ status: approved
 // hash alone. A rebuild could not produce that heading, so an answer
 // carrying it can only have come from the file.
 //
-// AC: AC-SPECSTR-001.1
+// AC: AC-SPECSTR-001-1
 func TestAWarmCorpusAnswersForHeadingsWithoutReadingTheDocument(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))

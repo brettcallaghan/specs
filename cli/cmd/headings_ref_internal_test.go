@@ -13,7 +13,7 @@ import (
 	"github.com/brettcallaghan/specs/cli/core/corpus"
 )
 
-// AC: AC-SPECSTR-003.9, AC-SPECANCH-003.6
+// AC: AC-SPECSTR-003-9, AC-SPECANCH-003-6
 func TestEveryHeadingsMatchCarriesARefThatPastesBack(t *testing.T) {
 	configPath, err := filepath.Abs("../../specs.toml")
 	if err != nil {

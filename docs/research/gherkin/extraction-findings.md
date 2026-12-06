@@ -59,7 +59,7 @@ Verified against an FRD-shaped markdown document containing a
 
 ```json
 {
-  "ac_id": "AC-SPEC-003.5",
+  "ac_id": "AC-SPEC-003-5",
   "frd": "frd-spec-validation-cli",
   "req": "Metadata Conformance",
   "name": "Slug pattern mismatch names actual and expected",
@@ -83,7 +83,7 @@ Field provenance:
 
 | Field | Source |
 |---|---|
-| `ac_id` | the `Scenario` tag matching `^@AC-[A-Z0-9]+-[0-9]{3}\.[0-9]+$` |
+| `ac_id` | the `Scenario` tag matching `^@AC-[A-Z0-9]+-[0-9]{3}-[0-9]+$` |
 | `frd` | the `Feature`-level tag |
 | `req` | the enclosing `Feature.Name` (see the note below) |
 | `negative`, `manual`, `level` | `@negative`, `@manual`, `@level-*` tags |

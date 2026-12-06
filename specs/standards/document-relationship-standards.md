@@ -22,7 +22,7 @@ Their authority rests on a capability of the framework. The
 reference-integrity feature parses every `[[slug]]` link from a document's
 body and records the graph in the index **in both directions**, deriving
 each document's inbound edges from every other document's outbound ones
-([[frd-spec-reference-integrity]], AC-SPECREF-001.1 and AC-SPECREF-001.3).
+([[frd-spec-reference-integrity]], AC-SPECREF-001-1 and AC-SPECREF-001-3).
 It also exposes both directions to a query (AC-SPECREF-003). Because the
 reverse of every relationship is computed for free, a second copy of it,
 mirrored into a counterpart document's frontmatter, isn't redundancy that
@@ -41,7 +41,7 @@ An author SHALL NOT mirror a declared relationship in the counterpart
 document.
 
 **Rationale:** The index derives the reverse edge of anything declared
-(AC-SPECREF-001.3), so a mirrored declaration adds no information that the
+(AC-SPECREF-001-3), so a mirrored declaration adds no information that the
 tool can't compute. What it adds is a second site that must be edited in
 lockstep, and a way for the two to disagree. A relationship recorded in one
 authoritative place can't drift against itself.
@@ -54,7 +54,7 @@ frontmatter property.
 
 **Rationale:** `specs refs <slug>` answers "what points at this" from the
 same graph that answers "what does this point at"
-([[frd-spec-reference-integrity]], AC-SPECREF-003.1 and AC-SPECREF-003.2).
+([[frd-spec-reference-integrity]], AC-SPECREF-003-1 and AC-SPECREF-003-2).
 A document doesn't have to carry its own back-references for the reverse to
 be answerable.
 
@@ -199,7 +199,7 @@ check can only ever fail on work that the tool didn't need done.
 ## References
 
 - [[frd-spec-reference-integrity]] — records the reference graph in both
-  directions (AC-SPECREF-001.1, AC-SPECREF-001.3) and exposes the reverse
+  directions (AC-SPECREF-001-1, AC-SPECREF-001-3) and exposes the reverse
   as a query (AC-SPECREF-003); the capability these standards rest on
 - [[frd-spec-index]] — the index every relationship is derived
   into, and the artifact a consumer reads instead of re-deriving the graph

@@ -1,7 +1,7 @@
 // Tests for `feature` and `criterion`'s query surface that the snapshot
 // cases under cli/testdata/cases/ cannot express: the harness in
 // cli/cmd/snapshot_test.go can only compare what one run produces, and
-// AC-GHK-007.6 is a claim about a *second* run reading the persisted
+// AC-GHK-007-6 is a claim about a *second* run reading the persisted
 // index rather than re-walking the corpus — a case cannot stage "nothing
 // was re-walked", only a Go test can plant a record that exists solely
 // in the persisted index and prove it was served.
@@ -20,7 +20,7 @@ import (
 )
 
 // writeQueryFixture materializes a minimal corpus carrying one feature,
-// FEAT-QRY-001 with one criterion AC-QRY-001.1, under dir.
+// FEAT-QRY-001 with one criterion AC-QRY-001-1, under dir.
 func writeQueryFixture(t *testing.T, dir string) {
 	t.Helper()
 
@@ -49,7 +49,7 @@ Feature: Warm lookups
   I want a query answered from the persisted index
   So that it costs nothing beyond the index read
 
-  @AC-QRY-001.1
+  @AC-QRY-001-1
   Scenario: A lookup is served warm
     Given a warm index
     When a query runs
@@ -74,10 +74,10 @@ func plantedFeature() specmodel.Feature {
 		Source:       specmodel.NewFeatureSourceFeatureFile(specmodel.FeatureSourceFile{}),
 		Criteria: []specmodel.Criterion{
 			{
-				Id:          "AC-PLANTED-999.1",
+				Id:          "AC-PLANTED-999-1",
 				Path:        "docs/features/frd-warm.md",
 				FeatureId:   "FEAT-PLANTED-999",
-				Tags:        []string{"AC-PLANTED-999.1"},
+				Tags:        []string{"AC-PLANTED-999-1"},
 				Text:        "Given the index is warm\nWhen a query runs\nThen the planted record is returned",
 				Notation:    specmodel.CriterionNotationGherkin,
 				ContentHash: "sha256:0000000000000000000000000000000000000000000000000000000000000",
@@ -136,7 +136,7 @@ func runInFixture(t *testing.T, dir string, args []string) (int, string, string)
 	return exitCode, stdout.String(), stderr.String()
 }
 
-// AC: AC-GHK-007.6
+// AC: AC-GHK-007-6
 //
 // A first run has nowhere warm to read from, so it builds the corpus and
 // persists the result (openCorpus's existing best-effort write, the same
@@ -164,12 +164,12 @@ func TestFeatureQueryIsServedFromTheWarmIndexWithoutRewalking(t *testing.T) {
 		t.Fatalf("exit code = %d, want 0\nstderr: %s", exitCode, stderr)
 	}
 	if !strings.HasPrefix(stdout, "declared: true\nfeatures:\n") ||
-		!strings.Contains(stdout, "FEAT-PLANTED-999") || !strings.Contains(stdout, "AC-PLANTED-999.1") {
+		!strings.Contains(stdout, "FEAT-PLANTED-999") || !strings.Contains(stdout, "AC-PLANTED-999-1") {
 		t.Errorf("stdout = %q, want declared: true and the planted feature and its criterion; a re-walked corpus answers declared: false", stdout)
 	}
 }
 
-// AC: AC-GHK-007.6
+// AC: AC-GHK-007-6
 //
 // The same proof as [TestFeatureQueryIsServedFromTheWarmIndexWithoutRewalking],
 // for `criterion <id>`: the planted feature's nested criterion exists
@@ -188,11 +188,11 @@ func TestCriterionQueryIsServedFromTheWarmIndexWithoutRewalking(t *testing.T) {
 	}
 	plantFeature(t, indexPath, plantedFeature())
 
-	exitCode, stdout, stderr := runInFixture(t, dir, []string{"criterion", "AC-PLANTED-999.1"})
+	exitCode, stdout, stderr := runInFixture(t, dir, []string{"criterion", "AC-PLANTED-999-1"})
 	if exitCode != 0 {
 		t.Fatalf("exit code = %d, want 0\nstderr: %s", exitCode, stderr)
 	}
-	if !strings.HasPrefix(stdout, "declared: true\ncriteria:\n") || !strings.Contains(stdout, "AC-PLANTED-999.1") {
+	if !strings.HasPrefix(stdout, "declared: true\ncriteria:\n") || !strings.Contains(stdout, "AC-PLANTED-999-1") {
 		t.Errorf("stdout = %q, want declared: true and the planted criterion; a re-walked corpus answers declared: false", stdout)
 	}
 }

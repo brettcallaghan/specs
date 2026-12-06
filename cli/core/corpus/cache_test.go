@@ -108,7 +108,7 @@ func rendered(t *testing.T, index specmodel.SpecIndex) []byte {
 // The default destination is specs.json inside the configured spec root,
 // and the artifact written there is the index itself.
 //
-// AC: AC-SPEC-010.1
+// AC: AC-SPEC-010-1
 func TestIndexIsWrittenToSpecsJsonInTheSpecRootByDefault(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -142,7 +142,7 @@ func TestIndexIsWrittenToSpecsJsonInTheSpecRootByDefault(t *testing.T) {
 // its parent directories are created rather than being a precondition the
 // caller has to satisfy.
 //
-// AC: AC-SPEC-010.2
+// AC: AC-SPEC-010-2
 func TestOutputPathOptionWritesTheIndexWhereItNames(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -174,7 +174,7 @@ func TestOutputPathOptionWritesTheIndexWhereItNames(t *testing.T) {
 // default file exactly as it was — both when one is already there and
 // when none is.
 //
-// AC: AC-SPEC-010.3
+// AC: AC-SPEC-010-3
 func TestOutputPathDashWritesToStandardOutputAndLeavesTheDefaultFileUntouched(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -236,7 +236,7 @@ func TestOutputPathDashWritesToStandardOutputAndLeavesTheDefaultFileUntouched(t 
 // non-atomic writer would be caught by any read landing mid-write rather
 // than needing an unlucky one.
 //
-// AC: AC-SPEC-010.4
+// AC: AC-SPEC-010-4
 func TestFileReplacementIsAtomicUnderAConcurrentReader(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -356,7 +356,7 @@ func siblings(t *testing.T, dir, suffix string) []string {
 // alone. A rebuild could not produce that entry, so a query that finds it
 // can only have been answered from the file.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestAWarmIndexIsServedWithoutRewalkingTheCorpus(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -396,7 +396,7 @@ func TestAWarmIndexIsServedWithoutRewalkingTheCorpus(t *testing.T) {
 }
 
 // referenceEnvironmentEnv declares this machine to be the reference
-// environment [[frd-spec-index]]'s AC-SPEC-009.9 enforces the
+// environment [[frd-spec-index]]'s AC-SPEC-009-9 enforces the
 // FEAT-SPEC-009 latency targets in. Set it to any non-empty value there.
 //
 // Unset (the default) the targets are measured and reported, not
@@ -408,7 +408,7 @@ func TestAWarmIndexIsServedWithoutRewalkingTheCorpus(t *testing.T) {
 const referenceEnvironmentEnv = "SPEC_LATENCY_REFERENCE_ENVIRONMENT"
 
 // referenceEnvironment reports whether a measurement over target should
-// fail this run. See referenceEnvironmentEnv and AC-SPEC-009.9.
+// fail this run. See referenceEnvironmentEnv and AC-SPEC-009-9.
 func referenceEnvironment() bool {
 	return os.Getenv(referenceEnvironmentEnv) != ""
 }
@@ -416,7 +416,7 @@ func referenceEnvironment() bool {
 // reportLatency records one measurement against its target: always
 // logged, failing the run only in a reference environment.
 //
-// AC: AC-SPEC-009.9
+// AC: AC-SPEC-009-9
 func reportLatency(t *testing.T, what string, measured, target time.Duration) {
 	t.Helper()
 
@@ -435,7 +435,7 @@ func reportLatency(t *testing.T, what string, measured, target time.Duration) {
 // A query and a single-document check against a warm index for a
 // thousand-document corpus hold their latency targets.
 //
-// AC: AC-SPEC-009.1, AC-SPEC-009.2, AC-SPEC-009.9, AC-SPEC-010.5
+// AC: AC-SPEC-009-1, AC-SPEC-009-2, AC-SPEC-009-9, AC-SPEC-010-5
 func TestWarmQueriesAndChecksMeetTheirBudgets(t *testing.T) {
 	const (
 		documents   = 1000
@@ -526,7 +526,7 @@ func lifecycleBudgetProfile() corpus.Profile {
 // retiredTargetFindings/pairingIncompleteFindings calls in check.go —
 // rather than doing no relational work at all.
 //
-// AC: AC-SPEC-009.2
+// AC: AC-SPEC-009-2
 func TestWarmSingleDocumentCheckMeetsItsBudgetWithRelationalReferences(t *testing.T) {
 	const (
 		documents   = 1000
@@ -596,10 +596,10 @@ func percentile95(samples []time.Duration) time.Duration {
 // A fresh checkout is the case the whole content-hash decision exists
 // for: every file carries a new modification time and identical bytes,
 // and the index must still be served warm — otherwise the warm-index
-// budget of FEAT-SPEC-009.1 is never met in CI, where every checkout is
+// budget of AC-SPEC-009-1 is never met in CI, where every checkout is
 // fresh.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestAModificationTimeChangeWithIdenticalContentIsStillServedWarm(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -639,7 +639,7 @@ func TestAModificationTimeChangeWithIdenticalContentIsStillServedWarm(t *testing
 // rather than a workstation — is served warm too, because the hash is
 // taken over repository-relative paths and never over absolute ones.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestTheSameContentAtADifferentAbsolutePathIsServedWarm(t *testing.T) {
 	origin := t.TempDir()
 	write(t, origin, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -664,7 +664,7 @@ func TestTheSameContentAtADifferentAbsolutePathIsServedWarm(t *testing.T) {
 // An absent index rebuilds rather than failing, which is what makes
 // deleting the artifact always safe.
 //
-// AC: AC-SPEC-010.6
+// AC: AC-SPEC-010-6
 func TestAnAbsentIndexRebuilds(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -698,7 +698,7 @@ func TestAnAbsentIndexRebuilds(t *testing.T) {
 // different vocabulary. Each of them changes the index while some of them
 // leave every other file alone.
 //
-// AC: AC-SPEC-010.6
+// AC: AC-SPEC-010-6
 func TestAChangedInputRebuilds(t *testing.T) {
 	cases := []struct {
 		name   string
@@ -779,7 +779,7 @@ func TestAChangedInputRebuilds(t *testing.T) {
 // An index that records no input hash, or one written under a different
 // schema version, is rebuilt rather than trusted.
 //
-// AC: AC-SPEC-010.6
+// AC: AC-SPEC-010-6
 func TestAnIndexThatCannotBeTrustedRebuilds(t *testing.T) {
 	cases := map[string]func(index *specmodel.SpecIndex){
 		"no input hash":            func(index *specmodel.SpecIndex) { index.InputHash = nil },
@@ -830,7 +830,7 @@ func TestAnIndexThatCannotBeTrustedRebuilds(t *testing.T) {
 // duplicate slugs, an unparsable document, a document with no frontmatter
 // and one of an unknown type.
 //
-// AC: AC-SPEC-010.5, AC-SPEC-010.6
+// AC: AC-SPEC-010-5, AC-SPEC-010-6
 func TestOutputIsIdenticalWithAndWithoutAWarmIndex(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -929,7 +929,7 @@ func TestOutputIsIdenticalWithAndWithoutAWarmIndex(t *testing.T) {
 // that: a fingerprint that drifted from the build would either serve
 // stale indexes or never serve one at all.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestTheFingerprintMatchesTheHashTheBuildRecords(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", document("adr", "adr-001", "First"))
@@ -1051,7 +1051,7 @@ type: adr
 // document declares with an empty status, and a later Open serves it
 // warm rather than rebuilding on every invocation.
 //
-// AC: AC-SPEC-010.5
+// AC: AC-SPEC-010-5
 func TestAnIndexOverAMemberMissingARequiredEnumReadsBackAndIsServedWarm(t *testing.T) {
 	repo := t.TempDir()
 	write(t, repo, "specs/adrs/adr-001.md", missingStatusDocument)

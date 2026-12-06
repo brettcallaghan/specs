@@ -162,7 +162,7 @@
           "type": "object"
         }
       ],
-      "description": "What the anchor half of a reference resolved to.\n\nPresent on a `Reference` exactly when its anchor is present and its\ntarget is known: the slug half reached a corpus member, or the anchor\nnames no slug and resolves against the document containing the\nreference (AC-SPECANCH-002.6). Absent when the reference carries no\nanchor, and absent when the slug half is present and did not resolve —\nthe parent feature already reports that reference as broken, and an\nanchor finding on top of it would be a second finding for one mistake\n(AC-SPECANCH-002.8)."
+      "description": "What the anchor half of a reference resolved to.\n\nPresent on a `Reference` exactly when its anchor is present and its\ntarget is known: the slug half reached a corpus member, or the anchor\nnames no slug and resolves against the document containing the\nreference (AC-SPECANCH-002-6). Absent when the reference carries no\nanchor, and absent when the slug half is present and did not resolve —\nthe parent feature already reports that reference as broken, and an\nanchor finding on top of it would be a second finding for one mistake\n(AC-SPECANCH-002-8)."
     },
     "AnchorResolved": {
       "additionalProperties": false,
@@ -1436,8 +1436,8 @@
       "type": "object"
     },
     "CriterionId": {
-      "description": "The identifier of one acceptance criterion, as written in the tag that\ndeclares it.\n\nConstrained here rather than checked in code, because this is the join\nbetween three things that must agree: the criterion in a specification,\nthe citation a test carries, and the row a central store holds. The\npattern is the one the framework's acceptance-criterion traceability\nstandard already fixes, minus\nthe leading `@` that makes it a Gherkin tag — the identifier is the\nvalue, and the tag is only how it is written down.\n\nThe middle segments are the owning feature's code and number:\n`AC-GHK-001.1` belongs to the feature coded `GHK` numbered `001`. A\ncriterion record carries its feature's identifier as a property of its\nown besides, so a lookup of one criterion locates it without deriving\nanything.",
-      "pattern": "^AC-[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-[0-9]{3}\\.[0-9]+$",
+      "description": "The identifier of one acceptance criterion, as written in the tag that\ndeclares it.\n\nConstrained here rather than checked in code, because this is the join\nbetween three things that must agree: the criterion in a specification,\nthe citation a test carries, and the row a central store holds. The\npattern is the one the framework's acceptance-criterion traceability\nstandard already fixes, minus\nthe leading `@` that makes it a Gherkin tag — the identifier is the\nvalue, and the tag is only how it is written down.\n\nThe middle segments are the owning feature's code and number:\n`AC-GHK-001-1` belongs to the feature coded `GHK` numbered `001`. A\ncriterion record carries its feature's identifier as a property of its\nown besides, so a lookup of one criterion locates it without deriving\nanything.",
+      "pattern": "^AC-[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-[0-9]{3}-[0-9]+$",
       "type": "string"
     },
     "CriterionNotation": {
@@ -1893,7 +1893,7 @@
     },
     "FindingAmbiguousAnchor": {
       "additionalProperties": false,
-      "description": "An anchor whose identifier is the identifier of more than one heading of\nits target document.\n\nEvery matching heading is carried, not merely the count: the reader's\nnext step is to open one of them and rename it, and a finding naming\nonly \"two matches\" would send them back to the document to find what\nthis check already found (AC-SPECANCH-002.5).",
+      "description": "An anchor whose identifier is the identifier of more than one heading of\nits target document.\n\nEvery matching heading is carried, not merely the count: the reader's\nnext step is to open one of them and rename it, and a finding naming\nonly \"two matches\" would send them back to the document to find what\nthis check already found (AC-SPECANCH-002-5).",
       "properties": {
         "anchor": {
           "description": "The anchor as authored, without normalization.",
@@ -3096,7 +3096,7 @@
     },
     "FindingUnresolvedAnchor": {
       "additionalProperties": false,
-      "description": "An anchor that names no heading of its target document.\n\nRecorded once the target's slug has resolved and its headings are\nknown — a reference whose slug does not resolve at all is the parent\nfeature's own unresolved-reference finding, and this variant adds\nnothing to it (AC-SPECANCH-002.1, AC-SPECANCH-002.8). The anchor is\ncarried as authored, matching how the index records it, so the finding\nneeds no further lookup to quote the text a fix has to edit.",
+      "description": "An anchor that names no heading of its target document.\n\nRecorded once the target's slug has resolved and its headings are\nknown — a reference whose slug does not resolve at all is the parent\nfeature's own unresolved-reference finding, and this variant adds\nnothing to it (AC-SPECANCH-002-1, AC-SPECANCH-002-8). The anchor is\ncarried as authored, matching how the index records it, so the finding\nneeds no further lookup to quote the text a fix has to edit.",
       "properties": {
         "anchor": {
           "description": "The anchor as authored, without normalization.",
@@ -3349,7 +3349,7 @@
       "description": "One corpus member in the index: where it lives and what its frontmatter\ndeclares.\n\nThe entry is deliberately additive. It carries the path, the frontmatter\nenvelope, and the document's structure — its headings and the record\nblocks attached to the document rather than to any heading — and later\nfeatures attach further properties under the same `schema_version`.",
       "properties": {
         "frontmatter": {
-          "description": "The member's parsed frontmatter: every property its document type\ndefines, not only the envelope every type shares (AC-SPEC-002.1).\n\nAbsent exactly when `parse_error` is present: a document whose\nfrontmatter could not be parsed is still indexed, but it has no parsed\nfrontmatter to carry.",
+          "description": "The member's parsed frontmatter: every property its document type\ndefines, not only the envelope every type shares (AC-SPEC-002-1).\n\nAbsent exactly when `parse_error` is present: a document whose\nfrontmatter could not be parsed is still indexed, but it has no parsed\nfrontmatter to carry.",
           "oneOf": [
             {
               "$ref": "#/definitions/TypedFrontmatter"
@@ -3389,7 +3389,7 @@
           "type": "array"
         },
         "recovered_slug": {
-          "description": "The slug a member whose frontmatter failed to parse still states\nlegibly (AC-SPEC-003.7), recorded as declared by this member: references\nto it resolve, and the slug query answers it, as for a member that\nparsed.\n\nAbsent when `frontmatter` is present, whose envelope carries the slug,\nand when no slug is legible.",
+          "description": "The slug a member whose frontmatter failed to parse still states\nlegibly (AC-SPEC-003-7), recorded as declared by this member: references\nto it resolve, and the slug query answers it, as for a member that\nparsed.\n\nAbsent when `frontmatter` is present, whose envelope carries the slug,\nand when no slug is legible.",
           "type": [
             "string",
             "null"

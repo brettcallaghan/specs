@@ -48,7 +48,7 @@ func param(t *testing.T, s c4diagram.Statement, name string) string {
 	return arg.Value
 }
 
-// AC: AC-C4-DIAG-001.2
+// AC: AC-C4-DIAG-001-2
 func TestAQuotedArgumentKeepsItsCommasAndParentheses(t *testing.T) {
 	d := parseBlock(t, diagram(`Component(x, "X", "Go package (planned), internal", "desc")`))
 
@@ -67,7 +67,7 @@ func TestAQuotedArgumentKeepsItsCommasAndParentheses(t *testing.T) {
 	}
 }
 
-// AC: AC-C4-DIAG-004.1
+// AC: AC-C4-DIAG-004-1
 func TestPositionalAndNamedTagsAreReadAlike(t *testing.T) {
 	for _, statement := range []string{
 		`Rel(a, b, "Uses", "HTTP", "", "", "async+audited")`,

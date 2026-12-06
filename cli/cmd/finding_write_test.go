@@ -12,7 +12,7 @@ import (
 // platform reports: Windows reports that case as a missing path, which
 // is simulated here with fs.ErrNotExist.
 //
-// AC: AC-SPEC-010.1
+// AC: AC-SPEC-010-1
 func TestWriteErrorTextNamesADestinationBeneathAFile(t *testing.T) {
 	dir := t.TempDir()
 	file := filepath.Join(dir, "specs.toml")

@@ -486,23 +486,23 @@ Corpus delta (relationship and tag checks); DOC = Documentation delta.
 
 | AC | Satisfied by | Verified by |
 |----|--------------|-------------|
-| AC-C4-DIAG-001.1 | PARSE, FIND, **CHKN (proves)** | integration |
-| AC-C4-DIAG-001.2 | **PARSE (proves)**, CHKN | unit |
-| AC-C4-DIAG-001.3 | PARSE, FIND, **CHKN (proves)** | integration |
-| AC-C4-DIAG-001.4 | ELEM, **CHKN (proves)** | integration |
-| AC-C4-DIAG-002.1 | XPT, PREG, ELEM, **CHKN (proves)** | integration |
-| AC-C4-DIAG-002.2 | ELEM, **CHKN (proves)** | integration |
-| AC-C4-DIAG-002.3 | ELEM, FIND, **CHKN (proves)** | integration |
-| AC-C4-DIAG-002.4 | ELEM, FIND, **CHKN (proves)** | integration |
-| AC-C4-DIAG-002.5 | PARSE, ELEM, **CHKN (proves)** | integration |
-| AC-C4-DIAG-003.1 | PARSE, FIND, **CHKR (proves)** | integration |
-| AC-C4-DIAG-003.2 | PARSE, FIND, **CHKR (proves)** | integration |
-| AC-C4-DIAG-003.3 | DRAW, FIND, **CHKR (proves)** | integration |
-| AC-C4-DIAG-004.1 | **PARSE (proves)** | unit |
-| AC-C4-DIAG-004.2 | PARSE, FIND, **CHKR (proves)** | integration |
-| AC-C4-DIAG-004.3 | PARSE, FIND, **CHKR (proves)** | integration |
-| AC-C4-DIAG-004.4 | XPT, PREG, DRAW, **CHKR (proves)** | integration |
-| AC-C4-DIAG-004.5 | PARSE, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-001-1 | PARSE, FIND, **CHKN (proves)** | integration |
+| AC-C4-DIAG-001-2 | **PARSE (proves)**, CHKN | unit |
+| AC-C4-DIAG-001-3 | PARSE, FIND, **CHKN (proves)** | integration |
+| AC-C4-DIAG-001-4 | ELEM, **CHKN (proves)** | integration |
+| AC-C4-DIAG-002-1 | XPT, PREG, ELEM, **CHKN (proves)** | integration |
+| AC-C4-DIAG-002-2 | ELEM, **CHKN (proves)** | integration |
+| AC-C4-DIAG-002-3 | ELEM, FIND, **CHKN (proves)** | integration |
+| AC-C4-DIAG-002-4 | ELEM, FIND, **CHKN (proves)** | integration |
+| AC-C4-DIAG-002-5 | PARSE, ELEM, **CHKN (proves)** | integration |
+| AC-C4-DIAG-003-1 | PARSE, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-003-2 | PARSE, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-003-3 | DRAW, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-004-1 | **PARSE (proves)** | unit |
+| AC-C4-DIAG-004-2 | PARSE, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-004-3 | PARSE, FIND, **CHKR (proves)** | integration |
+| AC-C4-DIAG-004-4 | XPT, PREG, DRAW, **CHKR (proves)** | integration |
+| AC-C4-DIAG-004-5 | PARSE, FIND, **CHKR (proves)** | integration |
 
 ## Key decisions
 

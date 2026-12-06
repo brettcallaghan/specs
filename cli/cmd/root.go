@@ -54,10 +54,10 @@ type ioStreams struct {
 }
 
 // newRootCmd builds the command tree: index, check, slug-exists, next-id,
-// refs, links, feature, criterion, headings and list (AC-SPEC-011.1
-// through AC-SPEC-011.5, AC-SPECREF-003.1 through AC-SPECREF-003.5,
-// AC-SPECMD-005.1 through AC-SPECMD-005.10, AC-GHK-009.1,
-// AC-SPECLIST-004.1). refs and links are the growth FEAT-SPEC-011
+// refs, links, feature, criterion, headings and list (AC-SPEC-011-1
+// through AC-SPEC-011-5, AC-SPECREF-003-1 through AC-SPECREF-003-5,
+// AC-SPECMD-005-1 through AC-SPECMD-005-10, AC-GHK-009-1,
+// AC-SPECLIST-004-1). refs and links are the growth FEAT-SPEC-011
 // anticipated; feature is the gherkin-adoption blueprint's EMIT delta;
 // list is the corpus-listing blueprint's CMD delta. None renames or
 // repurposes a subcommand another delta established.
@@ -65,7 +65,7 @@ type ioStreams struct {
 // The root carries no Run of its own. Cobra's own default behavior for a
 // command with subcommands and no Run — print the usage, which lists
 // every subcommand with its one-line Short description — is exactly what
-// AC-SPEC-011.5 asks for on a bare invocation or --help, so nothing here
+// AC-SPEC-011-5 asks for on a bare invocation or --help, so nothing here
 // reimplements it.
 func newRootCmd(streams *ioStreams) *cobra.Command {
 	var configPath string
@@ -122,8 +122,8 @@ func newRootCmd(streams *ioStreams) *cobra.Command {
 // RepoRoot is derived from configPath's own directory rather than left
 // empty: [corpus.Options.RepoRoot] defaults to the spec root when unset,
 // which would report every path relative to the spec root rather than
-// the repository root and violate AC-SPEC-009.8. specs.toml's directory
-// is the repository root by definition (AC-SPEC-008.1), so this is
+// the repository root and violate AC-SPEC-009-8. specs.toml's directory
+// is the repository root by definition (AC-SPEC-008-1), so this is
 // resolution, not a policy decision this package is making on its own.
 func corpusOptions(cfg *Config, configPath string) (corpus.Options, error) {
 	absConfig, err := filepath.Abs(configPath)
@@ -141,7 +141,7 @@ func corpusOptions(cfg *Config, configPath string) (corpus.Options, error) {
 // openCorpus opens the corpus for opts at the default index location,
 // persisting the index when the open had to build one.
 //
-// The persisting is what makes AC-SPEC-010.5's own example true — "run
+// The persisting is what makes AC-SPEC-010-5's own example true — "run
 // twice in a row reads specs.json the second time". Until this existed
 // only `specs index` ever wrote the artifact, so a workflow of checks and
 // queries rebuilt from scratch every invocation and the warm path the
@@ -153,8 +153,8 @@ func corpusOptions(cfg *Config, configPath string) (corpus.Options, error) {
 // of them make the answer this command already computed any less
 // correct, and a query that failed because it could not update a cache
 // would be a worse tool than one that is merely slow, so a failed write
-// changes neither the exit status nor either stream (AC-SPEC-010.7).
-// AC-SPEC-010.4's atomic replace is [corpus.Write]'s, so a concurrent
+// changes neither the exit status nor either stream (AC-SPEC-010-7).
+// AC-SPEC-010-4's atomic replace is [corpus.Write]'s, so a concurrent
 // reader never sees a partial file.
 func openCorpus(opts corpus.Options) (*corpus.Corpus, error) {
 	dest := corpus.IndexPath(opts, "")

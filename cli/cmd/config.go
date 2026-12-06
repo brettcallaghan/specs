@@ -17,7 +17,7 @@ import (
 // Config is a fully resolved and checked specs.toml: exactly what
 // [[contract-specs-configuration]] says the resolved configuration
 // determines — the spec root, the workspace identifier, the activated
-// profile, and the resolved house conventions (AC-SPEC-008.2).
+// profile, and the resolved house conventions (AC-SPEC-008-2).
 //
 // [Load] returns a nil *Config whenever it also returns at least one
 // finding: [[contract-specs-configuration]]'s "SHALL NOT fall back to a
@@ -26,7 +26,7 @@ import (
 // everything except the offending key.
 type Config struct {
 	// SpecRoot is [workspace].root resolved to an absolute path relative
-	// to the directory containing specs.toml (AC-SPEC-008.1), so the spec
+	// to the directory containing specs.toml (AC-SPEC-008-1), so the spec
 	// root is correct regardless of the working directory Load is invoked
 	// from.
 	SpecRoot string
@@ -51,7 +51,7 @@ type Config struct {
 // failure with no file to carry a span into ("WHEN specs.toml is absent,
 // the CLI SHALL report every directory it searched and exit with the
 // environment-error status, and SHALL NOT infer a spec root" —
-// AC-SPEC-008.3). A caller reports it directly.
+// AC-SPEC-008-3). A caller reports it directly.
 type ErrConfigNotFound struct {
 	// Path is the location Load checked and found nothing at. It is set
 	// for a file --config named, and empty for a failed search.
@@ -60,7 +60,7 @@ type ErrConfigNotFound struct {
 	// set for a failed search, and empty for a file --config named.
 	Searched []string
 	// RepoRoot is the repository root the search stopped at, or empty
-	// where it ran to the filesystem root (AC-SPEC-008.9).
+	// where it ran to the filesystem root (AC-SPEC-008-9).
 	RepoRoot string
 }
 
@@ -85,7 +85,7 @@ func (e *ErrConfigNotFound) exitStatus() int { return statusEnvironment }
 // a profile from registry.
 //
 // Every defect specs.toml carries is reported as a finding in one run
-// (AC-SPEC-008.4) rather than Load stopping at the first — a TOML syntax
+// (AC-SPEC-008-4) rather than Load stopping at the first — a TOML syntax
 // error is the one exception, because BurntSushi/toml has no partial tree
 // to keep checking once parsing itself has failed. An unregistered
 // [profile].name is checked and reported independently of whether the
@@ -101,7 +101,7 @@ func (e *ErrConfigNotFound) exitStatus() int { return statusEnvironment }
 //
 // Once [profile].name resolves to a registered profile, Load also runs
 // [corpus.ValidateRegistration] against it and reports any defect as a
-// finding positioned at [profile].name (AC-SPECREF-004.3) — the one
+// finding positioned at [profile].name (AC-SPECREF-004-3) — the one
 // registration-level check that cannot be expressed as a specs.toml
 // schema constraint, because what it validates is the compiled-in
 // profile the name selected, not the text of the file itself.
@@ -165,7 +165,7 @@ func Load(path string, registry *Registry) (*Config, []specmodel.Finding, error)
 	// an undefined target type, a lifecycle status outside the profile's
 	// own vocabulary). [profile].name is the only place in specs.toml
 	// that selected this profile, so every defect is positioned there
-	// (AC-SPECREF-004.3), and — the same "never fall back to a default"
+	// (AC-SPECREF-004-3), and — the same "never fall back to a default"
 	// discipline this function's own doc comment states — a defect here
 	// means Load reports it and returns no Config, rather than resolving
 	// one that activates a registration known to be broken.
@@ -201,11 +201,11 @@ func resolveConventions(fromConfig *specmodel.ConventionsConfig, profileDefaults
 const configFileName = "specs.toml"
 
 // loadConfig resolves the configuration a command runs against: the file
-// --config named, read and searched for nowhere else (AC-SPEC-008.8), or,
+// --config named, read and searched for nowhere else (AC-SPEC-008-8), or,
 // where --config was not given, the nearest specs.toml found by
-// [discoverConfig] (AC-SPEC-008.7). It returns the path it loaded, which
+// [discoverConfig] (AC-SPEC-008-7). It returns the path it loaded, which
 // the caller hands on to [corpusOptions] so the paths that file declares
-// resolve beside it (AC-SPEC-008.1).
+// resolve beside it (AC-SPEC-008-1).
 //
 // A discovered path is written relative to the working directory: from
 // the directory holding specs.toml it is exactly "specs.toml", as an
@@ -232,18 +232,18 @@ func loadConfig(configPath string) (*Config, string, []specmodel.Finding, error)
 
 // discoverConfig searches workingDir and then each directory above it for
 // specs.toml, and returns the absolute path of the first one found, so
-// the nearest wins (AC-SPEC-008.7).
+// the nearest wins (AC-SPEC-008-7).
 //
 // The search stops after the repository root: the nearest directory
 // holding a .git entry, a directory in a clone and a file in a worktree
 // or submodule. Outside any repository it runs to the filesystem root
-// (AC-SPEC-008.9). The root is found by looking for .git rather than by
+// (AC-SPEC-008-9). The root is found by looking for .git rather than by
 // running git, because discovery runs on every invocation and must work
 // where git is not installed; [[adr-031]]'s git dependency is change
 // detection's alone.
 //
 // A search that finds nothing returns [*ErrConfigNotFound] naming every
-// directory it checked (AC-SPEC-008.3).
+// directory it checked (AC-SPEC-008-3).
 func discoverConfig(workingDir string) (string, error) {
 	dir, err := filepath.Abs(workingDir)
 	if err != nil {

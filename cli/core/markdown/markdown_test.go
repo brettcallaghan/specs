@@ -12,7 +12,7 @@ import (
 	"github.com/brettcallaghan/specs/cli/core/span"
 )
 
-// AC: AC-GHK-001.1
+// AC: AC-GHK-001-1
 func TestAFencedBlockTaggedWithARegisteredTagIsLocated(t *testing.T) {
 	body := []byte("Intro text.\n\n```gherkin\nFeature: Checkout\n```\n\nMore text.\n")
 
@@ -183,7 +183,7 @@ func TestAnIndentedFencedBlockIsStillLocated(t *testing.T) {
 
 // The Behavior bullet under MDS requires that an offset within a block's
 // content be reportable as an offset within the containing document by
-// adding the content's start (AC-GHK-004.2, AC-GHK-006.1 — verified where
+// adding the content's start (AC-GHK-004-2, AC-GHK-006-1 — verified where
 // those items consume this capability, per the item's Verification
 // timing note). Inner.Offset already is that content start, expressed in
 // document coordinates, so a caller adds it directly without this

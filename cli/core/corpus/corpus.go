@@ -32,7 +32,7 @@ import (
 // corpus on a case-sensitive one. Every other file — an emitted
 // specs.json beside the documents it describes, a README.rst, an image
 // — is passed over silently rather than recorded as an exclusion
-// (AC-SPEC-001.6): an exclusion is a statement that a file looked like a
+// (AC-SPEC-001-6): an exclusion is a statement that a file looked like a
 // specification and was not one, and only a markdown file can make that
 // claim.
 const candidateExtension = ".md"
@@ -50,7 +50,7 @@ const slugProperty = "slug"
 // Options configures one corpus build.
 type Options struct {
 	// RepoRoot is the directory every path this build emits is reported
-	// relative to — in the index and in findings alike (AC-SPEC-009.8).
+	// relative to — in the index and in findings alike (AC-SPEC-009-8).
 	//
 	// It is the directory holding the repository's configuration file,
 	// not the spec root: an index that reported paths relative to the
@@ -59,11 +59,11 @@ type Options struct {
 	RepoRoot string
 
 	// Root is the spec root: the one directory discovery walks, and the
-	// boundary no read crosses (AC-SPEC-001.5).
+	// boundary no read crosses (AC-SPEC-001-5).
 	Root string
 
 	// Workspace is the workspace identifier from configuration, declared
-	// once on the index (AC-SPEC-002.3) so that indexes emitted by
+	// once on the index (AC-SPEC-002-3) so that indexes emitted by
 	// several repositories merge into one graph without two documents
 	// that both declare `adr-001` colliding.
 	Workspace string
@@ -79,7 +79,7 @@ type Options struct {
 // It is built once and read many times. Nothing about a built corpus is
 // lazy — a query answers from memory — because the queries it serves are
 // asked one per process invocation and the walk that fills it is the
-// expensive part (AC-SPEC-009.3).
+// expensive part (AC-SPEC-009-3).
 //
 // A corpus served warm from a persisted index (see [Open]) is the one
 // exception: it holds the same index and answers the same queries, but
@@ -87,7 +87,7 @@ type Options struct {
 // caller asks for something only the source can answer — a slug's
 // position, or a schema check. That is what makes a single-document
 // check against a warm index cost one file rather than the corpus
-// (AC-SPEC-009.2).
+// (AC-SPEC-009-2).
 type Corpus struct {
 	repoRoot string
 	// specRoot is retained so that a corpus served warm can read one
@@ -167,7 +167,7 @@ type member struct {
 //
 // A file that cannot be read or whose frontmatter cannot be parsed is
 // recorded against itself and the rest of the corpus is still indexed
-// (AC-SPEC-002.4); Build returns an error only when the build as a whole
+// (AC-SPEC-002-4); Build returns an error only when the build as a whole
 // cannot start — no profile, no spec root, or a spec root that cannot be
 // opened.
 func Build(opts Options) (*Corpus, error) {
@@ -255,7 +255,7 @@ const (
 
 // scanSources walks specRoot and offers every source file to visit,
 // naming it in the form the index reports — relative to repoRoot and
-// forward-slashed on every platform (AC-SPEC-009.8).
+// forward-slashed on every platform (AC-SPEC-009-8).
 //
 // This is the only walk in the package. [Build] consumes it to assemble
 // the index and [Fingerprint] consumes it to hash the same bytes without
@@ -270,7 +270,7 @@ func scanSources(specRoot, repoRoot string, visit func(kind sourceKind, reported
 	// Every read of a candidate goes through this handle rather than
 	// through a bare os.ReadFile, so that a path which resolves outside
 	// the spec root is refused by the operating system rather than by a
-	// check this package would have to get right (AC-SPEC-001.5).
+	// check this package would have to get right (AC-SPEC-001-5).
 	root, err := os.OpenRoot(specRoot)
 	if err != nil {
 		return fmt.Errorf("corpus: opening the spec root: %w", err)
@@ -284,7 +284,7 @@ func scanSources(specRoot, repoRoot string, visit func(kind sourceKind, reported
 		// Only regular files are candidates. A symlink is deliberately
 		// not one: filepath.WalkDir does not descend into a symlinked
 		// directory, so refusing symlinked files as well means the walk
-		// has no way at all to leave the spec root (AC-SPEC-001.5).
+		// has no way at all to leave the spec root (AC-SPEC-001-5).
 		if d.IsDir() || !d.Type().IsRegular() {
 			return nil
 		}
@@ -342,13 +342,13 @@ func readUnder(root *os.Root, rel string) ([]byte, error) {
 
 // normalizeLineEndings rewrites every CRLF in src to a bare LF.
 //
-// This is what AC-SPEC-009.7 rests on. Git converts LF to CRLF in the
+// This is what AC-SPEC-009-7 rests on. Git converts LF to CRLF in the
 // working tree on Windows (`core.autocrlf`), so the *same commit* is a
 // different sequence of bytes there. Without this, every byte offset in
 // a span, and the content hash the warm-cache path compares, would move
 // with the checkout's line endings — and the same corpus would produce
 // different output on Windows than on Linux and macOS, which is exactly
-// what AC-SPEC-009.7 forbids.
+// what AC-SPEC-009-7 forbids.
 //
 // It is applied here, in [readUnder], rather than in each parser,
 // because [scanCandidates] is the only walk in the package: [Build] and
@@ -405,7 +405,7 @@ type builder struct {
 	// answers for it — the one [envelope.HoldsSlugOver] prefers among
 	// those declaring it — which is what makes the slug query
 	// case-insensitive in the same way duplicate detection is
-	// (AC-SPEC-003.4).
+	// (AC-SPEC-003-4).
 	alsoKnown map[string]int
 	// docs is every member's parsed frontmatter document, keyed by
 	// reported path, carried onto the built Corpus for Check to read.
@@ -420,7 +420,7 @@ type builder struct {
 	// position within that file.
 	features []specmodel.Feature
 	// failures is every Gherkin source that would not parse, recorded
-	// against its own file so the walk continues (AC-SPEC-002.4).
+	// against its own file so the walk continues (AC-SPEC-002-4).
 	failures []SourceFailure
 }
 
@@ -432,7 +432,7 @@ func (b *builder) visit(kind sourceKind, reported string, src []byte, readErr er
 	if kind == featureSource {
 		// A feature source is no candidate: it produces no entry and no
 		// exclusion whatever it holds, so membership is never consulted for
-		// it and AC-SPEC-001.6's silent pass-over stands.
+		// it and AC-SPEC-001-6's silent pass-over stands.
 		b.visitFeatureSource(reported, src, readErr)
 		return
 	}
@@ -462,11 +462,11 @@ func (b *builder) classify(reported string, src []byte) {
 		// The block is there and could not be read. That is a member with
 		// a recorded failure, not an exclusion: the file claimed to be a
 		// specification and the claim could not be checked
-		// (AC-SPEC-002.4).
+		// (AC-SPEC-002-4).
 		//
 		// One malformed line elsewhere in the block does not make a slug
 		// written correctly on its own line unreadable, so a legible one
-		// is still recorded as declared (AC-SPEC-003.7).
+		// is still recorded as declared (AC-SPEC-003-7).
 		headings, records := headingsOf(src, nil, b.recordTags)
 		recovered, at, found := frontmatter.TopLevelScalarAt(src, slugProperty)
 		entry := specmodel.IndexEntry{
@@ -479,7 +479,7 @@ func (b *builder) classify(reported string, src []byte) {
 		b.addEntry(entry, recoveredMember(entry, at))
 
 	case doc == nil:
-		// No frontmatter block at all (AC-SPEC-001.3).
+		// No frontmatter block at all (AC-SPEC-001-3).
 		b.index.Exclusions = append(b.index.Exclusions, specmodel.IndexExclusion{
 			Path:   reported,
 			Reason: specmodel.ExclusionReasonNoFrontmatter,
@@ -502,7 +502,7 @@ func (b *builder) classifyDocument(reported string, src []byte, doc *frontmatter
 		// A type the active profile does not define, or no type at all.
 		// Both are `unknown-type`, and the declared value is reported
 		// where there is one, so a reviewing agent can judge whether the
-		// profile or the document is wrong (AC-SPEC-001.4).
+		// profile or the document is wrong (AC-SPEC-001-4).
 		exclusion := specmodel.IndexExclusion{
 			Path:   reported,
 			Reason: specmodel.ExclusionReasonUnknownType,
@@ -520,9 +520,9 @@ func (b *builder) classifyDocument(reported string, src []byte, doc *frontmatter
 		// The block parsed as YAML and does not fit its document type —
 		// a status outside the vocabulary, a timestamp that is
 		// not one. Recorded against this member so the rest of the corpus
-		// still indexes (AC-SPEC-002.4).
+		// still indexes (AC-SPEC-002-4).
 		// The slug property parsed with the rest of the block, so a
-		// legible one is still recorded as declared (AC-SPEC-003.7).
+		// legible one is still recorded as declared (AC-SPEC-003-7).
 		headings, records := headingsOf(src, doc, b.recordTags)
 		entry := specmodel.IndexEntry{
 			Path:          reported,
@@ -633,7 +633,7 @@ func (b *builder) extractReferences(reported string, src []byte, doc *frontmatte
 // entry whose frontmatter failed to parse: the slug recovered from it,
 // placed at at, where one was legible, and the zero member otherwise.
 // A recovered slug collides with another member's exactly as a parsed one
-// would (AC-SPEC-003.3, AC-SPEC-003.7); the parse failure is a second,
+// would (AC-SPEC-003-3, AC-SPEC-003-7); the parse failure is a second,
 // separate finding. There is no parsed document to carry.
 func recoveredMember(entry specmodel.IndexEntry, at specmodel.Span) member {
 	if entry.RecoveredSlug == nil {
@@ -707,7 +707,7 @@ func (b *builder) finish(opts Options) *Corpus {
 
 	// The index records what it was built from, which is what lets a
 	// later invocation serve this same index warm instead of rebuilding
-	// (AC-SPEC-010.5).
+	// (AC-SPEC-010-5).
 	hash := b.hasher.sum(opts)
 	b.index.InputHash = &hash
 
@@ -732,10 +732,10 @@ func (b *builder) finish(opts Options) *Corpus {
 // position within that document.
 //
 // One rule serves two requirements. A document's outbound references come
-// out ordered by position, which is what AC-SPECREF-001.5 asks for, and
+// out ordered by position, which is what AC-SPECREF-001-5 asks for, and
 // the collection as a whole is a function of corpus content rather than
 // of the filesystem's iteration order, which is what makes the emitted
-// index byte-identical across platforms and across runs (AC-SPEC-009.7).
+// index byte-identical across platforms and across runs (AC-SPEC-009-7).
 //
 // Sorting by byte offset rather than by line and column is deliberate:
 // the offset is the authoritative extent of a span, and two references
@@ -758,7 +758,7 @@ func orderedReferences(refs []specmodel.Reference) []specmodel.Reference {
 // The same rule the reference collection is ordered by, for the same
 // reason: the order is a function of corpus content rather than of the
 // filesystem's iteration order, which is what makes the emitted index
-// byte-identical across platforms and across runs (AC-SPEC-009.7). Two
+// byte-identical across platforms and across runs (AC-SPEC-009-7). Two
 // features cannot begin at the same offset in the same file, so the order
 // is total.
 func orderedFeatures(features []specmodel.Feature) []specmodel.Feature {
@@ -782,10 +782,10 @@ func orderedFeatures(features []specmodel.Feature) []specmodel.Feature {
 //
 // The anchor-only form is the one reference whose target is not what its
 // slug half reached: its slug is empty and resolves to nothing, and the
-// document it points into is the one holding it (AC-SPECANCH-002.6). It
+// document it points into is the one holding it (AC-SPECANCH-002-6). It
 // is recorded inbound against that document, so that a query for what
 // reaches a heading answers with every reference that reaches it rather
-// than with every reference written somewhere else (AC-SPECREF-001.8).
+// than with every reference written somewhere else (AC-SPECREF-001-8).
 // Only where its anchor resolved: one that names no heading of its own
 // document reaches nothing and has one end like any other broken edge.
 //
@@ -808,10 +808,10 @@ func (c *Corpus) indexReferences() {
 }
 
 // duplicateSlugs reports every collision between two members' slugs,
-// compared without regard to letter case (AC-SPEC-003.4).
+// compared without regard to letter case (AC-SPEC-003-4).
 //
 // One finding is raised against each member of a colliding group naming
-// each other member of it (AC-SPEC-003.3), so that checking any one of
+// each other member of it (AC-SPEC-003-3), so that checking any one of
 // them surfaces the collision. For the two-document case the acceptance
 // criterion describes, that is exactly two findings; for a larger group
 // it is every ordered pair, because a member that named only one of its
@@ -900,7 +900,7 @@ func slugSpan(doc *frontmatter.Document) specmodel.Span {
 }
 
 // decodeFrontmatter converts a parsed block into the typed frontmatter an
-// index entry carries (AC-SPEC-002.1): the variant its declared type
+// index entry carries (AC-SPEC-002-1): the variant its declared type
 // selects, holding every property that type defines.
 //
 // The conversion runs through JSON because the generated records carry
@@ -914,7 +914,7 @@ func slugSpan(doc *frontmatter.Document) specmodel.Span {
 // A failure the decoder attributes to one property is located at that
 // property. Where the property's schema is an enum, allowed answers the
 // values it admits and the failure says so in full — the value, and every
-// value it could have been (AC-SPEC-003.6, AC-SPEC-006.1). allowed is
+// value it could have been (AC-SPEC-003-6, AC-SPEC-006-1). allowed is
 // called on that failure path only.
 func decodeFrontmatter(doc *frontmatter.Document, allowed func(property string) ([]string, bool)) (*specmodel.TypedFrontmatter, *specmodel.ParseError) {
 	raw, err := doc.JSON()
@@ -1007,7 +1007,7 @@ func (c *Corpus) Findings() []specmodel.Finding {
 // from the whole spec root and then narrowed, rather than the named file
 // being read alone, because a defect like a duplicate slug is a property
 // of the corpus and is invisible to a document read in isolation
-// (AC-SPEC-001.2).
+// (AC-SPEC-001-2).
 //
 // path may be absolute or repository-relative, and may use either
 // platform's separator.
@@ -1048,7 +1048,7 @@ func (c *Corpus) Document(path string) (*frontmatter.Document, bool) {
 // persisted index has parsed nothing, so it reads and parses the one file
 // asked for and remembers it — which is what keeps a single-document
 // check against a warm index proportional to that document rather than to
-// the corpus (AC-SPEC-009.2). A file that cannot be read or parsed is
+// the corpus (AC-SPEC-009-2). A file that cannot be read or parsed is
 // reported as absent, exactly as a member with a recorded parse error is.
 func (c *Corpus) document(reported string) (*frontmatter.Document, bool) {
 	c.docsMu.Lock()
@@ -1070,7 +1070,7 @@ func (c *Corpus) document(reported string) (*frontmatter.Document, bool) {
 }
 
 // Source returns the bytes of one file beneath the spec root as the walk
-// reads them — through the same containment (AC-SPEC-001.5) and with the
+// reads them — through the same containment (AC-SPEC-001-5) and with the
 // same line-ending normalization — so every span the index records
 // addresses them.
 //
@@ -1082,7 +1082,7 @@ func (c *Corpus) Source(path string) ([]byte, error) {
 }
 
 // readSource reads one file named in reported form, through the same
-// os.Root containment the walk reads under (AC-SPEC-001.5).
+// os.Root containment the walk reads under (AC-SPEC-001-5).
 func (c *Corpus) readSource(reported string) ([]byte, error) {
 	rel, err := filepath.Rel(c.specRoot, filepath.Join(c.repoRoot, filepath.FromSlash(reported)))
 	if err != nil {
@@ -1113,7 +1113,7 @@ func (c *Corpus) readDocument(reported string) (*frontmatter.Document, error) {
 }
 
 // Slug reports whether a corpus member declares the given slug and, if
-// one does, returns its entry — the query AC-SPEC-007.2 defines.
+// one does, returns its entry — the query AC-SPEC-007-2 defines.
 //
 // The comparison ignores letter case, the same way duplicate detection
 // does: a corpus cannot hold `frd-checkout` and `FRD-Checkout` as
@@ -1198,7 +1198,7 @@ func stringProperty(doc *frontmatter.Document, name string) (string, bool) {
 
 // legible returns a recovered slug for the index, or nil where none was
 // found or what was found is blank: a slug is legible only as a
-// non-empty string scalar (AC-SPEC-003.7).
+// non-empty string scalar (AC-SPEC-003-7).
 func legible(value string, found bool) *string {
 	value = strings.TrimSpace(value)
 	if !found || value == "" {
