@@ -60,7 +60,7 @@ Blueprint grooming:
 - [ ] 3. Serialized to the detected backend; findings protocol vendored
 - [ ]    Beads backend: groom-beads finishing pass run over the epic's children
 - [ ] 4. Blueprint status set to in-progress; plan location recorded
-- [ ] 5. Retro offered (document lens, and skill lens if this skill misled)
+- [ ] 5. Retro offered
 ```
 
 ## Phase 1 — Readiness Gate
@@ -341,11 +341,5 @@ Grooming is the first downstream exercise of the blueprint, so it is
 the moment retro evidence exists. WHEN Phase 3 completes — or WHEN
 Phase 1 bounced the blueprint (every bounced gap is a finding about
 the authoring side) — offer to run the `retro-spec` skill on the
-blueprint, its FRD, and the skills and templates that produced them.
+blueprint and its FRD.
 The human accepts or declines; never run the retro unprompted.
-
-That offer is the **document lens** (`retro-spec`, project specs). If
-`groom-feature-blueprint` itself misled you — a step here, the
-readiness gate, or a prescribed script — also offer to run
-`retro-skill` on `groom-feature-blueprint` for the **skill lens**. A
-clean run needs nothing.

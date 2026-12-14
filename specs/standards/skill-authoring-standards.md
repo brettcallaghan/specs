@@ -417,7 +417,7 @@ A skill SHALL NOT permit a report to state that a verification was
 performed unless it was performed.
 
 **Rationale:** *Observed.* Skills in this repository gate their artifacts
-hard and their reports not at all. `retro-skill` required every finding to
+hard and their reports not at all. A skill-retrospective skill required every finding to
 carry a verbatim quote or a repro, and it produced 17 findings that survived
 spot-checking, while the prose summarizing them cleared nothing. A
 fabricated claim entered there, asserted with a verification that was never

@@ -8,9 +8,8 @@ description: Retrospective on a completed phase of spec-driven work —
   blueprint was authored from an FRD and architecture blueprints; a
   blueprint was groomed into a plan; a plan was implemented), when asked
   to run a retro or retrospective on a project's specifications, or to
-  capture lessons learned about the documents a phase consumed. To
-  critique the SKILLS, templates, or scripts that guided the phase, use
-  the retro-skill skill instead.
+  capture lessons learned about the documents a phase consumed. Not for
+  critiquing the skills, templates, or scripts that guided the phase.
 ---
 
 # Spec Retro
@@ -35,10 +34,9 @@ addressing becomes an issue in the tracker; what is not, is not kept.
 
 The parallel question — what improvements to the SKILLS, templates, and
 scripts that guided the phase, or the creation of the spec itself, would
-help ANY project — is the domain of the `retro-skill` skill. The same completed phase can warrant both
-retros: run this one for the document lens, `retro-skill` for the skill
-lens. When friction traces to the guidance rather than the project's
-documents, route it to `retro-skill` rather than filing it here.
+help ANY project — is out of scope. When friction traces to the guidance
+rather than the project's documents, list it as guidance friction for
+whoever vends that guidance, rather than filing it here.
 
 ## Whose problem is it — apply the merge test
 
@@ -47,17 +45,17 @@ Its output is issues in that project's own tracker — the audience has a
 tracker and is the same people, so no document is needed to tell them about
 their own repository.
 
-**The boundary with `retro-skill` is sharper than the words are.** A spec
+**The boundary with guidance friction is sharper than the words are.** A spec
 *template* this framework vends and a spec *document* in a project are
 described by identical sentences. One question separates them:
 
 > **Where would the fix land?**
 >
 > - In **this project's own repository** → yours. An issue in its tracker.
-> - In the **repository that vends the template or standard** → `retro-skill`'s.
->   It goes to that vendor and is never filed in this project's backlog.
+> - In the **repository that vends the template or standard** → guidance
+>   friction. It goes to that vendor and is never filed in this project's backlog.
 
-So: a gap in the FRD *template* this framework ships is `retro-skill`'s. A
+So: a gap in the FRD *template* this framework ships is guidance friction. A
 gap in this project's own FRD-014 is yours. Both would be reported in the same
 words by an agent that hit them.
 
@@ -70,8 +68,8 @@ words by an agent that hit them.
 | Implemented a plan's work orders (retro run by the final DoD item's agent, aggregating per-item findings — see the findings capture protocol) | The work orders produced; the blueprint and FRD behind them |
 | Authored any spec from upstream docs | The upstream docs it consumed |
 
-(The skills, templates, and scripts these phases followed are the
-subject of `retro-skill`, not of this table.)
+(The skills, templates, and scripts these phases followed are not
+the subject of this table.)
 
 Evidence does not survive being recalled from memory later, so it must
 be captured while it exists:
@@ -125,7 +123,7 @@ Retro progress:
 - [ ] 4. Bar applied — below-bar items to Considered and Not Proposed
 - [ ] 5. Report presented with candidate issues stack-ranked — STOPPED
 - [ ] 6. Issues the user chose filed in the project's tracker
-- [ ] 7. Handed off; retro-skill flagged IF guidance friction surfaced
+- [ ] 7. Handed off; guidance friction flagged IF any surfaced
 ```
 
 Step 5 is a hard stop. Do not tick 6 before the user has answered.
@@ -155,8 +153,8 @@ Step 5 is a hard stop. Do not tick 6 before the user has answered.
    - **project-doc gap** — the consumed document was missing or
      misleading (a candidate issue for this retro)
    - **skill/template/script gap** — the guidance itself was missing or
-     misleading — NOT a finding for this retro; hand it to `retro-skill`
-     (note it so the skill lens can pick it up)
+     misleading — NOT a finding for this retro; note it as guidance
+     friction for whoever vends that guidance
    - **one-off** — carelessness the existing guidance already warns
      against; not an issue (record under Considered and Not Proposed if
      worth remembering)
@@ -188,7 +186,8 @@ Step 5 is a hard stop. Do not tick 6 before the user has answered.
      user approves is the text filed.
    - **Considered and Not Proposed** — each below-bar item and why.
    - **Guidance friction** — findings root-caused to a skill, template
-     or script in step 3, listed for `retro-skill`.
+     or script in step 3, each naming the skill, template, or script
+     and who vends it.
 
    Then ask which to file. The user may file any subset, re-rank, or
    file none. Do not pad the list to justify the retro — a short list
@@ -213,9 +212,9 @@ Step 5 is a hard stop. Do not tick 6 before the user has answered.
    title, priority and description.
 7. **Hand off.** Report what was filed (ids or links) and what the user
    declined. IF the phase also surfaced guidance friction (any finding
-   root-caused to skill/template/script), THEN remind the human to run
-   `retro-skill` for the skill lens — it reports those to whoever vends
-   the skill.
+   root-caused to skill/template/script), THEN remind the human that
+   those belong with whoever vends that guidance, not in this project's
+   tracker.
 
 ## The bar, restated
 
@@ -252,14 +251,3 @@ documents owned by a sibling skill — vendored in by
 `scripts/sync-shared-references.sh` so this skill is self-contained. Read
 them normally; never edit them. Fix the source named in each file's header
 and re-run the script.
-
-## Retro this skill
-
-WHEN a run of `retro-spec` struggled — you improvised around its
-guidance, a command it prescribed misbehaved, or an instruction here
-pointed you the wrong way — offer to run `retro-skill` on `retro-spec`
-while the session is fresh, to capture the friction as evidence-backed
-issues. (That is distinct from step 7, which retros the
-documents and skills of the phase just executed; this retros
-`retro-spec` itself.) A clean run needs nothing; never run it
-unprompted.

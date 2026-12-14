@@ -1,21 +1,15 @@
 # Run a retrospective
 
 A retrospective turns the friction from one phase of work into issues you can
-file. Specs has two, and they look at different things:
+file. The `retro-spec` skill looks at the *documents* a phase used, such as
+the FRD and architecture blueprints that a Feature Blueprint was written from.
+Run it after a later phase has used those documents, because that's when their
+gaps show.
 
-- **`retro-spec`** looks at the *documents* a phase used, such as the FRD and
-  architecture blueprints that a Feature Blueprint was written from. Run it
-  after a later phase has used those documents, because that's when their
-  gaps show.
-- **`retro-skill`** looks at the *skill* an agent just ran, such as `spec` or
-  `groom-feature-blueprint`, or a skill from another plugin. Run it right
-  after the run, especially one where the skill struggled, improvised, or got
-  something wrong.
-
-Neither writes a file to your repository. Each one reports in the session,
+The skill doesn't write a file to your repository. It reports in the session,
 and you choose what to file.
 
-## Run a retrospective on your specs
+## Run the retrospective
 
 1. In the session that finished the phase, run:
 
@@ -39,36 +33,11 @@ and you choose what to file.
    their order, or file none.
 
 The skill files each one in your project's tracker: one bead per issue if you
-use beads, otherwise one issue in your tracker. If the report listed guidance
-friction, run `retro-skill` next.
-
-## Run a retrospective on a skill
-
-1. In the session where the skill ran, run:
-
-   ```
-   /retro-skill
-   ```
-
-2. Read the report. Each candidate issue cites the instruction that misled
-   the agent or names the script that failed, and the report records the
-   model that ran the skill.
-3. Tell the skill which candidates to file, and change any destination you
-   want to.
-
-Where an issue goes depends on who vends the skill:
-
-- **Your project:** a bead in your project's tracker.
-- **Another repository that accepts issues the session can file:** an issue
-  in that repository, such as a GitHub issue.
-- **Anyone else:** a standalone Markdown file outside source control, named
-  `<YYYY-MM-DD>-<plugin>-<target>-<slug>.md`, for you to send to the skill's
-  owner.
-
-An issue about a skill your project doesn't vend never goes in your own
-tracker, because its owners can't act on it there.
+use beads, otherwise one issue in your tracker. Guidance friction isn't filed
+in your tracker, because only whoever vends the skill, template, or script can
+fix it. Report it to them.
 
 ## When nothing clears the bar
 
 A retrospective that finds nothing says so, and names what it examined. That
-tells you the documents or the skill held up, and there's nothing to file.
+tells you the documents held up, and there's nothing to file.

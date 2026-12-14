@@ -176,7 +176,7 @@ dir = ".retros"
 
 # Where issues against the SKILLS a run used are written. DELIBERATELY UNSET:
 # this repository vends the `specs` skills — `spec`, `groom-beads`,
-# `groom-feature-blueprint`, `retro-spec`, `retro-skill` — so an issue about one
+# `groom-feature-blueprint`, `retro-spec` — so an issue about one
 # of those is ordinary work in this tracker and belongs in it as a bead.
 #
 # An issue against a `swarm` skill (brettcallaghan/swarm) cannot be acted on

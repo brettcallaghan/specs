@@ -350,11 +350,3 @@ citation for the reader, not a load instruction.
 `references/shared/anti-patterns-guide.md` names spec-first failure modes
 and their costs. Read it before you set a document to `ready-for-review`,
 and when you review someone else's.
-
-## Retro this skill
-
-WHEN a run of `spec` struggled — you improvised around its guidance, a
-command or script it prescribed misbehaved, or an instruction here
-pointed you the wrong way — offer to run `retro-skill` on `spec` while
-the session is fresh, to capture the friction as evidence-backed
-issues. A clean run needs nothing; never run it unprompted.
