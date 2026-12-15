@@ -78,8 +78,6 @@ groom-feature-blueprint	specs/guides/design-principles-containers-guide.md
 groom-feature-blueprint	specs/guides/design-principles-components-guide.md
 groom-feature-blueprint	specs/guides/work-order-field-guide.md
 groom-feature-blueprint	specs/standards/work-order-definition-of-ready.md
-retro-skill	specs/standards/findings-capture-protocol.md
-retro-skill	spec/references/issue-template.md
 retro-spec	specs/standards/findings-capture-protocol.md
 retro-spec	spec/references/issue-template.md
 spec	specs/standards/ac-traceability-standards.md

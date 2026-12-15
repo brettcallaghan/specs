@@ -154,7 +154,7 @@ they run in one direction:
 So treat a run with *zero* escalations across a large queue as a signal worth
 examining, not as a clean bill of health. It's consistent with perfect
 calibration, and equally consistent with routing everything too high.
-`retro-spec` and `retro-skill` both take escalation counts as input.
+`retro-spec` takes escalation counts as input.
 
 ## A note on estimates vs. tiers
 

@@ -372,16 +372,3 @@ re-run the script.
 - `scripts/validate_beads.py` — schema + graph/semantic validator for emitted
   JSONL (phase 6, file-emit fallback). Requires `python3`; uses `jsonschema` if
   installed and falls back to built-in checks otherwise.
-
-## Retro this skill
-
-WHEN a run of `groom-beads` struggled — you improvised around its
-guidance, a command or script it prescribed misbehaved, or an
-instruction here pointed you the wrong way — offer to run `retro-skill`
-on `groom-beads` while the session is fresh, to capture the friction
-as evidence-backed issues. This skill prescribes scripts
-(`scripts/bd-health.sh`, `scripts/validate_beads.py`), so a misbehaving
-check is a
-prime `script-defect` finding. WHEN the friction was instead in what
-"ready" means, that belongs against the `spec`-owned Definition of
-Ready, not here. A clean run needs nothing; never run it unprompted.

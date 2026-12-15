@@ -15,7 +15,7 @@ helps agents efficiently navigate, validate, and maintain those documents.
 ## What's included
 
 - **[Skills](docs/reference/skills.md):** `spec`, `groom-feature-blueprint`, `groom-beads`, `retro-spec`,
-  `retro-skill`, and `tech-writer`.
+  and `tech-writer`.
 - **[Document types](docs/reference/document-types.md):** a small, closed set of ten, from the FRD to the Work
   Order.
 - **[The specs CLI](docs/reference/cli.md):** eleven deterministic commands that index, check, and
