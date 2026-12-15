@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install (or update) this repo's skills (spec, groom-feature-blueprint,
+# Install (or update) this repo's skills (spec, tech-writer,
 # retro-spec, ...) into the user-level Claude Code configuration so they
 # are available across all projects.
 #

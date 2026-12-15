@@ -365,11 +365,11 @@ Feature: Command surface and link-map input
       template-authoring-standards:
         path: template-authoring-standards.md
         destinations:
-          - plugin/skills/groom-feature-blueprint/references/shared/
+          - plugin/skills/retro-spec/references/shared/
       ac-traceability-standards:
         path: ac-traceability-standards.md
         destinations:
-          - plugin/skills/groom-feature-blueprint/references/shared/
+          - plugin/skills/retro-spec/references/shared/
           - plugin/skills/spec/references/shared/
       """
 

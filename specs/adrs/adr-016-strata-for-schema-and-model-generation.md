@@ -110,7 +110,7 @@ repository remains buildable and correct if Strata is removed.
   `scripts/install-strata-cli.sh` downloads it and needs `STRATA_ACCESS_TOKEN`
   to read `strata-lang/strata`. Committing the generated artifacts mitigates
   this but doesn't solve it: only someone *changing* a `.strata` file needs the
-  compiler. `scripts/ci.sh` and `swarm.toml` run
+  compiler. `scripts/ci.sh` runs
   `scripts/generate-schemas.sh --check`, but no GitHub Actions workflow does,
   so CI doesn't catch a stale generated artifact.
 - **Generated Go structs carry `json:` tags only.** Frontmatter is YAML and

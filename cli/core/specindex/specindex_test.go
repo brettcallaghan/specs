@@ -177,7 +177,7 @@ func TestIndexCarriesEachMembersPathAndFrontmatter(t *testing.T) {
 func TestIndexRecordsALocatedParseFailureAgainstAMember(t *testing.T) {
 	index := specindex.New("agent-plugins")
 	index.Entries = append(index.Entries, specmodel.IndexEntry{
-		Path: "plugin/skills/groom-beads/references/work-order-template.md",
+		Path: "plugin/skills/spec/references/work-order-template.md",
 		ParseError: &specmodel.ParseError{
 			Message: "mapping values are not allowed in this context",
 			Span: specmodel.Span{
@@ -222,7 +222,7 @@ func TestIndexRecordsExclusionsWithTheirReason(t *testing.T) {
 			Reason: specmodel.ExclusionReasonNoFrontmatter,
 		},
 		specmodel.IndexExclusion{
-			Path:   "plugin/skills/groom-beads/references/work-order.md",
+			Path:   "plugin/skills/spec/references/work-order.md",
 			Reason: specmodel.ExclusionReasonUnknownType,
 			Type:   &declared,
 		},

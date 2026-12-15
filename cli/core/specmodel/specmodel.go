@@ -1416,7 +1416,7 @@ func (v *ConventionsConfig) UnmarshalJSON(data []byte) error {
 // what makes it a grouping rather than an identity. A feature is identified
 // by its code together with its number.
 //
-// A code may be several hyphen-joined segments — `SWARM-DISP`, `SWARM-RUN` —
+// A code may be several hyphen-joined segments — `SPEC-IDX`, `SPEC-CHK` —
 // which is how one capability split across several documents keeps a common
 // first segment. Every segment begins with a letter, so the trailing number
 // can never be read as one and the split back into segments is unambiguous.
@@ -5723,8 +5723,8 @@ type FeatureBlueprint struct {
 	// The delivery unit grooming plans against. When `staged`, each stage
 	// boundary is enumerated in the blueprint's Sequencing constraints.
 	Delivery Delivery `json:"delivery"`
-	// Where this feature's implementation plan lives, stamped in by the
-	// groom-feature-blueprint skill once grooming serializes the plan:
+	// Where this feature's implementation plan lives, stamped in once
+	// implementation planning serializes the plan:
 	// an epic id (`bd-a3f8`) when the plan is beads, or a
 	// repository-relative directory (`plans/<feature-slug>/`) when it is
 	// task files. Absent before grooming, since an ungroomed blueprint has

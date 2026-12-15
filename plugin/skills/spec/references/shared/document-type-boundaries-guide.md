@@ -20,9 +20,9 @@ path. The cases below are the ones where two types both look plausible, or
 where the obvious answer is wrong.
 
 - A single unit of executable work is a **Work Order**, but you don't author
-  it through this skill. Grooming generates it to the Definition of Ready,
-  from an approved Feature Blueprint (`groom-feature-blueprint`) or from an
-  existing backlog item (`groom-beads`). Author the FRD and the blueprint that
+  it through this skill. Implementation planning generates it to the
+  Definition of Ready, from an approved Feature Blueprint or from an
+  existing backlog item. Author the FRD and the blueprint that
   precede it. The Work Order is downstream of both. The plan graph that groups
   a feature's Work Orders stays a derived artifact, not a spec type.
 - Component vs. module: the test is the boundary of independent change, the

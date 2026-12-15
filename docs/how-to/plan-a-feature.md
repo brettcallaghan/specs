@@ -1,7 +1,7 @@
 # Plan a feature for agents
 
-This guide takes one feature from requirements to a plan of Work Orders that
-agents can run. Each step uses a skill from the Specs plugin. For the order
+This guide takes one feature from requirements to an approved Feature
+Blueprint that agents can implement. Each step uses a skill from the Specs plugin. For the order
 the steps run in and who reviews what, see [Workflow](../explanation/workflow.md).
 
 Before you start, install the plugin and add a `specs.toml`. See
@@ -49,49 +49,21 @@ For what each type holds, see [Document types](../reference/document-types.md).
 
    Before it sets the blueprint to `ready-for-review`, the skill runs the
    readiness checks in the Feature Blueprint template, the same checks that
-   grooming enforces. It then flags two status changes for you to make.
+   must pass before implementation planning starts. It then flags two status
+   changes for you to make.
 
 2. Review the blueprint. Answer or remove everything in its Open questions
    section.
 3. Set the blueprint's `status` to `approved`. Make sure that the FRD's
    `status` is `approved` or `active`.
 
-## Groom the blueprint into Work Orders
+## Implement the feature
 
-1. Run the `groom-feature-blueprint` skill on the approved blueprint:
-
-   ```
-   /groom-feature-blueprint <path to the Feature Blueprint>
-   ```
-
-2. Read the result. It's one of the following:
-
-   - **Grooming can't start:** the FRD or the blueprint isn't approved, or the
-     blueprint still has open questions. The skill says which, and changes
-     nothing. Fix the status or the questions, and run it again.
-   - **The design has gaps:** the skill writes each gap into the blueprint's
-     Open questions section, sets the blueprint back to `draft`, and stops.
-     It never picks an answer for you. Answer the questions, approve the
-     blueprint again, and run it again.
-   - **A plan:** the skill breaks the blueprint's changes into a graph of Work
-     Orders and sets the blueprint to `in-progress`. Every Work Order traces
-     to a change, a definition-of-done entry, or a sequencing constraint in
-     the blueprint.
-
-Where the plan goes depends on your project:
-
-- **If you use [beads](https://github.com/gastownhall/beads):** each Work
-  Order becomes one bead. The skill then runs `groom-beads`, which assigns
-  each bead a capability tier, tags what it changes, and checks the graph
-  against the Definition of Ready.
-- **Otherwise:** the skill writes a task-file directory,
-  `plans/<feature-slug>/`.
-
-## Implement the Work Orders
-
-Hand the Work Orders to agents. Each Work Order updates the blueprint that
-owns its component along with the code and the tests, so your architecture
-specs stay current after the change merges.
+Break the approved blueprint into Work Orders with the planning workflow your
+project uses, and hand them to agents. Each Work Order follows the `spec`
+skill's Work Order template and meets its Definition of Ready. Each one
+updates the blueprint that owns its component along with the code and the
+tests, so your architecture specs stay current after the change merges.
 
 The last Work Order checks the definition of done: every architecture change
 reached the blueprint that owns it, and every acceptance criterion is cited.
@@ -99,15 +71,3 @@ It then sets the Feature Blueprint's `status` to `retired` and runs
 `retro-spec` over the implementation. The retrospective files nothing on its
 own. It records its candidate issues on that Work Order for you to choose
 from. To run one yourself, see [Run a retrospective](run-a-retrospective.md).
-
-## Groom beads that didn't come from a blueprint
-
-To bring existing beads up to the Definition of Ready, run `groom-beads` on
-them directly:
-
-```
-/groom-beads
-```
-
-The skill reports each bead as ready or not ready, with the gaps that keep a
-bead from being ready.

@@ -209,25 +209,17 @@ This repository is a documentation-and-skills corpus **plus** the Go module
 under `cli/` that implements the Spec CLI. Run the Go checks from `cli/` if you
 invoke them individually — that is the module root, so `./...` resolves there.
 
-Two lists, and they are not the same list:
-
-| | |
-|---|---|
-| `scripts/ci.sh` | everything a contributor should see green before pushing |
-| `swarm.toml`'s `[[checks]]` | the quality bar for ONE COMMIT — what a bead runs before its own close |
-
-They overlap today and will not stay that way: anything too slow to pay per
-bead belongs in `ci.sh` and not in the declaration. Neither is the **release
-bar** — the cross-compile matrix, the three-platform test matrix and the
-busybox smoke test only mean something across the whole repository, and
-`.github/workflows/` owns them.
+`scripts/ci.sh` runs everything a contributor should see green before
+pushing. It is not the **release bar**: the cross-compile matrix, the
+three-platform test matrix and the busybox smoke test only mean something
+across the whole repository, and `.github/workflows/` owns them.
 
 One trap worth naming, because the obvious fix is wrong: **`format` is a file
 list, not an exit status.** `gofmt -l` exits 0 whether or not it found
 unformatted files, so a check reading only the status always passes. That is
-why it points at `scripts/format-check`.
+why `ci.sh` runs `scripts/format-check`.
 
-**Coverage belongs to none of those lists.** `scripts/coverage.sh` measures the
+`scripts/coverage.sh` measures the
 unit, snapshot and end-to-end layers separately and writes the merged figures
 between generated markers: the tables into `docs/code-coverage.md`, the badge
 into `README.md`; `cli.yml`'s `coverage` job runs
@@ -235,9 +227,7 @@ into `README.md`; `cli.yml`'s `coverage` job runs
 a fresh measurement. A change under `cli/**` is therefore not finished until
 that script has been run from the repository root and the diff of both files
 committed with it. Regenerate with the Go version in `cli/go.mod` — statement counts come
-from the toolchain, so a different one moves the numbers. It is in `ci.sh` and
-deliberately not in `swarm.toml`: three instrumented test legs is not a price
-worth paying per bead.
+from the toolchain, so a different one moves the numbers.
 
 ### Environmental-failure ledger
 
@@ -272,7 +262,7 @@ scope for this run's beads" tells a future reader nothing they can act on.
   changes (e.g. 'dolt pull ...') before pushing again`. **Do not follow that
   hint.** A closure already committed to the local database is not lost; the
   repository's `Stop` hook (`.claude/hooks/dolt-push.sh`) is the documented
-  pusher, and in a swarm run tracker durability is the coordinator's.
+  pusher.
   Measured twice, independently, in one sprint run: during one pull
   `ps -eo pid,etimes,time,stat,args` showed `bd dolt pull` resident with three
   sibling `bd` calls stacked behind it at **zero CPU** for 337s/211s/209s;
@@ -308,8 +298,7 @@ scope for this run's beads" tells a future reader nothing they can act on.
   correctly, so this is intermittent, not a broken build. Do not re-diagnose
   it: any hand-rolled close must verify the ledger — re-export a bounded number
   of times and refuse to commit a closure the export does not carry — rather
-  than trusting one export. (`swarm`'s `bb-close-bead.sh` does exactly this;
-  the trap is `bd`'s, not that script's, so it applies here too.)
+  than trusting one export.
 - **`strata` must be v0.9.0 or later.** `schemas/strata.config.json` uses
   the 0.9.0 manifest keys (`jsonSchema.version`, `generateInterfaces`), which
   earlier releases reject.
@@ -534,18 +523,18 @@ you accept is one more generated file that `--check` must keep current forever.
 
 **CITE BY ROLE** means: state the fact the reader needs, in the citing skill's
 own words, and name the owner by its **role** rather than by a path — "the
-coordinator's dispatch policy", "the grooming skill's Definition of Ready". No
+coordinator's dispatch policy", "the `spec` skill's Definition of Ready". No
 path, because no path resolves for a reader who has only the citing skill. The
 cost you accept is an unlinked hop, so say enough that a reader who never makes
 the hop still behaves correctly.
 
-**Both forms are already in the tree, and each is the right one for its case:**
+**Each form is the right one for its case:**
 
 | citation | whole file? | applied or extended? | form |
 |---|---|---|---|
-| `groom-beads` → the `spec` skill's work-order template | yes — the file *is* the shape a groomed bead takes | applied (a template) | **vendor** |
-| `groom-beads` → the work-order Definition of Ready | yes — the file *is* the gate it runs | applied (a checklist) | **vendor** |
-| a skill → one fact out of `bead.schema.json`'s tier enum | no | extended (a registry) | **cite by role** |
+| `retro-spec` → the findings-capture protocol | yes — the file *is* the procedure it follows | applied (a procedure) | **vendor** |
+| `spec` → the work-order Definition of Ready | yes — the file *is* the gate it runs | applied (a checklist) | **vendor** |
+| a skill → one term out of the project glossary | no | extended (a registry) | **cite by role** |
 
 Where the two tests disagree, test 1 wins — a section cannot be vendored at
 all.
@@ -655,9 +644,6 @@ it. No PAT, proxy bypass, Dolt credential or extra network host is involved.
 - **`refs/dolt/data` must stay absent.** A clone that reached it would get a
   tracker that is populated, plausible and wrong. `dolt-push.sh` refuses to
   push unless the Dolt remote targets `refs/heads/beads/data`.
-- **swarm's pre-flight probe pushes to `refs/dolt/*` and will report the
-  tracker as not durable.** That is a false positive here. Verify the real
-  path with `bd dolt push` (exit 0, "Push complete.") and proceed.
 
 The hook exports `BD_NO_REMOTE_ADOPT=1` so `bd` never adds a Dolt remote
 without the branch ref, and `.beads/config.yaml` keeps `dolt.auto-push`,

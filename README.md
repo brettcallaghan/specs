@@ -14,8 +14,7 @@ helps agents efficiently navigate, validate, and maintain those documents.
 
 ## What's included
 
-- **[Skills](docs/reference/skills.md):** `spec`, `groom-feature-blueprint`, `groom-beads`, `retro-spec`,
-  and `tech-writer`.
+- **[Skills](docs/reference/skills.md):** `spec`, `retro-spec`, and `tech-writer`.
 - **[Document types](docs/reference/document-types.md):** a small, closed set of ten, from the FRD to the Work
   Order.
 - **[The specs CLI](docs/reference/cli.md):** eleven deterministic commands that index, check, and
@@ -64,7 +63,7 @@ For a guided first run, follow
 |:---|:---|
 | Learn by writing a first spec | [Specify your first feature](docs/tutorials/specify-your-first-feature.md) |
 | Install or configure the plugin and the CLI | [Install the plugin and the CLI](docs/how-to/install.md) |
-| Take a feature from requirements to Work Orders | [Plan a feature for agents](docs/how-to/plan-a-feature.md) |
+| Take a feature from requirements to an approved design | [Plan a feature for agents](docs/how-to/plan-a-feature.md) |
 | Find out what went wrong in a phase or a skill | [Run a retrospective](docs/how-to/run-a-retrospective.md) |
 | Look up a document type, skill, command, or path | [Reference](docs/README.md#reference) |
 | Understand why specs, and how the pieces fit | [Explanation](docs/README.md#explanation) |

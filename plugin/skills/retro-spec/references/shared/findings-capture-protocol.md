@@ -25,7 +25,7 @@ capture or harvest findings vendor it into their own
 `references/shared/` and point at that copy. They don't restate it.
 Don't copy it into a target project, and don't restate it per Work
 Order or per issue. An item carries only the short standing instruction
-that its grooming skill stamps, and that instruction is self-sufficient.
+that planning stamps, and that instruction is self-sufficient.
 
 ## The finding
 
@@ -113,7 +113,7 @@ write.
 
 ### `target` — what the finding is about
 
-The target is the skill or script (`retro:tooling:swarm-dispatch`), or
+The target is the skill or script (`retro:tooling:specs-check`), or
 the document or item (`retro:gap:FRD-014`). Omit it only where there
 genuinely isn't one. An omitted target costs a cluster, not a finding.
 

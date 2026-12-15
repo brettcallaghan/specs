@@ -35,15 +35,15 @@ that implements it. Both are temporary: you can keep them for audit purposes
 or delete them after the change merges.
 
 When the change merges, its architecture changes are copied into the
-blueprints that own them. The `groom-feature-blueprint` skill makes sure that
-this happens: each Work Order updates the owning blueprint along with the
-code and tests, and the last Work Order verifies that every change was
-copied. As a result, the architecture specs stay current.
+blueprints that own them. The Work Orders make sure that this happens: each
+Work Order updates the owning blueprint along with the code and tests, and
+the last Work Order verifies that every change was copied. As a result, the
+architecture specs stay current.
 
-Nobody writes a Work Order by hand. Grooming generates each Work Order to
-meet a Definition of Ready. That definition requires a capable planner to
-document everything that an executor, whether less capable or equally
-capable, needs.
+Nobody writes a Work Order by hand. Implementation planning generates each
+Work Order to meet a Definition of Ready. That definition requires a capable
+planner to document everything that an executor, whether less capable or
+equally capable, needs.
 
 ## Where Standards and ADRs apply
 

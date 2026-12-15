@@ -23,7 +23,7 @@ Uppercase and terse — `GHK`, `SPEC`, `CHK`. **Features share a code**:
 what makes it a grouping rather than an identity. A feature is identified
 by its code together with its number.
 
-A code may be several hyphen-joined segments — `SWARM-DISP`, `SWARM-RUN` —
+A code may be several hyphen-joined segments — `SPEC-IDX`, `SPEC-CHK` —
 which is how one capability split across several documents keeps a common
 first segment. Every segment begins with a letter, so the trailing number
 can never be read as one and the split back into segments is unambiguous.

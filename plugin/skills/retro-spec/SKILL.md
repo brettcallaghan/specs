@@ -6,7 +6,7 @@ description: Retrospective on a completed phase of spec-driven work —
   against the project's own specs for the user to file. Use
   after a downstream phase has exercised upstream specs (a feature
   blueprint was authored from an FRD and architecture blueprints; a
-  blueprint was groomed into a plan; a plan was implemented), when asked
+  blueprint was planned for implementation; a plan was implemented), when asked
   to run a retro or retrospective on a project's specifications, or to
   capture lessons learned about the documents a phase consumed. Not for
   critiquing the skills, templates, or scripts that guided the phase.
@@ -64,7 +64,7 @@ words by an agent that hit them.
 | Phase just executed | Project documents to retro |
 |---------------------|----------------------------|
 | Authored a feature blueprint (spec skill) | The FRD it realizes; the architecture blueprints and standards it referenced |
-| Groomed a blueprint into a plan (groom-feature-blueprint skill) | The feature blueprint and its FRD |
+| Planned a blueprint's implementation | The feature blueprint and its FRD |
 | Implemented a plan's work orders (retro run by the final DoD item's agent, aggregating per-item findings — see the findings capture protocol) | The work orders produced; the blueprint and FRD behind them |
 | Authored any spec from upstream docs | The upstream docs it consumed |
 
@@ -74,11 +74,11 @@ the subject of this table.)
 Evidence does not survive being recalled from memory later, so it must
 be captured while it exists:
 
-- **Single-session phases** (authoring, grooming): run the retro in
+- **Single-session phases** (authoring, planning): run the retro in
   the SAME session, or with the transcript at hand — the session is
-  the findings record. A groom-feature-blueprint Phase 1 bounce is prime retro
-  input: every bounced gap is a candidate finding about the authoring
-  side.
+  the findings record. A blueprint that planning bounces back with open
+  questions is prime retro input: every bounced gap is a candidate
+  finding about the authoring side.
 - **Multi-session / multi-agent phases** (implementing a plan, where
   each work order may go to a different spawned agent): no one session
   holds the evidence. Each implementing agent records findings
@@ -106,7 +106,7 @@ is the single statement of this channel, and every skill that captures
 or harvests findings — including this one — vendors it into its own
 `references/shared/` and points at that copy. It is never copied into a
 target project, and never restated per item — an item carries only the
-short standing instruction its grooming skill stamps, which is
+short standing instruction planning stamps, which is
 self-sufficient, so an implementing agent that sees nothing but its own
 item still records findings without loading this skill.
 

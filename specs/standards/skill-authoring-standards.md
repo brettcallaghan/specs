@@ -79,17 +79,17 @@ belongs to a named subsystem.
 WHERE a skill belongs to a named subsystem, its `name` SHALL carry that
 subsystem's prefix.
 
-**Rationale:** Verb-object (`groom-beads`, `triage-issue`, `retro-spec` as
+**Rationale:** Verb-object (`triage-issue`, `retro-spec` as
 "retro the spec", `spec` as "spec out the thing") makes a skill's activity
 legible from its name alone. A consistent pattern keeps the library coherent
 as it grows. It's recorded here so future skills don't each pick a different
 convention.
 
 **The subsystem exception, and its own rule.** A skill is prefixed when it
-only makes sense inside that subsystem, as with `sprint-scope`,
-`sprint-plan`, `sprint-review`, `sprint-retro`, and `sprint-recovery`. A
-skill that's useful outside the subsystem keeps verb-object even when a
-sprint invokes it: `groom-beads` is useful with no sprint in sight.
+only makes sense inside that subsystem, as a family of sprint skills would
+(`sprint-plan`, `sprint-review`). A skill that's useful outside the
+subsystem keeps verb-object even when a sprint invokes it: `triage-issue` is
+useful with no sprint in sight.
 
 The trade is deliberate. **A skill is selected by its description, not its
 name**, so the prefix costs nothing at dispatch and buys grouping in a skill
@@ -130,9 +130,9 @@ this to…") mixes points of view in that context and degrades selection.
 A skill's `description` SHOULD include the concrete terms, file names, and
 phrasings a user would actually say when the skill applies.
 
-**Rationale:** Trigger terms are what selection matches on. `groom-beads`
-naming `bd ready`, `.beads/`, and the literal phrase "groom these" is worth
-more than an abstract summary of its capabilities.
+**Rationale:** Trigger terms are what selection matches on. `spec` naming
+ADRs, FRDs, Gherkin, EARS, and the C4 model is worth more than an abstract
+summary of its capabilities.
 
 ---
 

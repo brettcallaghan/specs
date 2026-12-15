@@ -98,9 +98,6 @@ jobs:
       - name: Build
         run: go build ./...
 
-      # Go's default 10m per test binary is enough here. The 30m ceiling
-      # this step used to carry existed for the swarm CLI's end-to-end
-      # tier, which is now in brettcallaghan/swarm.
       - name: Test
         run: go test ./...
 

@@ -80,7 +80,7 @@ ID conventions
   - Features share a CODE; a code and a number together identify one. The
     code is the grouping axis, not the slug: a hyphenated slug can't be
     split back into segments, and a code can
-  - A CODE may be hyphen-joined segments (SWARM-DISP, SWARM-RUN), so one
+  - A CODE may be hyphen-joined segments (SPEC-IDX, SPEC-CHK), so one
     capability split across documents keeps a common first segment. Every
     segment begins with a letter, so the trailing number never reads as a
     segment. Use a segmented code only where the shared segment groups

@@ -11,7 +11,7 @@ flowchart LR
     H --> I{{"Architecture<br/>review"}}
     B --> C["/spec<br/>Feature<br/>Blueprint"]
     I --> C
-    C --> E["/groom-feature-<br/>blueprint"]
+    C --> E["Implementation<br/>plan"]
     E --> F["Agents<br/>implement"]
     F --> J["Agents<br/>review"]
     J -.-> F
@@ -34,8 +34,8 @@ their acceptance criteria. The product definition feeds two parallel tracks:
   containers, and components based on the product definition.
 
 Both tracks feed the **Feature Blueprint**, which maps one FRD onto the
-architecture. After that, agents do the work. Grooming turns the blueprint
-into Work Orders, agents implement them, and agents review, test, and refine
+architecture. After that, agents do the work. A planning step turns the
+blueprint into Work Orders, agents implement them, and agents review, test, and refine
 the result. When the implementation is complete, Engineering reviews the PR.
 
 People review at three points, shaded in the diagram: the FRD, the
