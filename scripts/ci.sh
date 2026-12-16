@@ -2,18 +2,7 @@
 #
 # ci.sh — the full check picture for this repository, run by hand.
 #
-# THIS IS NOT `swarm.toml`'s `[[checks]]`, and it deliberately runs more.
-#
-#   swarm.toml   the quality bar for ONE COMMIT — what every bead runs before its
-#             own close. Sized to be affordable every time.
-#   ci.sh     everything a contributor should see green before pushing.
-#
-# They overlap today and will not stay that way: anything too slow to pay per
-# bead, or that only means something across the whole repository, belongs here
-# and not there. Wiring this script to the declaration would erase that
-# distinction the first time the two need to differ.
-#
-# Not here either: the release bar — the six-target cross-compile, the
+# Not here: the release bar — the six-target cross-compile, the
 # three-platform test matrix, and the static-binary smoke test in a busybox
 # image. Those need CI's runners, and `.github/workflows/` owns them.
 #
@@ -36,9 +25,9 @@ sh_run "format"        'scripts/format-check'
 sh_run "vet"           'cd cli && go vet ./...'
 sh_run "build"         'cd cli && go build ./...'
 sh_run "test-go"       'cd cli && go test ./...'
-# Re-runs the suite three times instrumented, so it is here rather than in
-# swarm.toml. Fails when the committed figures (docs/code-coverage.md and the
-# README badge) are not what it measured.
+# Re-runs the suite three times instrumented. Fails when the committed
+# figures (docs/code-coverage.md and the README badge) are not what it
+# measured.
 sh_run "coverage"      'scripts/coverage.sh --check'
 
 # --- documentation corpus and skills --------------------------------------

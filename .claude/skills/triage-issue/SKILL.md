@@ -25,7 +25,7 @@ difference is where the issue came from.
 reported issue into a groomed work order.** An issue is written by
 whoever hit the problem, in whatever detail they had. A bead has to be
 dispatchable to a fresh agent with zero context. Closing that gap is
-the work, and it ends with an epic a sprint can swarm.
+the work, and it ends with an epic an orchestrator can run.
 
 **Cadence — hybrid:** obvious, cheap, well-evidenced issues are adopted
 immediately; plausible-but-unproven or expensive ones are deferred as
@@ -237,10 +237,10 @@ Then, per issue, in received order:
    conversation that will not exist at dispatch. Those are different
    documents, and closing the gap is real work.
 
-   - **Run `groom-beads` over every approved issue.** Do not restate its
-     bar and do not approximate it: the Definition of Ready is
-     spec-owned ([[work-order-definition-of-ready]]) and `groom-beads`
-     is what enforces it. **The fresh-agent test is the one that
+   - **Bring every approved issue to the Definition of Ready.** Do not
+     restate its bar and do not approximate it: the Definition of Ready
+     is spec-owned ([[work-order-definition-of-ready]]); run every check
+     in it against every bead. **The fresh-agent test is the one that
      bites** — a bead saying "adopt the reported issue about tier
      reasons" fails it, because the reader has neither the issue open
      nor the session that produced it.
@@ -256,8 +256,7 @@ Then, per issue, in received order:
      same lines.
 
    - **Bundle the accepted set into one epic.** That epic is exactly
-     what `sprint-scope` takes and a sprint swarms — which is what
-     closes the loop: friction reported by one run becomes groomed work
+     what an orchestrator runs — which is what closes the loop: friction reported by one run becomes groomed work
      in the next.
 
      WHERE the approved set is one or two small issues touching

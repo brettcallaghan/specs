@@ -70,10 +70,10 @@ standardizes on these conventions:
 - `c4_impacts` — the components affected downstream but not edited.
 - `c4_docs` — the C4 doc files that may need updating as a result.
 
-How these fields are physically stored is up to the materializing skill:
-`groom-beads` maps them onto the bead's metadata JSON and validates the result
-against its bead schema. These conventions keep every grooming pass uniform,
-instead of letting each agent invent its own field names.
+How these fields are physically stored is up to whatever materializes the
+Work Order, for example a bead's metadata JSON. These conventions keep every
+grooming pass uniform, instead of letting each agent invent its own field
+names.
 
 ## Why tiers, not model names
 

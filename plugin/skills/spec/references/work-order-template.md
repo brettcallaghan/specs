@@ -73,14 +73,12 @@ Reader profile (apply with the tech-writer skill)
 
 This document is GENERATED, not hand-authored
   Unlike every other spec type, a work order is NOT authored through the
-  `spec` skill's authoring workflow. It is PRODUCED by a grooming skill:
-    - `groom-beads` brings any unit of work (standalone bug/chore, or a
-      backlog issue) to the Definition of Ready and materializes it.
-    - `groom-feature-blueprint` decomposes an approved feature blueprint into
-      work orders, then leans on `groom-beads` to finish them to the DoR.
-  This template is the canonical FORMAT those skills target and validate
-  against; the `spec` skill owns the format and the readiness bar, the
-  grooming skills own production.
+  `spec` skill's authoring workflow. It is PRODUCED by implementation
+  planning, which decomposes an approved feature blueprint or brings a
+  standalone unit of work (a bug, a chore, a backlog issue) to the
+  Definition of Ready. This template is the canonical FORMAT planning
+  targets and validates against; the `spec` skill owns the format and the
+  readiness bar, planning owns production.
 
 Non-corpus: no `type` frontmatter property
   Every other template in this framework but the issue template declares
@@ -90,7 +88,6 @@ Non-corpus: no `type` frontmatter property
   has no `type`: it materializes into a tracker issue (a bead) and stops
   existing as a document, so corpus membership — persisting, being cited
   by slug, appearing in the index — does not apply to it.
-  `groom-beads`'s bead schema governs its actual shape.
   REVISIT WHEN a project has no tracker and work orders persist as files
   instead of materializing into beads (see "Storage" below) — corpus
   membership should be reconsidered then. Until that path exists, do NOT
@@ -101,8 +98,8 @@ Storage — beads now, files later
   materialized into a tracker issue: the body sections map to the bead's
   text fields (`description` / `design` / `acceptance`), the dependency
   graph maps to typed bead edges, and the dispatch-metadata frontmatter maps
-  to the bead's metadata JSON. `groom-beads` owns that mapping — see its
-  field guide. WHEN a project has no tracker, the same schema will serialize
+  to the bead's metadata JSON. [[work-order-field-guide]] describes the
+  fields. WHEN a project has no tracker, the same schema will serialize
   as a standalone markdown file (transient), but that path is deliberately
   out of scope for now.
 
@@ -233,11 +230,11 @@ that the change conforms to each pattern's constraint.
 The standing instruction to the executing agent (often a subagent that sees
 only this order) to record friction findings before closing. Reinforces the
 retro pipeline: the implementer is a sensor for work-order quality. The exact
-text and mechanism are backend-specific and STAMPED BY THE GROOMING SKILL at
+text and mechanism are backend-specific and STAMPED BY PLANNING at
 materialization (a `bd comment` prefixed `retro:` for beads). It is short and
 self-sufficient — it does not point at a protocol file, because an order that
 sends its agent elsewhere to learn the format is an order that gets skipped.
-Keep it verbatim as the grooming skill emits it; do not paraphrase.
+Keep it verbatim as planning emits it; do not paraphrase.
 -->
 
 <Grooming stamps the backend-specific retro instruction here.>

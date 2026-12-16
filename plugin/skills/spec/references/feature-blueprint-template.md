@@ -83,8 +83,8 @@ Lifecycle — this document is TRANSIENT
   in-progress      — implementation planned or in progress (this type
                      uses in-progress in place of active — it specifies
                      a change, so it is never "in effect" the way a
-                     state document is). At serialization the groom-feature-blueprint
-                     skill stamps the plan location into frontmatter
+                     state document is). When planning serializes
+                     the plan, it stamps the plan location into frontmatter
                      (`plan: <epic-id>` for beads, `plan:
                      plans/<feature-slug>/` for task files) so readers
                      mid-flight can find the graph without searching
@@ -153,9 +153,9 @@ Slug format
   frd-checkout → feature-checkout
 
 Readiness checks
-  These checks define "ready to groom." The `groom-feature-blueprint`
-  skill enforces all of them as its gate, and it cites each one by its
-  name below. Run the content checks and the decision sweep before you
+  These checks define "ready to plan." Implementation planning SHALL NOT
+  begin until all of them pass, and a planner cites each one by its name
+  below. Run the content checks and the decision sweep before you
   set `ready-for-review`, fix what fails, and run them again, because one
   fix can break another check. The status checks can't pass before
   review: approval is what review produces.
@@ -283,7 +283,7 @@ Owns, Hides, and Does not own entries alongside its record block.
 
 WHEN a delta changes an element outside the extension points its
 blueprint declares, the block SHALL say so and give the reason.
-groom-feature-blueprint flags such a delta.
+Planning flags such a delta.
 
 Deltas SHALL be independently implementable and testable wherever
 possible; where two deltas cannot land independently, say so in

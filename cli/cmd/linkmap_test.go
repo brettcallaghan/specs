@@ -74,7 +74,7 @@ func TestLoadLinkMapIgnoresAnyPropertyOtherThanPath(t *testing.T) {
 template-authoring-standards:
   path: template-authoring-standards.md
   destinations:
-    - plugin/skills/groom-feature-blueprint/references/shared/
+    - plugin/skills/retro-spec/references/shared/
     - plugin/skills/spec/references/shared/
 `)
 
@@ -171,7 +171,7 @@ func TestLoadLinkMapReportsARecordWithNoPathAndResolvesNoMap(t *testing.T) {
 	path := writeLinkMap(t, dir, "links.yaml", `
 template-authoring-standards:
   destinations:
-    - plugin/skills/groom-feature-blueprint/references/shared/
+    - plugin/skills/retro-spec/references/shared/
 `)
 
 	links, findings := cmd.LoadLinkMap(path)

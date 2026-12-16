@@ -33,8 +33,8 @@ a gate, not a suggestion: the whole concept exists to prevent an un-ready Work
 Order from reaching an isolated agent.
 
 This standard is the single definition of "ready to dispatch." The `spec` skill
-owns it, and the grooming skills enforce it: `groom-beads` on any unit of work,
-and `groom-feature-blueprint` on work decomposed from a blueprint.
+owns it, and implementation planning enforces it on every Work Order it
+produces.
 [[work-order-field-guide]] holds the field-by-field guidance: the distinction
 between the three text fields, the tier-routing rubric, and the C4 conventions.
 Each check maps onto the format in the `spec` skill's Work Order template.

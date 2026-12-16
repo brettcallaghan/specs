@@ -55,30 +55,6 @@ Dolt's default, which is why the data is on a branch), and the git host is
 already reachable. A local developer runs `./scripts/beads-setup.sh` once
 after cloning and uses whatever git credential pushes their code.
 
-### Not needed here any more: `worktree.baseRef`
-
-`{ "worktree": { "baseRef": "head" } }` must be in effect. Unset, a git
-worktree branches from the repository's **default branch** rather than session
-HEAD, so every bead in a run silently loses the commits the sprint branch
-already carries. Every bead runs in a worktree, so this affects every run, not
-just parallel ones.
-
-**This repository commits it to `.claude/settings.json`**, which every clone and
-every fresh container inherits, so the setup script below no longer has to write
-it and a session that skips the script is not exposed. Claude Code resolves the
-key highest-precedence-first — `.claude/settings.local.json`, then
-`.claude/settings.json`, then `~/.claude/settings.json` — so the committed value
-holds unless someone sets the local file. Pre-flight reads all three and reports
-which one answered.
-
-**It is no longer this repository's concern.** Parallel sprint runs and their worktree
-dispatch moved to [brettcallaghan/swarm](https://github.com/brettcallaghan/swarm),
-which commits the same key for the same reason; nothing left here runs a bead in
-a worktree. The committed value stays because a `swarm` run against THIS
-repository still needs it in effect, and because it costs nothing. The
-`$HOME/.claude/settings.json` step in the script below is belt-and-braces rather
-than the only source, and is safe to drop.
-
 ## The fix: an environment setup script
 
 A [setup script](https://code.claude.com/docs/en/cloud-environments#setup-scripts)
@@ -113,16 +89,6 @@ apt-get install -y -qq libicu-dev >/dev/null 2>&1 || true
 go install github.com/steveyegge/beads/cmd/bd@latest >/dev/null 2>&1 || true
 [ -x "$(go env GOPATH)/bin/bd" ] \
   && install -m 0755 "$(go env GOPATH)/bin/bd" /usr/local/bin/bd 2>/dev/null || true
-
-# Worktree base ref: without this a git worktree branches from the default
-# branch instead of session HEAD, and every bead in a parallel sprint run loses
-# the commits its sprint branch already carries. User-scope, so it belongs here.
-mkdir -p "$HOME/.claude"
-if [ ! -s "$HOME/.claude/settings.json" ]; then
-  printf '{"worktree":{"baseRef":"head"}}\n' > "$HOME/.claude/settings.json"
-elif command -v python3 >/dev/null 2>&1; then
-  python3 -c 'import json,os; p=os.path.expanduser("~/.claude/settings.json"); d=json.load(open(p)); d.setdefault("worktree",{})["baseRef"]="head"; json.dump(d,open(p,"w"),indent=2)' 2>/dev/null || true
-fi
 
 exit 0
 ```
@@ -172,10 +138,6 @@ install it, so a session where the hook did not run has no `strata` even when
 The hook registers no github.com credential helper of its own, and removes the
 URL-scoped helper and proxy bypass that the old `refs/dolt/data` tracker
 needed from any container that still carries them.
-
-The `swarm` plugin is not provisioned here. Install it at user scope on the
-machine or desktop setup that runs sprints; this repository only commits the
-`swarm.toml` it reads.
 
 `strata` is the signal that the hook ran, and `bd` that the hook or the
 setup script did; the skills under `.claude/skills/` are committed symlinks

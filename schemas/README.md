@@ -99,9 +99,7 @@ standards say to omit them when empty while the templates ship them as
 
 **Work orders are deliberately absent.** The work-order template carries
 no `status`, so it cannot inherit `DocumentFrontmatter`, and work orders
-are tracked in beads rather than as corpus documents. They already have
-a schema at `plugin/skills/groom-beads/references/bead.schema.json`;
-duplicating it here would create two authorities for one vocabulary.
+are tracked in beads rather than as corpus documents.
 
 **`guide` is included** because the documents under `specs/guides/`
 declare it, even though it has no template. Without it those documents

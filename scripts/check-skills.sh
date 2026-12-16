@@ -181,18 +181,7 @@ for p in glob.glob('plugin/skills/*/references/*.md'):
     if len(t.split('\n')) > 100 and not re.search(r'^#+ Contents|^Sections \(complete', t, re.M):
         err(p, "over 100 lines with no table of contents")
 
-# ---- 5. one routing vocabulary, defined in one place ----------------------
-TIERS = ['light','standard','advanced','frontier']
-schema = open('plugin/skills/groom-beads/references/bead.schema.json').read()
-m = re.search(r'"tier":\s*\{\s*"enum":\s*\[([^\]]+)\]', schema)
-if not m:
-    err('bead.schema.json', "no `tier` enum found")
-elif [x.strip().strip('"') for x in m.group(1).split(',')] != TIERS:
-    err('bead.schema.json', f"tier enum does not match {TIERS}")
-val = open('plugin/skills/groom-beads/scripts/validate_beads.py').read()
-m = re.search(r'^TIERS\s*=\s*\[([^\]]+)\]', val, re.M)
-if not m or [x.strip().strip('"') for x in m.group(1).split(',')] != TIERS:
-    err('validate_beads.py', f"TIERS does not match the schema enum {TIERS}")
+# ---- 5. routing is by `tier`, never `model_reason` ------------------------
 for p in SKILLS + glob.glob('plugin/skills/*/references/*.md'):
     if '/shared/' in p: continue
     body = open(p).read()

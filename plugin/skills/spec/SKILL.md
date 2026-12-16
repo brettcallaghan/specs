@@ -50,14 +50,13 @@ them, say so rather than forcing it into the wrong type.
 
 The Work Order is the one type this skill does not itself author. It is
 the framework's portable, atomic unit of executable work — everything a
-fresh agent needs to complete one job — and it is *generated* by a
-grooming skill (`groom-beads`, or `groom-feature-blueprint` feeding
-it), never hand-written through the authoring workflow below. The `spec`
-skill owns its format and its readiness bar (the Definition of Ready);
-grooming owns its production. What remains a derived, non-spec artifact
+fresh agent needs to complete one job — and it is produced by the
+project's implementation planning, never hand-written through the
+authoring workflow below. The `spec` skill owns its format and its
+readiness bar (the Definition of Ready); planning owns its production. What remains a derived, non-spec artifact
 is the *plan*: the whole graph of work orders for a feature. Only the
 atomic order is promoted to a type — not the aggregate, and not the
-grooming that emits it. Issues are likewise not specification
+planning that emits it. Issues are likewise not specification
 documents: the retro skills raise them in a report, and the ones a user
 chooses become tracker records, never files in the corpus.
 
@@ -132,9 +131,8 @@ specs.
   contracts and ADRs it introduces are drafted alongside it — the
   blueprint references them; it never contains them.
 - WHEN a feature blueprint reaches `approved` with no Open questions,
-  hand off to the `groom-feature-blueprint` skill — it translates the blueprint into
-  an executable work-item graph. Authoring stops at the blueprint; task
-  decomposition is grooming's job, not this skill's.
+  it is ready for implementation planning. Authoring stops at the
+  blueprint; task decomposition is planning's job, not this skill's.
 
 ---
 
@@ -269,10 +267,10 @@ specs.
    them after fixing what they surfaced. Don't set `ready-for-review`
    while any content check fails. The status checks (FRD and blueprint
    approved, no open questions) are met at review, not before it, so
-   flag them to the reviewer: `groom-feature-blueprint` enforces every
-   check as its gate. Survey the project's issue tracker to fill the Tracker
+   flag them to the reviewer: implementation planning SHALL NOT begin
+   until every check passes. Survey the project's issue tracker to fill the Tracker
    reconciliation section: issues the feature subsumes, depends on, or
-   must not absorb are design inputs, not groom-time discoveries.
+   must not absorb are design inputs, not planning-time discoveries.
 7. **Self-check the finished document.** Before setting any document to
    `ready-for-review`:
 

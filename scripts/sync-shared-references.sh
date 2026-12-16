@@ -61,23 +61,6 @@ esac
 # consistency check cross-references it against their `references/shared/`
 # citations.
 MAP=$(cat <<'EOF'
-groom-beads	specs/standards/work-order-definition-of-ready.md
-groom-beads	specs/guides/work-order-field-guide.md
-groom-beads	spec/references/work-order-template.md
-groom-beads	specs/standards/frontmatter-standards.md
-groom-feature-blueprint	specs/standards/ac-traceability-standards.md
-groom-feature-blueprint	spec/references/feature-blueprint-template.md
-groom-feature-blueprint	spec/references/work-order-template.md
-groom-feature-blueprint	specs/standards/findings-capture-protocol.md
-groom-feature-blueprint	specs/standards/blueprint-content-standards.md
-groom-feature-blueprint	specs/standards/c4-standards.md
-groom-feature-blueprint	specs/standards/frontmatter-standards.md
-groom-feature-blueprint	specs/guides/design-principles-guide.md
-groom-feature-blueprint	specs/guides/design-principles-systems-guide.md
-groom-feature-blueprint	specs/guides/design-principles-containers-guide.md
-groom-feature-blueprint	specs/guides/design-principles-components-guide.md
-groom-feature-blueprint	specs/guides/work-order-field-guide.md
-groom-feature-blueprint	specs/standards/work-order-definition-of-ready.md
 retro-spec	specs/standards/findings-capture-protocol.md
 retro-spec	spec/references/issue-template.md
 spec	specs/standards/ac-traceability-standards.md
