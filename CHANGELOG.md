@@ -10,9 +10,7 @@ The specs plugin now ships three skills: `spec`, `retro-spec` and `tech-writer`.
 
 - **plugin:** The `groom-beads` and `groom-feature-blueprint` skills are removed from the specs plugin. ([#100](https://github.com/brettcallaghan/specs/pull/100), [b27fc0c](https://github.com/brettcallaghan/specs/commit/b27fc0c99ba37e5bc131b3dd364ed9fa820de762))
 
-  The Work Order type, its template and the Work Order Definition of Ready stay in the `spec` skill; they now say that implementation planning produces Work Orders rather than naming a grooming skill. The Feature Blueprint `plan` property's description in the frontmatter schema is reworded to match.
-
-  Migration: Plan an approved Feature Blueprint with your own implementation-planning workflow, and use the `spec` skill's Work Order template and Definition of Ready for each task it produces.
+  Migration: Plan an approved Feature Blueprint with your own implementation-planning workflow.
 
 - **plugin:** The `retro-skill` skill is removed from the specs plugin. `retro-spec` remains for retrospectives on a project's specs. ([#99](https://github.com/brettcallaghan/specs/pull/99), [102cb2c](https://github.com/brettcallaghan/specs/commit/102cb2cf66893dabdbe1a50c1ffe16434af9744a))
 
