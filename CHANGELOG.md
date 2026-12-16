@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0
+
+**A smaller plugin focused on specs.**
+
+The specs plugin now ships three skills: `spec`, `retro-spec` and `tech-writer`. The grooming skills and `retro-skill` are removed, so implementation planning and skill retrospectives are left to whatever workflow you use.
+
+### 💥 Breaking changes
+
+- **plugin:** The `groom-beads` and `groom-feature-blueprint` skills are removed from the specs plugin. ([#100](https://github.com/brettcallaghan/specs/pull/100), [b27fc0c](https://github.com/brettcallaghan/specs/commit/b27fc0c99ba37e5bc131b3dd364ed9fa820de762))
+
+  Migration: Plan an approved Feature Blueprint with your own implementation-planning workflow.
+
+- **plugin:** The `retro-skill` skill is removed from the specs plugin. `retro-spec` remains for retrospectives on a project's specs. ([#99](https://github.com/brettcallaghan/specs/pull/99), [102cb2c](https://github.com/brettcallaghan/specs/commit/102cb2cf66893dabdbe1a50c1ffe16434af9744a))
+
+  `spec` and `retro-spec` no longer offer a retrospective on the skill itself; `retro-spec` lists guidance friction for whoever vends that guidance.
+
+  Migration: Use `retro-spec` for retrospectives on your specs, and a separate tool for retrospectives on skills.
+
 ## 0.3.0
 
 **Blueprints that state rules, not code.**
