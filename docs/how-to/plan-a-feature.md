@@ -59,15 +59,14 @@ For what each type holds, see [Document types](../reference/document-types.md).
 
 ## Implement the feature
 
-Break the approved blueprint into Work Orders with the planning workflow your
-project uses, and hand them to agents. Each Work Order follows the `spec`
-skill's Work Order template and meets its Definition of Ready. Each one
-updates the blueprint that owns its component along with the code and the
-tests, so your architecture specs stay current after the change merges.
+Break the approved blueprint into tasks with the planning workflow your
+project uses, and hand them to agents. Each task updates the blueprint that
+owns its component along with the code and the tests, so your architecture
+specs stay current after the change merges.
 
-The last Work Order checks the definition of done: every architecture change
+The last task checks the definition of done: every architecture change
 reached the blueprint that owns it, and every acceptance criterion is cited.
 It then sets the Feature Blueprint's `status` to `retired` and runs
 `retro-spec` over the implementation. The retrospective files nothing on its
-own. It records its candidate issues on that Work Order for you to choose
-from. To run one yourself, see [Run a retrospective](run-a-retrospective.md).
+own. It records its candidate issues on that task for you to choose from. To
+run one yourself, see [Run a retrospective](run-a-retrospective.md).
