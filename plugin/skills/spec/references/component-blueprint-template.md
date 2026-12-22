@@ -204,9 +204,10 @@ The path or symbol that defines the interface
 ### Provides
 
 <!--
-The postconditions the host's other components rely on, in EARS. A
-behavior the product's users observe belongs to the FRD, not here
-("Leave behavior to the FRD").
+The postconditions the host's other components rely on, in EARS, held to
+"Point the interface at its definition" and "Cite, don't copy, another
+document's rules". A behavior the product's users observe belongs to the
+FRD, not here ("Leave behavior to the FRD").
 -->
 
 The component SHALL <postcondition consumers rely on>.

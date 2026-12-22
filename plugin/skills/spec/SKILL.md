@@ -249,6 +249,13 @@ specs.
    revise many documents at once, follow
    `references/copy-edit-workflow.md`.
 
+   **Every edit to an architecture blueprint runs the blueprint audit**
+   in `references/shared/blueprint-content-standards.md` over the lines it
+   adds or changes, whatever the document's status, including an edit made
+   alongside code. An instruction to record a change in a blueprint is
+   met by the rule, guarantee, or decision the change adds, never by a
+   description of the change.
+
    **Before retiring or renaming a document, run `specs refs <slug>`.**
    It lists every document that cites this one, at the line of each
    citation (`--full` adds the span) — the blast radius, decided rather
@@ -282,7 +289,7 @@ specs.
      and an FRD's Gherkin against the Gherkin guide's review list.
    - Run the blueprint audit in
      `references/shared/blueprint-content-standards.md` on an
-     architecture blueprint.
+     architecture blueprint, over the whole document.
 
    Re-run after each fix, and don't set `ready-for-review` while any
    check fails. Where `specs` isn't installed, check by hand and say so.

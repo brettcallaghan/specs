@@ -1,11 +1,11 @@
 ---
 title: Blueprint Content Standards
 description: What an architecture blueprint states and what it leaves to the
-  code, the FRD, and the host blueprint, plus the audit an author runs before
-  review
+  code, the FRD, other specs, and the host blueprint, plus the audit an
+  author runs on every edit
 slug: blueprint-content-standards
 type: standards
-status: active
+status: ready-for-review
 ---
 
 # Blueprint content standards
@@ -43,24 +43,32 @@ Rules are enforced or reviewable.
 
 ### Link what the code reveals
 
-WHEN reading `source_paths` would reveal a fact, the blueprint SHALL link the
-code instead of stating the fact. A link names a repository-relative path or
-symbol in backticks (`src/planner.rs`, `CodeBackend`), never a URL or a line
-number.
+WHEN reading `source_paths` or `test_paths` would reveal a fact or a
+behavior, the blueprint SHALL link the code instead of stating it. This
+covers what a doc comment or a test already states: an algorithm, a
+threshold, an error code, an accepted input, or an edge case. A link names a
+repository-relative path or symbol in backticks (`src/planner.rs`,
+`CodeBackend`), never a URL or a line number.
 
 **Rationale:** Derivable text costs the reader twice, once to read it and
-once to doubt it, and it buries the rules. A backticked path or symbol is a
-name that a tool can resolve against the source tree.
+once to doubt it, and it buries the rules. A behavior a test pins is already
+stated where it is checked; a copy in prose is checked by nothing. A
+backticked path or symbol is a name that a tool can resolve against the
+source tree.
 
 ---
 
 ### Point the interface at its definition
 
 The Interface section SHALL point to the defining type or export map. It
-SHALL name a member only to state a guarantee that the signature can't
-express.
+SHALL name a member only to state a guarantee that a caller can't learn from
+the member's signature, its doc comment, its tests, or a cited Contract.
+WHEN a guarantee holds across members, the blueprint SHALL state it once,
+not once per member.
 
-**Rationale:** Generated API docs are the member reference.
+**Rationale:** Generated API docs are the member reference. For a parser or
+a validator nearly every behavior is beyond the signature, so the signature
+alone admits a guarantee per rule.
 
 ---
 
@@ -95,6 +103,18 @@ between them.
 
 **Rationale:** A reason separated from its rule is read as belonging to its
 neighbor, and moves without it when the rule is edited.
+
+---
+
+### Cite, don't copy, another document's rules
+
+A blueprint SHALL NOT restate a rule that a Contract, a standards document,
+or an ADR states. It SHALL cite the rule by slug and, where the document has
+them, its identifiers or heading.
+
+**Rationale:** A blueprint that implements a Contract is tempted to copy its
+grammar, limits, and formats into Provides. The copy is the one readers
+find first and the one nothing updates.
 
 ---
 
@@ -221,13 +241,17 @@ can't measure quality.
 ## Blueprint audit
 
 Run this audit on an architecture blueprint before you set it to
-`ready-for-review`:
+`ready-for-review`, and on every edit to one, whatever its status. For an
+edit, audit the lines the edit adds or changes:
 
 1. Run `specs check <path>` and fix what it reports.
-2. Classify each statement as a rule, a rationale, a fact, a behavior, or an
-   edge. Keep the rules, and keep each rationale with the rule it explains.
-   Replace each fact with a link to the code, move each behavior to the FRD,
-   and leave each edge to the host's blueprint.
+2. Classify each statement as a rule, a rationale, a fact, a behavior, a
+   copy, or an edge. A copy is a statement, in any form, SHALL included,
+   that the code's doc comments, its tests, a Contract, a standards
+   document, or an ADR already makes. Keep the rules, and keep each
+   rationale with the rule it explains. Replace each fact and each copy
+   with a link or citation, move each behavior to the FRD, and leave each
+   edge to the host's blueprint.
 3. Apply every rule in each section whose heading covers the blueprint.
 4. Confirm that the extension points and an "Enforced by:" note on each
    invariant exist. Open each test an "Enforced by:" note names, and confirm

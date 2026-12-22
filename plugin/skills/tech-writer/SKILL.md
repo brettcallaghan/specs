@@ -108,7 +108,10 @@ or the project's link checker resolves it. Otherwise report it.
 fact it holds that is still true. In a doc written only for agents, cut what
 its reader profile says the agent doesn't need, never an instruction,
 constraint, or fact it needs to act correctly. No spec corpus document counts
-as written only for agents. List every cut.
+as written only for agents. In any doc, cut a statement whose canonical
+source is elsewhere (see Stable prose), such as a rule a cited spec states or
+a behavior the code's doc comments or tests state, and link the source in its
+place. List every cut.
 
 HTML comments are not exempt: in templates they instruct the agent. Revise
 their prose and keep every name, path, or token they cite.
