@@ -72,7 +72,7 @@ Reader profile (apply with the tech-writer skill)
   feature work must respect.
 - Budget: one focused read.
 - Tone: matter-of-fact, describing the container as it is, with exact names
-  and nothing the code already states ("Leave to the code what it states").
+  and nothing the code already states ("Don't restate the code").
   Decisions and their alternatives belong in ADRs.
 
 When to use

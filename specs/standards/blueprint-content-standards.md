@@ -43,7 +43,7 @@ Rules are enforced or reviewable.
 
 ---
 
-### Leave to the code what it states
+### Don't restate the code
 
 A blueprint SHALL NOT state a fact or a behavior that code or comments
 under its `source_paths` or `test_paths` state, such as an algorithm, a
