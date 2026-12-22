@@ -23,7 +23,9 @@ template's instruction blocks can reach review looking finished.
 
 This feature judges documents against the structure that [[frd-spec-structure]]
 records. It reports documents that omit a required section, exceed the
-configured line width, or retain placeholder or scaffolding text. It also
+configured line width, or retain placeholder or scaffolding text. It warns
+when a Component Blueprint grows past its line budget, the prompt to audit
+it that [[blueprint-content-standards]] asks for. It also
 declares the vocabulary those checks read: the required headings of each
 document type, the record-block tags, the placeholder patterns, and the width
 limit. Like [[frd-spec-reference-integrity]], it introduces no new artifact or
@@ -150,6 +152,13 @@ Feature: Required Sections and Hygiene
     And the two declarations give different values for one of entity_name, description or technology
     When the CLI checks the corpus
     Then the CLI reports a finding at the record block, naming the property and the blueprint's value
+
+  @AC-SPECSTR-002.12
+  Scenario: A Component Blueprint longer than its line budget is a warning
+    Given a configured Component Blueprint line budget of 250 lines
+    And a Component Blueprint whose body is 251 lines long
+    When the CLI checks the document
+    Then the CLI reports a finding of severity warning naming the document's length and the budget
 ```
 
 *Note:* AC-SPECSTR-002.6 reports the placeholder only at a finished status. The
@@ -170,7 +179,7 @@ Feature: Structure Configuration
 
   @AC-SPECSTR-004.1
   Scenario: One configuration file carries the structure vocabulary
-    Then the configuration determines, for each registered document type, its required headings, the registered record-block tags with their optional JSON Schemas, the placeholder patterns, and the line-width limit
+    Then the configuration determines, for each registered document type, its required headings, the registered record-block tags with their optional JSON Schemas, the placeholder patterns, the line-width limit, and the Component Blueprint line budget
     And it does so by extending the configuration file of FEAT-SPEC-008 rather than by a separate file
 
   @AC-SPECSTR-004.2
@@ -178,6 +187,12 @@ Feature: Structure Configuration
     Given the specs profile is active
     When the CLI checks a document holding a component record block
     Then the block is validated against the ElementRecord schema, so a block missing its slug is reported
+  @AC-SPECSTR-004.3
+  Scenario: The shipped profile sets the Component Blueprint line budget
+    Given the specs profile is active
+    And the configuration file sets no Component Blueprint line budget
+    When the CLI checks a Component Blueprint
+    Then the budget it applies is 250 lines
 ```
 
 ## References
