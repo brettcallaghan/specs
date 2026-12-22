@@ -1,8 +1,8 @@
 ---
 title: Blueprint Content Standards
 description: What an architecture blueprint states and what it leaves to the
-  code, the FRD, and the host blueprint, plus the audit an author runs before
-  review
+  code, the FRD, Contracts, Standards documents, ADRs, and the host
+  blueprint, plus the audit an author runs on every edit
 slug: blueprint-content-standards
 type: standards
 status: active
@@ -14,14 +14,16 @@ status: active
 
 - Rules for every architecture blueprint
 - Rules for Component and Module Blueprints
-- Blueprint audit — the checklist to run before `ready-for-review`
+- Blueprint audit — the checklist to run on every edit and before
+  `ready-for-review`
 - References
 
 An architecture blueprint holds what the code can't say: an element's
 responsibility, the decision it hides, its interface guarantees, its
 invariants, and where it is designed to grow ([[adr-032]]). Everything else
 stays with its owner. The code owns implementation detail. The FRD owns
-behavior and acceptance criteria ([[adr-033]]). The host blueprint owns how
+behavior and acceptance criteria ([[adr-033]]). Contracts, Standards
+documents, and ADRs own the rules they state. The host blueprint owns how
 sibling elements interact ([[adr-009]]).
 
 Each section heading names the blueprints its rules apply to. Templates and
@@ -41,26 +43,40 @@ Rules are enforced or reviewable.
 
 ---
 
-### Link what the code reveals
+### Don't restate the code
 
-WHEN reading `source_paths` would reveal a fact, the blueprint SHALL link the
-code instead of stating the fact. A link names a repository-relative path or
-symbol in backticks (`src/planner.rs`, `CodeBackend`), never a URL or a line
+A blueprint SHALL NOT state a fact or a behavior that code or comments
+under its `source_paths` or `test_paths` state, such as an algorithm, a
+threshold, an error code, an accepted input, or an edge case. An invariant
+is a rule, not a behavior, even when a test checks it.
+
+A blueprint SHALL name a path or symbol only where one of its own rules
+depends on it, or where a reader changing the element couldn't otherwise
+find the code a rule governs. It names a repository-relative path or symbol
+in backticks (`src/planner.rs`, `CodeBackend`), never a URL or a line
 number.
 
 **Rationale:** Derivable text costs the reader twice, once to read it and
-once to doubt it, and it buries the rules. A backticked path or symbol is a
-name that a tool can resolve against the source tree.
+once to doubt it, and it buries the rules. A behavior a test pins is already
+stated where it is checked; a copy in prose is checked by nothing. A link
+for every fact turns the blueprint into an index of the code, which drifts
+as the facts did. A backticked path or symbol is a name that a tool can
+resolve against the source tree.
 
 ---
 
 ### Point the interface at its definition
 
 The Interface section SHALL point to the defining type or export map. It
-SHALL name a member only to state a guarantee that the signature can't
-express.
+SHALL name a member only to state a guarantee that a caller can't learn from
+the member's signature, its doc comment, its tests, or a cited Contract,
+Standards document, or ADR.
+WHEN a guarantee holds across members, the blueprint SHALL state it once,
+not once per member.
 
-**Rationale:** Generated API docs are the member reference.
+**Rationale:** Generated API docs are the member reference. For a parser or
+a validator, almost no behavior shows in the signature, so a signature-only
+test would let the Interface section list a guarantee for every rule.
 
 ---
 
@@ -95,6 +111,18 @@ between them.
 
 **Rationale:** A reason separated from its rule is read as belonging to its
 neighbor, and moves without it when the rule is edited.
+
+---
+
+### Cite, don't copy, another document's rules
+
+A blueprint SHALL NOT restate a rule that a Contract, a Standards document,
+or an ADR states. It SHALL cite the rule with a wikilink to the rule's
+heading (`[[slug#heading]]`), or by slug and the rule's identifier.
+
+**Rationale:** An author writing a blueprint that implements a Contract
+tends to copy the Contract's grammar, limits, and formats into Provides. The copy is the one readers
+find first and the one nothing updates.
 
 ---
 
@@ -221,13 +249,26 @@ can't measure quality.
 ## Blueprint audit
 
 Run this audit on an architecture blueprint before you set it to
-`ready-for-review`:
+`ready-for-review`, and on every edit to one, whatever its status. For an
+edit, run step 1 on the whole document and the other steps over the lines
+the edit adds or changes.
+
+Record a change in a blueprint as the rule, guarantee, or invariant it adds,
+never as a description of the change. A change that adds none leaves the
+blueprint unchanged.
+
+The steps:
 
 1. Run `specs check <path>` and fix what it reports.
-2. Classify each statement as a rule, a rationale, a fact, a behavior, or an
-   edge. Keep the rules, and keep each rationale with the rule it explains.
-   Replace each fact with a link to the code, move each behavior to the FRD,
-   and leave each edge to the host's blueprint.
+2. Classify each statement as a rule, a rationale, a fact, a behavior, a
+   copy, or an edge. A copy is a statement, SHALL statements included,
+   that a doc comment, a test, a Contract, a Standards document, or an ADR
+   already makes. An invariant is a rule, not a copy, even when a test
+   checks it. Keep the rules, and keep each rationale with the rule it
+   explains. Delete each fact. Replace each copy of a rule from a Contract,
+   a Standards document, or an ADR with a citation, and delete each other
+   copy. Move each behavior to the FRD, and leave each edge to
+   the host's blueprint.
 3. Apply every rule in each section whose heading covers the blueprint.
 4. Confirm that the extension points and an "Enforced by:" note on each
    invariant exist. Open each test an "Enforced by:" note names, and confirm

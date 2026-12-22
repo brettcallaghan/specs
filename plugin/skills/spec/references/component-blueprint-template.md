@@ -69,7 +69,7 @@ Reader profile (apply with the tech-writer skill)
 - Budget: one focused read.
 - Tone: matter-of-fact and exact. Name the file or type a rule depends on
   and link it; don't describe what the code shows
-  ("Link what the code reveals" and
+  ("Don't restate the code" and
   "Point the interface at its definition"). Decisions and their
   alternatives belong in ADRs.
 
@@ -204,9 +204,10 @@ The path or symbol that defines the interface
 ### Provides
 
 <!--
-The postconditions the host's other components rely on, in EARS. A
-behavior the product's users observe belongs to the FRD, not here
-("Leave behavior to the FRD").
+List the postconditions the host's other components rely on, in EARS.
+Follow "Point the interface at its definition" and "Cite, don't copy,
+another document's rules". A behavior the product's users observe belongs to the
+FRD, not here ("Leave behavior to the FRD").
 -->
 
 The component SHALL <postcondition consumers rely on>.

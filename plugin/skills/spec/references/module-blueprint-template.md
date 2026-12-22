@@ -86,7 +86,7 @@ Reader profile (apply with the tech-writer skill)
 - Budget: one focused read.
 - Tone: matter-of-fact and exact. For a public module, name interfaces,
   versions, and compatibility promises. Link the code a rule depends on;
-  don't describe what the code shows ("Link what the code reveals").
+  don't describe what the code shows ("Don't restate the code").
   Decisions and their alternatives belong in ADRs.
 
 When to use — either trigger is sufficient
@@ -257,7 +257,9 @@ API, or module schema ("Point the interface at its definition").
 ### Provides
 
 <!--
-The postconditions consumers rely on, in EARS.
+List the postconditions consumers rely on, in EARS. Follow "Point the
+interface at its definition" and "Cite, don't copy, another document's
+rules".
 -->
 
 The module SHALL <postcondition consumers rely on>.

@@ -71,9 +71,9 @@ Reader profile (apply with the tech-writer skill)
 - Wants: its stack, components, contracts, owned data, and the change guidance
   feature work must respect.
 - Budget: one focused read.
-- Tone: matter-of-fact, describing the container as it is, with exact names,
-  linked rather than described ("Link what the code reveals"). Decisions
-  and their alternatives belong in ADRs.
+- Tone: matter-of-fact, describing the container as it is, with exact names
+  and nothing the code already states ("Don't restate the code").
+  Decisions and their alternatives belong in ADRs.
 
 When to use
   - Documenting an application your team builds and runs: API server, web
