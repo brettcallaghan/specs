@@ -69,7 +69,7 @@ Reader profile (apply with the tech-writer skill)
 - Budget: one focused read.
 - Tone: matter-of-fact and exact. Name the file or type a rule depends on
   and link it; don't describe what the code shows
-  ("Link what the code reveals" and
+  ("Leave to the code what it states" and
   "Point the interface at its definition"). Decisions and their
   alternatives belong in ADRs.
 

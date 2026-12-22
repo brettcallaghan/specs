@@ -41,20 +41,25 @@ Rules are enforced or reviewable.
 
 ---
 
-### Link what the code reveals
+### Leave to the code what it states
 
-WHEN reading `source_paths` or `test_paths` would reveal a fact or a
-behavior, the blueprint SHALL link the code instead of stating it. This
-covers what a doc comment or a test already states: an algorithm, a
-threshold, an error code, an accepted input, or an edge case. A link names a
-repository-relative path or symbol in backticks (`src/planner.rs`,
-`CodeBackend`), never a URL or a line number.
+A blueprint SHALL NOT state a fact or a behavior that the code under its
+`source_paths` or `test_paths` states, in the code itself, a doc comment, or
+a test: an algorithm, a threshold, an error code, an accepted input, or an
+edge case.
+
+A blueprint SHALL name a path or symbol only where one of its own rules
+depends on it, or where a reader changing the element couldn't otherwise
+find the code a rule governs. It names a repository-relative path or symbol
+in backticks (`src/planner.rs`, `CodeBackend`), never a URL or a line
+number.
 
 **Rationale:** Derivable text costs the reader twice, once to read it and
 once to doubt it, and it buries the rules. A behavior a test pins is already
-stated where it is checked; a copy in prose is checked by nothing. A
-backticked path or symbol is a name that a tool can resolve against the
-source tree.
+stated where it is checked; a copy in prose is checked by nothing. A link
+for every fact turns the blueprint into an index of the code, which drifts
+as the facts did. A backticked path or symbol is a name that a tool can
+resolve against the source tree.
 
 ---
 
@@ -249,9 +254,10 @@ edit, audit the lines the edit adds or changes:
    copy, or an edge. A copy is a statement, in any form, SHALL included,
    that the code's doc comments, its tests, a Contract, a standards
    document, or an ADR already makes. Keep the rules, and keep each
-   rationale with the rule it explains. Replace each fact and each copy
-   with a link or citation, move each behavior to the FRD, and leave each
-   edge to the host's blueprint.
+   rationale with the rule it explains. Delete each fact. Replace each copy
+   of a Contract's, standard's, or ADR's rule with a citation, and delete
+   each other copy. Move each behavior to the FRD, and leave each edge to
+   the host's blueprint.
 3. Apply every rule in each section whose heading covers the blueprint.
 4. Confirm that the extension points and an "Enforced by:" note on each
    invariant exist. Open each test an "Enforced by:" note names, and confirm

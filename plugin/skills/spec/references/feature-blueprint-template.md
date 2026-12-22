@@ -275,7 +275,7 @@ Each block contains, as applicable:
     fields, constraints, and the EARS invariants maintained over them.
     Shared surfaces do NOT go here; they get a contract document.
   - Anchors: existing paths or symbols where the change lands, in
-    backticks ("Link what the code reveals"). Anchors, not signatures —
+    backticks ("Leave to the code what it states"). Anchors, not signatures —
     see document instructions.
 
 A new component's block declares it with the Component Blueprint's

@@ -86,7 +86,7 @@ Reader profile (apply with the tech-writer skill)
 - Budget: one focused read.
 - Tone: matter-of-fact and exact. For a public module, name interfaces,
   versions, and compatibility promises. Link the code a rule depends on;
-  don't describe what the code shows ("Link what the code reveals").
+  don't describe what the code shows ("Leave to the code what it states").
   Decisions and their alternatives belong in ADRs.
 
 When to use — either trigger is sufficient
