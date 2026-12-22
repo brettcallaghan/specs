@@ -249,12 +249,11 @@ specs.
    revise many documents at once, follow
    `references/copy-edit-workflow.md`.
 
-   **Every edit to an architecture blueprint runs the blueprint audit**
-   in `references/shared/blueprint-content-standards.md` over the lines it
-   adds or changes, whatever the document's status, including an edit made
-   alongside code. An instruction to record a change in a blueprint is
-   met by the rule, guarantee, or decision the change adds, never by a
-   description of the change.
+   **Run the blueprint audit on every edit to an architecture
+   blueprint**, whatever its status, including an edit made alongside
+   code. The "Blueprint audit" section of
+   `references/shared/blueprint-content-standards.md` defines the audit,
+   which lines it covers on an edit, and how to record a change.
 
    **Before retiring or renaming a document, run `specs refs <slug>`.**
    It lists every document that cites this one, at the line of each

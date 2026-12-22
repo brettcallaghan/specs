@@ -257,7 +257,7 @@ API, or module schema ("Point the interface at its definition").
 ### Provides
 
 <!--
-The postconditions consumers rely on, in EARS, held to "Point the
+List the postconditions consumers rely on, in EARS. Follow "Point the
 interface at its definition" and "Cite, don't copy, another document's
 rules".
 -->
