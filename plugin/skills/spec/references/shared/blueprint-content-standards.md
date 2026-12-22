@@ -10,7 +10,7 @@ description: What an architecture blueprint states and what it leaves to the
   author runs on every edit
 slug: blueprint-content-standards
 type: standards
-status: ready-for-review
+status: active
 ---
 
 # Blueprint content standards
