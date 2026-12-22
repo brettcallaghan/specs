@@ -43,10 +43,9 @@ Rules are enforced or reviewable.
 
 ### Leave to the code what it states
 
-A blueprint SHALL NOT state a fact or a behavior that the code under its
-`source_paths` or `test_paths` states, in the code itself, a doc comment, or
-a test: an algorithm, a threshold, an error code, an accepted input, or an
-edge case.
+A blueprint SHALL NOT state a fact or a behavior that code or comments
+under its `source_paths` or `test_paths` state: an algorithm, a threshold,
+an error code, an accepted input, or an edge case.
 
 A blueprint SHALL name a path or symbol only where one of its own rules
 depends on it, or where a reader changing the element couldn't otherwise
