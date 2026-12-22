@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.1
+
+**Leaner blueprints.**
+
+Blueprints now stay limited to what the code and other specs don't already say. The blueprint audit runs on every blueprint edit, and a new rule has blueprints cite another document's rules instead of copying them.
+
+### 🚀 Features
+
+- **spec:** The blueprint audit runs on every blueprint edit, over the changed lines, and flags text copied from elsewhere. ([#102](https://github.com/brettcallaghan/specs/pull/102), [9be1ab2](https://github.com/brettcallaghan/specs/commit/9be1ab220f31df0b76846640200e09974845a439))
+
+  Before, the audit ran only when a blueprint moved to `ready-for-review`, so edits made alongside code were never audited. The `spec` skill now runs it on every blueprint edit, and the audit has a *copy* class. Recording a change in a blueprint means recording the rule it adds, not describing the change.
+
+- **spec:** New blueprint rule: cite, don't copy, another document's rules. ([#102](https://github.com/brettcallaghan/specs/pull/102), [9be1ab2](https://github.com/brettcallaghan/specs/commit/9be1ab220f31df0b76846640200e09974845a439))
+
+  The blueprint content standards add *Cite, don't copy, another document's rules*, covering Contracts, standards documents and ADRs. *Link what the code reveals* now also covers behavior that a doc comment or a test states, and *Point the interface at its definition* tests each guarantee against the doc comment, the tests and cited Contracts, stating a guarantee shared by several members once. The Component and Module templates' *Provides* comments cite these rules, and the anti-patterns guide gains three rows.
+
+- **tech-writer:** `tech-writer` can cut a statement from a spec whose canonical source is elsewhere, and link that source instead. ([#102](https://github.com/brettcallaghan/specs/pull/102), [9be1ab2](https://github.com/brettcallaghan/specs/commit/9be1ab220f31df0b76846640200e09974845a439))
+
+  Before, a `tech-writer` revision of a spec could cut only history, so a copy edit kept every redundant fact.
+
 ## 0.4.0
 
 **A smaller plugin focused on specs.**
